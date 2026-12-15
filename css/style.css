@@ -3659,14 +3659,16 @@ html.intro-done .hero-content > :nth-child(5) { animation-delay: 0.32s; }
 }
 .thread-knot.is-start { background: var(--kraft); }
 .thread-knot.is-tied { transform: scale(1); }
+.thread-run.is-moving .thread-svg, .thread-run.is-moving .thread-knot,
+.thread-run.is-moving .thread-needle { visibility: hidden; }
 .thread-needle {
-  position: absolute; top: 0; left: 0; z-index: 2; width: 34px; height: 7px;
-  margin: -3.5px 0 0 -2px; transform-origin: 2px 3.5px;
+  position: absolute; top: 0; left: 0; z-index: 2; width: 46px; height: 10px;
+  margin: -5px 0 0 -2px; transform-origin: 2px 5px;
   opacity: 0; transition: opacity .2s; pointer-events: none;
 }
 .thread-needle.is-on { opacity: 1; }
 .thread-needle svg { display: block; width: 100%; height: 100%; }
-.thread-needle path { fill: var(--ink-soft); }
+.thread-needle path { fill: var(--ink-body); }
 .thread-needle ellipse { fill: var(--paper-white); }
 @media (prefers-reduced-motion: reduce) {
   .thread-knot { transition: none; }

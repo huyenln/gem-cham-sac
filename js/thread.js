@@ -37,7 +37,7 @@
   var needle = document.createElement('span');
   needle.className = 'thread-needle';
   needle.setAttribute('aria-hidden', 'true');
-  needle.innerHTML = '<svg viewBox="0 0 40 8"><path d="M39 4 L10 2.6 Q2 4 10 5.4 Z"/><ellipse cx="13" cy="4" rx="2.6" ry=".9"/></svg>';
+  needle.innerHTML = '<svg viewBox="0 0 40 8"><path d="M39 4 L10 1.9 Q1 4 10 6.1 Z"/><ellipse cx="12.5" cy="4" rx="3" ry="1.05"/></svg>';
   if (!still) run.appendChild(needle);
 
   var knots = [], samples = [], cards = [], H = 0, raf = 0;
@@ -158,7 +158,14 @@
   function onScroll() { if (!raf) raf = requestAnimationFrame(tick); }
 
   var lay = 0;
-  function relayout() { clearTimeout(lay); lay = setTimeout(layout, 120); }
+  // while the width changes the old drawing would stretch over the text:
+  // hide it until the new one is laid out
+  var lastW = run.clientWidth;
+  function relayout() {
+    if (run.clientWidth !== lastW) { lastW = run.clientWidth; run.classList.add('is-moving'); }
+    clearTimeout(lay);
+    lay = setTimeout(function () { layout(); run.classList.remove('is-moving'); }, 120);
+  }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', relayout);
   addEventListener('load', layout);
