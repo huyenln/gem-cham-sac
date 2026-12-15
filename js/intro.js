@@ -270,10 +270,10 @@
   function tick(now) {
     if (done) return;
     if (t0 == null) t0 = now;
-    var t = (now - t0) / 1000 / (+(new URLSearchParams(location.search).get('slow')) || 1);
+    var fz = new URLSearchParams(location.search).get('freeze'); var t = fz ? +fz : (now - t0) / 1000 / (+(new URLSearchParams(location.search).get('slow')) || 1);
     frame(t);
     if (!tagged && t >= T.tag) { tagged = true; root.classList.add('is-tag'); }
-    if (t >= T.fly) return finish(false);
+    if (t >= T.fly && !fz) return finish(false);
     raf = requestAnimationFrame(tick);
   }
 
