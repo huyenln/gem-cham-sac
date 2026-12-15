@@ -91,6 +91,11 @@
     'home.values_eyebrow': { vi: `Điều chúng mình giữ,`, en: `What we hold on to,` },
     'home.values_title':   { vi: `Ba điều làm nên Gem.`, en: `Three things that make Gem.` },
     'home.hero_where':     { vi: `Hà Nội · Open Studio 09:00–19:00 mỗi ngày`, en: `Hanoi · Open Studio 09:00–19:00 daily` },
+    /* màn chào thêu tay (js/intro.js) */
+    'intro.qr':    { vi: `Bạn vừa quét một mã QR thêu tay.`, en: `You just scanned a hand-stitched QR code.` },
+    'intro.hi':    { vi: `Chào bạn, đây là Gem Chạm Sắc.`, en: `Hello, this is Gem Chạm Sắc.` },
+    'intro.where': { vi: `Không gian tái chế sáng tạo · Hà Nội`, en: `A creative upcycling space · Hanoi` },
+    'intro.skip':  { vi: `Bỏ qua`, en: `Skip` },
     'home.hero_img_alt':   { vi: `Góc studio Gem Chạm Sắc: máy may, bàn làm việc và chữ Chạm Sắc trên tường`, en: `A corner of the Gem Chạm Sắc studio: sewing machine, worktable and the Chạm Sắc letters on the wall` },
 
     /* HOME: workshop teaser — câu Chạm Mùa hết hạn sau 27/12/2026 */
