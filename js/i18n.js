@@ -76,7 +76,7 @@
 
     /* ---------- HOME ---------- */
     'home.hero_title':     { vi: `Hành trình của<br>những điều<br><span class="accent">tử tế và bền vững.</span>`, en: `A journey of<br>kind and<br><span class="accent">sustainable things.</span>` },
-    'home.hero_desc':      { vi: `Một không gian tái chế sáng tạo giữa Hà Nội. Không chỉ để mua đồ: ở Gem, bạn tự tay làm, mang đồ cũ đến làm mới, và trải nghiệm văn hóa Việt.`, en: `A creative upcycling space in Hanoi. More than a shop: at Gem you make things by hand, bring old things back to life, and experience Vietnamese culture.` },
+    'home.hero_desc':      { vi: `Một không gian tái chế sáng tạo giữa Hà Nội. Không chỉ để mua đồ: ở Gem, bạn tự tay làm và trải nghiệm văn hóa Việt.`, en: `A creative upcycling space in Hanoi. More than a shop: at Gem you make things by hand and experience Vietnamese culture.` },
     'home.hero_cta1':      { vi: `Ghé thăm Season 02`, en: `Visit Season 02` },
     'home.hero_cta2':      { vi: `Đọc câu chuyện`, en: `Read our story` },
     'home.udon_aria':      { vi: `Xem câu chuyện về Udon`, en: `See Udon's story` },
