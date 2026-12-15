@@ -19,6 +19,7 @@
   h1, h2, h3 { font-family: 'Nunito', sans-serif; color: var(--ink-dark); margin: 0; line-height: 1.2; }
   .hand { font-family: 'Dancing Script', cursive; color: var(--kraft); font-size: 1.35rem; }
   img { display: block; max-width: 100%; }
+  a { text-decoration: none; }
 
   /* switcher */
   .bar { position: sticky; top: 0; z-index: 50; background: var(--ink-dark); color: var(--paper-white);
@@ -85,8 +86,9 @@
   .st-hoop::before { content: ''; position: absolute; top: -12px; left: 50%; width: 30px; height: 22px; transform: translateX(-50%);
     background: linear-gradient(#D9C08A, #B8975E); border-radius: 4px; }
   .st-cloth { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative;
-    background: var(--paper-white) repeating-linear-gradient(0deg, rgba(61,74,46,.06) 0 1px, transparent 1px 9px),
-                repeating-linear-gradient(90deg, rgba(61,74,46,.06) 0 1px, transparent 1px 9px); background-blend-mode: multiply; }
+    background-color: var(--paper-white);
+    background-image: repeating-linear-gradient(0deg, rgba(61,74,46,.07) 0 1px, transparent 1px 9px),
+                      repeating-linear-gradient(90deg, rgba(61,74,46,.07) 0 1px, transparent 1px 9px); }
   .st-cloth canvas { width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
   .st-hint { text-align: center; font-size: .9rem; color: var(--ink-soft); min-height: 3em; }
   .st-done { text-align: center; display: none; }
