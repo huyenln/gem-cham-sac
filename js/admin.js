@@ -58,6 +58,11 @@
   var fabFilter = 'all';        // all | <tone> | out | hidden
   var editingFabric = null;     // null = xem kho, {} = tấm mới, {…} = sửa tấm
   var editingPost = null;   // null = xem danh sách, {} = bài mới, {…} = sửa bài
+  var tasks = [];               // Việc (bảng tasks)
+  var staffRows = [];           // người nhận việc (bảng staff)
+  var taskWho = 'me';           // me | all | none | <user_id>
+  var taskStatus = 'open';      // open | todo | doing | waiting | done
+  var editingTask = null;       // null = danh sách, {} = việc mới, {…} = sửa việc
   var tab = 'today';
   var orderFilter = 'open';   // open | done | all
 
@@ -164,6 +169,7 @@
         '</div>' +
         '<nav class="ad-tabs">' +
           '<button type="button" data-tab="today">Hôm nay</button>' +
+          '<button type="button" data-tab="tasks">Việc</button>' +
           '<button type="button" data-tab="orders">Đơn hàng</button>' +
           '<button type="button" data-tab="sessions">Đặt lịch</button>' +
           '<button type="button" data-tab="products">Sản phẩm</button>' +
@@ -192,6 +198,7 @@
         editingProduct = null;
         editingPricing = false;
         editingFabric = null;
+        editingTask = null;
         paintTabs();
         el.main.innerHTML = '<p class="ad-loading">Đang tải...</p>';
         load();          // mỗi tab lấy dữ liệu riêng, không nạp sẵn tất cả
@@ -209,7 +216,7 @@
   // Việc tồn hiện ngay trên tab, để mở trang là thấy, không phải bấm từng tab.
   function paintCounts() {
     if (!window.GemDB.adminCounts) return;
-    window.GemDB.adminCounts().then(function (c) {
+    window.GemDB.adminCounts(me && me.user_id, todayVN()).then(function (c) {
       el.root.querySelectorAll('.ad-tabs button').forEach(function (b) {
         var n = c[b.getAttribute('data-tab')] || 0;
         var badge = b.querySelector('.ad-tab-count');
@@ -2328,6 +2335,288 @@
     });
   }
 
+  /* ---------- VIỆC (bảng tasks: việc chung của nhân sự) ----------
+     Mặc định là "Việc của tôi", chưa xong. Quá hạn lên đầu. Đổi trạng thái
+     bằng một lần bấm; sửa chi tiết ở form. Tiêu đề, ghi chú, link là chữ
+     người gõ: chỉ qua esc() / .value, không đưa thẳng vào innerHTML. */
+  var TK_STATUS = {
+    todo:    { label: 'Chưa làm',       cls: 'held' },
+    doing:   { label: 'Đang làm',       cls: 'ok' },
+    waiting: { label: 'Chờ người khác', cls: 'bad' },
+    done:    { label: 'Xong',           cls: 'off' }
+  };
+  // One-tap moves per status, most used first
+  var TK_NEXT = {
+    todo:    [['doing', 'Bắt đầu'], ['done', 'Xong']],
+    doing:   [['done', 'Xong'], ['waiting', 'Chờ người khác']],
+    waiting: [['doing', 'Làm tiếp'], ['done', 'Xong']],
+    done:    [['todo', 'Mở lại']]
+  };
+  var TK_GROUP = {
+    event:   'Sự kiện',
+    product: 'Sản phẩm',
+    media:   'Truyền thông',
+    partner: 'Đối tác',
+    ops:     'Vận hành'
+  };
+
+  function staffName(uid) {
+    if (!uid) return 'Chưa giao';
+    var s = staffRows.filter(function (x) { return x.user_id === uid; })[0];
+    return s ? (s.display_name || 'Không tên') : 'Người cũ';
+  }
+
+  // dd/mm, plus the year when it is not this year
+  function dueText(ymd) {
+    return dm(ymd) + (ymd.slice(0, 4) === todayVN().slice(0, 4) ? '' : '/' + ymd.slice(0, 4));
+  }
+
+  // Only http(s) links are ever drawn as links (the database checks it too).
+  function safeLink(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s) && /^[^\s/]+\.[^\s]+$/.test(s)) s = 'https://' + s;
+    return /^https?:\/\/\S+$/i.test(s) ? s : null;
+  }
+
+  function linkLabel(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'Mở link'; }
+  }
+
+  // Open work: overdue first, then by due date (no date last), newest first.
+  // Done work: last finished first.
+  function sortTasks(rows) {
+    var today = todayVN();
+    return rows.slice().sort(function (a, b) {
+      if (a.status === 'done' || b.status === 'done') {
+        if (a.status !== b.status) return a.status === 'done' ? 1 : -1;
+        return String(b.done_at || '').localeCompare(String(a.done_at || ''));
+      }
+      var la = a.due_on && a.due_on < today ? 0 : 1;
+      var lb = b.due_on && b.due_on < today ? 0 : 1;
+      if (la !== lb) return la - lb;
+      if (a.due_on !== b.due_on) {
+        if (!a.due_on) return 1;
+        if (!b.due_on) return -1;
+        return a.due_on < b.due_on ? -1 : 1;
+      }
+      return String(b.created_at).localeCompare(String(a.created_at));
+    });
+  }
+
+  function taskCard(t) {
+    var today = todayVN();
+    var st = TK_STATUS[t.status] || TK_STATUS.todo;
+    var open = t.status !== 'done';
+    var late = open && t.due_on && t.due_on < today;
+    var due = '';
+    if (t.due_on) {
+      due = late ? '<span class="ad-tk-late">Quá hạn ' + dueText(t.due_on) + '</span>'
+        : (t.due_on === today && open ? '<span class="ad-tk-today">Hạn hôm nay</span>'
+          : 'Hạn ' + dueText(t.due_on));
+    }
+    var meta = [];
+    if (taskWho !== 'me') meta.push(esc(staffName(t.assignee)));
+    if (due) meta.push(due);
+    if (t.grp && TK_GROUP[t.grp]) meta.push(esc(TK_GROUP[t.grp]));
+    if (t.created_by && t.created_by !== t.assignee) meta.push('Giao bởi ' + esc(staffName(t.created_by)));
+    var link = t.link ? safeLink(t.link) : '';
+
+    return '<div class="ad-post ad-tk' + (late ? ' is-late' : '') + (open ? '' : ' is-done') +
+        '" data-id="' + esc(t.id) + '">' +
+      '<div class="ad-post-body">' +
+        '<div class="ad-tk-head"><b class="ad-tk-title">' + esc(t.title) + '</b>' +
+          '<span class="ad-chip ' + st.cls + '">' + st.label + '</span></div>' +
+        (meta.length ? '<p class="ad-post-meta">' + meta.join(' · ') + '</p>' : '') +
+        (t.note ? '<p class="ad-tk-note">' + esc(t.note) + '</p>' : '') +
+        (link ? '<a class="ad-tk-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(linkLabel(link)) + '</a>' : '') +
+      '</div>' +
+      '<div class="ad-acts">' +
+        (TK_NEXT[t.status] || []).map(function (n, i) {
+          return '<button type="button" class="ad-btn' + (i === 0 && open ? ' ad-primary' : '') +
+            '" data-to="' + n[0] + '">' + n[1] + '</button>';
+        }).join('') +
+        '<button type="button" class="ad-btn ad-edit">Sửa</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderTasks() {
+    if (editingTask !== null) return renderTaskForm();
+    var myId = me && me.user_id;
+
+    var people = tasks.filter(function (t) {
+      if (taskWho === 'me') return t.assignee === myId;
+      if (taskWho === 'none') return !t.assignee;
+      if (taskWho === 'all') return true;
+      return t.assignee === taskWho;
+    });
+
+    var whoChips = [['me', 'Việc của tôi'], ['all', 'Tất cả']]
+      .concat(staffRows.filter(function (s) { return s.user_id !== myId; })
+        .map(function (s) { return [s.user_id, s.display_name || 'Không tên']; }))
+      .concat(tasks.some(function (t) { return !t.assignee; }) ? [['none', 'Chưa giao']] : [])
+      .map(function (c) {
+        return '<button type="button" class="ad-filter' + (taskWho === c[0] ? ' active' : '') +
+          '" data-who="' + esc(c[0]) + '">' + esc(c[1]) + '</button>';
+      }).join('');
+
+    var statusChips = [['open', 'Chưa xong'], ['todo', 'Chưa làm'], ['doing', 'Đang làm'],
+                       ['waiting', 'Chờ người khác'], ['done', 'Xong']]
+      .map(function (c) {
+        var n = people.filter(function (t) {
+          return c[0] === 'open' ? t.status !== 'done' : t.status === c[0];
+        }).length;
+        return '<button type="button" class="ad-filter' + (taskStatus === c[0] ? ' active' : '') +
+          '" data-st="' + c[0] + '">' + c[1] + (n && c[0] !== 'done' ? ' <b>' + n + '</b>' : '') + '</button>';
+      }).join('');
+
+    var rows = sortTasks(people.filter(function (t) {
+      return taskStatus === 'open' ? t.status !== 'done' : t.status === taskStatus;
+    }));
+    if (taskStatus === 'done') rows = rows.slice(0, 50);
+
+    el.main.innerHTML =
+      '<div class="ad-filters"><button type="button" class="ad-filter active ad-new-task">+ Thêm việc</button></div>' +
+      '<div class="ad-filters ad-tk-who" role="group" aria-label="Người làm">' + whoChips + '</div>' +
+      '<div class="ad-filters" role="group" aria-label="Trạng thái">' + statusChips + '</div>' +
+      (rows.length ? rows.map(taskCard).join('')
+        : '<div class="ad-empty"><p>' +
+            (taskStatus === 'open' ? 'Không còn việc nào chưa xong.' : 'Không có việc nào ở mục này.') +
+          '</p></div>');
+
+    el.main.querySelector('.ad-new-task').addEventListener('click', function () {
+      editingTask = {}; renderTaskForm();
+    });
+    el.main.querySelectorAll('[data-who]').forEach(function (b) {
+      b.addEventListener('click', function () { taskWho = b.getAttribute('data-who'); renderTasks(); });
+    });
+    el.main.querySelectorAll('[data-st]').forEach(function (b) {
+      b.addEventListener('click', function () { taskStatus = b.getAttribute('data-st'); renderTasks(); });
+    });
+    el.main.querySelectorAll('.ad-tk').forEach(function (d) {
+      var id = d.getAttribute('data-id');
+      var t = tasks.filter(function (x) { return x.id === id; })[0];
+      d.querySelector('.ad-edit').addEventListener('click', function () {
+        editingTask = t; renderTaskForm();
+      });
+      d.querySelectorAll('[data-to]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var to = btn.getAttribute('data-to');
+          btn.disabled = true;
+          window.GemDB.saveTask(id, { status: to })
+            .then(function () { toast(to === 'done' ? 'Xong một việc' : 'Đã cập nhật'); return load(); })
+            .catch(function () { btn.disabled = false; toast('Không lưu được', true); });
+        });
+      });
+    });
+  }
+
+  function renderTaskForm() {
+    var t = editingTask || {};
+    var isNew = !t.id;
+    var myId = me && me.user_id;
+    var who = isNew ? (taskWho !== 'me' && taskWho !== 'all' && taskWho !== 'none' ? taskWho : myId)
+                    : t.assignee;
+
+    var opts = function (map, cur, empty) {
+      return (empty ? '<option value="">' + esc(empty) + '</option>' : '') +
+        Object.keys(map).map(function (k) {
+          return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(map[k]) + '</option>';
+        }).join('');
+    };
+    var people = {};
+    staffRows.forEach(function (s) { people[s.user_id] = s.display_name || 'Không tên'; });
+    var statuses = {};
+    Object.keys(TK_STATUS).forEach(function (k) { statuses[k] = TK_STATUS[k].label; });
+
+    el.main.innerHTML =
+      '<button type="button" class="ad-btn ad-cancel">‹ Về danh sách</button>' +
+      '<form class="ad-post-form ad-tk-form">' +
+        '<h3>' + (isNew ? 'Việc mới' : 'Sửa việc') + '</h3>' +
+        '<label class="ad-f"><span>Việc cần làm</span>' +
+          '<input type="text" name="title" maxlength="200" required></label>' +
+        '<div class="ad-f-row">' +
+          '<label class="ad-f"><span>Người làm</span><select name="assignee">' +
+            opts(people, who, 'Chưa giao') + '</select></label>' +
+          '<label class="ad-f"><span>Hạn</span><input type="date" name="due_on"></label>' +
+        '</div>' +
+        '<div class="ad-f-row">' +
+          '<label class="ad-f"><span>Trạng thái</span><select name="status">' +
+            opts(statuses, t.status || 'todo') + '</select></label>' +
+          '<label class="ad-f"><span>Nhóm</span><select name="grp">' +
+            opts(TK_GROUP, t.grp || '', 'Chưa chọn') + '</select></label>' +
+        '</div>' +
+        '<label class="ad-f"><span>Ghi chú</span><textarea name="note" rows="4" maxlength="4000"></textarea></label>' +
+        '<label class="ad-f"><span>Link (Drive, Canva, bài đăng…)</span>' +
+          '<input type="url" name="link" inputmode="url" placeholder="https://"></label>' +
+        (isNew ? '' : '<p class="ad-hint">Tạo bởi ' + esc(staffName(t.created_by)) + ', ' +
+          esc(new Date(t.created_at).toLocaleDateString('vi-VN', { timeZone: VN_TZ, day: '2-digit', month: '2-digit', year: 'numeric' })) +
+          (t.status === 'done' && t.done_at ? ' · xong ' +
+            esc(new Date(t.done_at).toLocaleDateString('vi-VN', { timeZone: VN_TZ, day: '2-digit', month: '2-digit', year: 'numeric' })) : '') +
+          '</p>') +
+        '<div class="ad-acts">' +
+          '<button type="submit" class="ad-btn ad-primary">Lưu</button>' +
+          (isNew ? '' : '<button type="button" class="ad-btn ad-danger ad-del">Xoá việc</button>') +
+        '</div>' +
+        '<p class="ad-err" hidden></p>' +
+      '</form>';
+
+    var form = el.main.querySelector('.ad-tk-form');
+    // .value, not HTML: these are typed by people
+    form.elements['title'].value = t.title || '';
+    form.elements['due_on'].value = t.due_on || '';
+    form.elements['note'].value = t.note || '';
+    form.elements['link'].value = t.link || '';
+    if (isNew) form.elements['title'].focus();
+
+    el.main.querySelector('.ad-cancel').addEventListener('click', function () {
+      editingTask = null; renderTasks();
+    });
+
+    var del = form.querySelector('.ad-del');
+    if (del) del.addEventListener('click', function () {
+      if (!window.confirm('Xoá hẳn việc này? Không lấy lại được.')) return;
+      del.disabled = true;
+      window.GemDB.deleteTask(t.id)
+        .then(function () { toast('Đã xoá'); editingTask = null; return load(); })
+        .catch(function () { del.disabled = false; toast('Không xoá được', true); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = form.querySelector('.ad-err');
+      var f = form.elements;
+      var title = f['title'].value.trim();
+      var link = safeLink(f['link'].value);
+      var bad = !title ? 'Việc cần có tên.'
+        : link === null ? 'Link phải bắt đầu bằng http:// hoặc https://' : '';
+      if (bad) { err.textContent = bad; err.hidden = false; return; }
+      err.hidden = true;
+
+      var row = {
+        title: title,
+        assignee: f['assignee'].value || null,
+        due_on: f['due_on'].value || null,
+        status: f['status'].value,
+        grp: f['grp'].value || null,
+        note: f['note'].value.trim() || null,
+        link: link || null
+      };
+
+      var btn = form.querySelector('[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Đang lưu…';
+      window.GemDB.saveTask(t.id, row)
+        .then(function () { toast('Đã lưu'); editingTask = null; return load(); })
+        .catch(function (e2) {
+          btn.disabled = false; btn.textContent = 'Lưu';
+          err.textContent = 'Không lưu được. ' + (e2.message || '');
+          err.hidden = false;
+        });
+    });
+  }
+
   /* ---------- vòng đời ---------- */
   function render() {
     if (tab === 'today')    return renderToday();
@@ -2336,6 +2625,7 @@
     if (tab === 'fabrics')  return renderFabrics();
     if (tab === 'posts')    return renderPosts();
     if (tab === 'notes')    return renderNotes();
+    if (tab === 'tasks')    return renderTasks();
     renderSessions();
   }
 
@@ -2360,6 +2650,11 @@
       job = window.GemDB.adminNotes().then(function (rows) { notes = rows || []; });
     } else if (tab === 'posts') {
       job = window.GemDB.adminPosts().then(function (rows) { posts = rows || []; });
+    } else if (tab === 'tasks') {
+      job = Promise.all([
+        window.GemDB.adminTasks(),
+        window.GemDB.staffList()
+      ]).then(function (r) { tasks = r[0] || []; staffRows = r[1] || []; });
     } else {
       // lấy từ đầu hôm nay theo giờ VN, để buổi sáng nay vẫn còn trong danh sách
       var from = new Date();

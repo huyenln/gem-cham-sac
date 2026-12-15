@@ -308,7 +308,7 @@
 .ad-post-form h3 { font-size: var(--text-lg); margin-bottom: var(--space-4); }
 .ad-f { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
 .ad-f > span { font-size: var(--text-sm); font-weight: 500; color: var(--ink-body); }
-.ad-f input[type="text"], .ad-f input:not([type]), .ad-f input[type="date"], .ad-f textarea {
+.ad-f input[type="text"], .ad-f input:not([type]), .ad-f input[type="date"], .ad-f input[type="url"], .ad-f textarea {
   width: 100%; min-height: 44px; padding: 0.6em 0.8em;
   font-family: var(--font-body); font-size: var(--text-base); color: var(--ink-dark);
   background: var(--paper-white); border: 1.5px solid var(--sage-light);
@@ -878,3 +878,23 @@
 .ad-cut-prev.ad-cut-sm { width: 72px; height: 72px; flex: none; }
 .ad-choice-cut-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .ad-choice-cut-acts .ad-hint { flex-basis: 100%; margin: 0; font-size: var(--text-xs); }
+
+/* ==========================================================
+   VIỆC (bảng tasks): việc chung của nhân sự
+   ========================================================== */
+.ad-tk { grid-template-columns: 1fr; }
+.ad-tk.is-late { border-left: 4px solid #C9A08F; }
+.ad-tk.is-done { opacity: 0.7; }
+.ad-tk.is-done .ad-tk-title { text-decoration: line-through; text-decoration-color: var(--sage-light); }
+.ad-tk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.ad-tk-title { overflow-wrap: anywhere; line-height: 1.45; }
+.ad-tk-head .ad-chip { flex: none; margin-top: 2px; }
+.ad-tk-late { color: #A6503C; font-weight: 600; }
+.ad-tk-today { color: var(--kraft); font-weight: 600; }
+.ad-tk-note { margin: var(--space-2) 0 0; font-size: var(--text-sm); white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; color: var(--ink-body); }
+.ad-tk-link { display: inline-flex; align-items: center; min-height: 32px; margin-top: var(--space-1); font-size: var(--text-sm); color: var(--sage-deep); overflow-wrap: anywhere; }
+.ad-tk .ad-acts .ad-btn { flex: 1 1 auto; }
+@media (min-width: 620px) { .ad-tk .ad-acts .ad-btn { flex: 0 0 auto; } }
+/* the people chips scroll sideways on a phone instead of stacking rows */
+.ad-tk-who { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: var(--space-2); }
+.ad-tk-who .ad-filter { flex: none; }

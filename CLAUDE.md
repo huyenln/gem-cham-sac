@@ -42,7 +42,7 @@ Static website cho cửa hàng **Gem Chạm Sắc** — pop-up store sustainabil
 ├── js/gem-db.js              Client Supabase tự viết bằng fetch (KHÔNG dùng supabase-js)
 ├── js/basket.js              Giỏ hàng + đặt đơn + chọn cách trả tiền
 ├── js/workshop.js            Danh sách buổi, form giữ chỗ, .ics
-├── js/admin.js               Trang quản trị: Hôm nay / Đơn hàng / Đặt lịch / Sản phẩm
+├── js/admin.js               Trang quản trị: Hôm nay / Việc / Đơn hàng / Đặt lịch / Sản phẩm
 ├── js/ban-tin.js             Danh sách bài + đọc bài (?bai=<slug>)
 ├── js/vietqr.js              Sinh mã VietQR ngay trong trình duyệt (EMVCo + QR encoder)
 ├── js/studio.js              Studio 2D: mặt tiền + cảnh trong, nhân vật + phụ kiện đeo thử, điểm bấm, bàn thiết kế, bảng lời nhắn; mua qua window.GemBasket (món có lựa chọn / ký gửi: bảng chi tiết ảnh thật + ô chọn); đàn tranh Việt Nam 16 / 19 dây cho món "Khu vực" / Khung bấm → "Chơi đàn tranh" (Web Audio, không file âm thanh; vùng nhấn bên trái nhạn ra Fa / Si, dây Bắc / Nam / Đảo, tông, tên Đô Rê Mi / Hò Xự Xang, bàn phím máy tính); thanh dưới ngoài phố có nút cho các điểm ngoài phố; hướng dẫn lần đầu (vuốt / cửa / trong studio, localStorage gem-guide), nhãn mép màn hình, nút "?"; chuông cửa + lời chào khi vào
@@ -84,7 +84,7 @@ Static website cho cửa hàng **Gem Chạm Sắc** — pop-up store sustainabil
 **Backend (từ Sprint 3):** Supabase (project `dxdovvqsfjeizsoprrfn`, Singapore,
 Postgres 17). Bảng: `products`, `orders`, `order_items`, `sessions`, `bookings`,
 `workshop_types`, `staff`, `settings`, `posts`, `notes` (bảng lời nhắn Studio),
-`fabrics` (Kho vải: ai cũng đọc, nhân sự ghi) + `fabric_private` (chỗ để vải, chỉ nhân sự), `products.wear` (Góc thử đồ, cột GRANT riêng), `studio_layout` (bố cục studio, chỉ owner ghi), `studio_assets` (thư viện ảnh của trình lắp, chỉ owner), `studio_info` (loại + câu chuyện + lời thoại theo ảnh; khách đọc, owner ghi — SQL ở `supabase/migrations/20261006_studio_info.sql`). Kho ảnh: Storage bucket
+`tasks` (Việc chung của nhân sự, chỉ nhân sự đọc / ghi, 15/12/2026), `fabrics` (Kho vải: ai cũng đọc, nhân sự ghi) + `fabric_private` (chỗ để vải, chỉ nhân sự), `products.wear` (Góc thử đồ, cột GRANT riêng), `studio_layout` (bố cục studio, chỉ owner ghi), `studio_assets` (thư viện ảnh của trình lắp, chỉ owner), `studio_info` (loại + câu chuyện + lời thoại theo ảnh; khách đọc, owner ghi — SQL ở `supabase/migrations/20261006_studio_info.sql`). Kho ảnh: Storage bucket
 `gem-media` (đọc công khai, tải lên chỉ nhân sự). Chi tiết ở `docs/design.md`.
 
 > ⚠️ **Hai luật bảo mật, đọc trước khi đụng vào database:**

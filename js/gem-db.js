@@ -323,15 +323,51 @@ window.GemDB = (function () {
 
     // Cả bài còn nháp, khác posts() ở chỗ đó.
     // Số việc còn tồn cho các tab: đơn mới, giữ chỗ chưa xác nhận, lời chờ duyệt.
-    adminCounts: function () {
+    // uid + today (YYYY-MM-DD, giờ VN): count that person's open tasks due
+    // today or earlier, for the "Việc" tab.
+    adminCounts: function (uid, today) {
       var n = function (path) {
         return req(path).then(function (rows) { return (rows || []).length; }, function () { return 0; });
       };
       return Promise.all([
         n('/rest/v1/orders?select=id&status=eq.new'),
         n('/rest/v1/bookings?select=id&status=eq.held'),
-        n('/rest/v1/notes?select=id&status=eq.pending')
-      ]).then(function (r) { return { orders: r[0], sessions: r[1], notes: r[2] }; });
+        n('/rest/v1/notes?select=id&status=eq.pending'),
+        uid && today
+          ? n('/rest/v1/tasks?select=id&status=neq.done&assignee=eq.' + encodeURIComponent(uid) +
+              '&due_on=lte.' + encodeURIComponent(today))
+          : Promise.resolve(0)
+      ]).then(function (r) { return { orders: r[0], sessions: r[1], notes: r[2], tasks: r[3] }; });
+    },
+
+    /* ---------- Việc (bảng tasks, chỉ nhân sự) ---------- */
+
+    // Everyone who can be given a task: the rows of staff (RLS: staff only).
+    staffList: function () {
+      return req('/rest/v1/staff?select=user_id,display_name,role&order=display_name.asc');
+    },
+
+    adminTasks: function () {
+      return req('/rest/v1/tasks?select=*&order=due_on.asc.nullslast,created_at.desc');
+    },
+
+    saveTask: function (id, row) {
+      if (id) {
+        return req('/rest/v1/tasks?id=eq.' + encodeURIComponent(id), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+          body: JSON.stringify(row)
+        });
+      }
+      return req('/rest/v1/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify(row)
+      });
+    },
+
+    deleteTask: function (id) {
+      return req('/rest/v1/tasks?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
     },
 
     /* ---------- Kho vải (bàn thiết kế + admin.html) ---------- */
