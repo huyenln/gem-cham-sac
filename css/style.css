@@ -1346,6 +1346,8 @@ html[lang="en"] .msg-links .msg-zalo { order: 9; }
 /* COMMITMENT CARDS */
 .commit-grid { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
 @media (min-width: 768px) { .commit-grid { grid-template-columns: repeat(2, 1fr); } }
+/* Một thẻ thì trải hết hàng, không để trống nửa phải */
+.commit-grid > .commit-card:only-child { grid-column: 1 / -1; }
 
 .commit-card {
   background: var(--paper-white);

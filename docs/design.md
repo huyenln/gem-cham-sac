@@ -3549,7 +3549,7 @@ vẫn 3 dòng cố ý như cũ). Đọc bằng vai `anon` qua REST: còn 0 chữ
   và mốc `model.ms6_*`.
 - Ưu đãi −10% / −15% chỉ là chữ: giữ chỗ online **không** tự trừ, trừ khi
   khách trả tiền tại studio.
-- `mo-hinh.html`: "Tại Gem" dưới 6 bước, Hoạt động nổi bật, Mốc 2026 (+ ảnh
+- `mo-hinh.html`: "Tại Gem" dưới 6 bước (còn 5 bước từ 15/12/2026, bỏ "Sửa chữa & Bảo dưỡng"), Hoạt động nổi bật, Mốc 2026 (+ ảnh
   sự kiện), Đối tác (logo do đối tác gửi), Các gói hợp tác (`#hop-tac`).
 - `cau-chuyen.html`: ảnh bìa sổ "ghế nhựa đỏ"; "góc trao tặng đồ" đổi thành
   "tủ đồ cộng đồng" theo Portfolio. Trang chủ: ảnh studio ở hero, câu giới
@@ -3886,3 +3886,13 @@ Sau khi các sprint xong, những chỗ này trong `CLAUDE.md` đã lỗi thời
 - “5 trang chính + `season-02.html`” → thêm `workshop.html`, `ban-tin.html`, `admin.html`
 - Thêm Supabase vào phần Architecture & Tech
 - Cập nhật lại phần “Active tasks”
+
+## Tạm dừng dịch vụ làm mới đồ cũ (15/12/2026)
+
+Anna tạm dừng nhận sửa / làm mới quần áo cũ của khách theo yêu cầu, nên web bỏ mọi chỗ mời khách mang đồ đến:
+câu giới thiệu trang chủ (`home.hero_desc`), bước 05 "Sửa chữa & Bảo dưỡng" ở `mo-hinh.html` (còn 5 bước),
+thẻ "Upcycle Station" (đổi thành Góc "Cũ người mới ta", chỉ giữ phần quần áo 2hand), dòng Upcycle Station ở
+`season-02.html`, thẻ "Dịch vụ làm mới ký ức" ở `san-pham.html`, chữ "vải áo dài cũ" ở Bàn thiết kế, và dòng
+"dịch vụ làm mới ký ức" trong `chinh-sach.html`. File `supabase/migrations/20261026_lam_moi.sql` (chưa từng
+chạy) đã xoá. Gem vẫn là không gian tái chế sáng tạo: nhãn "upcycled" trên sản phẩm và việc Gem tự tân trang
+vật liệu / quần áo 2hand giữ nguyên. Mở lại dịch vụ thì lấy lại các chỗ trên từ lịch sử git.
