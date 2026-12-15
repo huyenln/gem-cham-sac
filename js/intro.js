@@ -332,7 +332,6 @@
 
   root.addEventListener('click', function () { finish(true); });
   document.addEventListener('keydown', onKey);
-  skipBtn.focus({ preventScroll: true });
 
   function start() {
     layout();
