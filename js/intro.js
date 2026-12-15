@@ -57,9 +57,20 @@
     : { sew0: 0.45, sew: 1.75, tag: 1.7, fly: 2.65 };
   var FLY = 0.85;
 
-  function tr(key, vi) {
-    var s = window.GemI18n && window.GemI18n.t(key);
-    return s || vi;
+  // Both languages at once: a scanned QR can be in anyone's hands. The
+  // visitor's chosen language (if any) goes first, the other one under it.
+  var TXT = {
+    qr:    { vi: 'Bạn vừa quét một mã QR thêu tay.', en: 'You just scanned a hand-stitched QR code.' },
+    hi:    { vi: 'Chào bạn, đây là Gem Chạm Sắc.', en: 'Hello, this is Gem Chạm Sắc.' },
+    where: { vi: 'Không gian tái chế sáng tạo · Hà Nội', en: 'A creative upcycling space · Hanoi' }
+  };
+  var first = (window.GemI18n && window.GemI18n.getLang && window.GemI18n.getLang() === 'en') ? 'en' : 'vi';
+  var second = first === 'en' ? 'vi' : 'en';
+  function both(el, t) {
+    var a = document.createElement('span'), b = document.createElement('span');
+    a.lang = first; a.textContent = t[first];
+    b.lang = second; b.className = 'intro-alt'; b.textContent = t[second];
+    el.appendChild(a); el.appendChild(b);
   }
 
   /* ---------- DOM ---------- */
@@ -71,14 +82,10 @@
     '<div class="intro-hoop"><div class="intro-cloth"></div></div>' +
     '<p class="intro-tag">Chạm Xanh · Gửi Sắc</p>' +
     '<p class="intro-where"></p>' +
-    '<button type="button" class="intro-skip"></button>';
-  root.querySelector('.intro-eyebrow').textContent = mode === 'qr'
-    ? tr('intro.qr', 'Bạn vừa quét một mã QR thêu tay.')
-    : tr('intro.hi', 'Chào bạn, đây là Gem Chạm Sắc.');
-  root.querySelector('.intro-where').textContent =
-    tr('intro.where', 'Không gian tái chế sáng tạo · Hà Nội');
+    '<button type="button" class="intro-skip">Bỏ qua · Skip</button>';
+  both(root.querySelector('.intro-eyebrow'), mode === 'qr' ? TXT.qr : TXT.hi);
+  both(root.querySelector('.intro-where'), TXT.where);
   var skipBtn = root.querySelector('.intro-skip');
-  skipBtn.textContent = tr('intro.skip', 'Bỏ qua');
 
   var hoop = root.querySelector('.intro-hoop');
   var cloth = root.querySelector('.intro-cloth');

@@ -3496,6 +3496,14 @@ html.intro-nav .nav-brand img { opacity: 1; transition: opacity 0.25s; }
 }
 .intro.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
+.intro-eyebrow span, .intro-where span { display: block; }
+.intro-eyebrow .intro-alt {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.intro-where .intro-alt { margin-top: 1px; }
 .intro-eyebrow {
   font-family: var(--font-body);
   font-size: var(--text-sm);
