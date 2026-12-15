@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gem · mock trang chủ sau màn chào</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage-deep: #87965A; --sage-light: #C3C3A5; --paper-cream: #F0E1D2;
+    --kraft: #B89968; --kraft-light: #D4B896; --ink-dark: #3D4A2E;
+    --ink-body: #5C5A4A; --ink-soft: #8A8674; --paper-white: #FBF6EE;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper-cream); color: var(--ink-body);
+    font: 16px/1.6 'Be Vietnam Pro', system-ui, sans-serif; }
+  h1, h2, h3 { font-family: 'Nunito', sans-serif; color: var(--ink-dark); margin: 0; line-height: 1.2; }
+  .hand { font-family: 'Dancing Script', cursive; color: var(--kraft); font-size: 1.35rem; }
+  img { display: block; max-width: 100%; }
+
+  /* switcher */
+  .bar { position: sticky; top: 0; z-index: 50; background: var(--ink-dark); color: var(--paper-white);
+    padding: 10px 12px 12px; }
+  .bar p { margin: 0 0 8px; font-size: .82rem; opacity: .85; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tabs button { font: 600 .8rem/1.2 'Be Vietnam Pro', sans-serif; padding: 9px 4px; min-height: 44px;
+    border-radius: 10px; border: 1px dashed rgba(251,246,238,.5); background: transparent; color: inherit; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--paper-white); color: var(--ink-dark); border-style: solid; }
+  .note { max-width: 440px; margin: 0 auto; padding: 14px 18px 0; font-size: .85rem; color: var(--ink-soft); }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  .phone { max-width: 440px; margin: 0 auto; padding: 8px 18px 60px; position: relative; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px;
+    border-radius: 6px; background: var(--sage-deep); color: #fff; font-weight: 500; text-decoration: none; border: 0; font: inherit; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--ink-dark); border: 1px solid var(--ink-dark); }
+
+  /* ---------- 1. thread ---------- */
+  .t-wrap { position: relative; }
+  .t-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+  .t-sec { position: relative; z-index: 1; background: var(--paper-white); border-radius: 14px; padding: 16px;
+    margin: 0 0 120px; box-shadow: 0 6px 18px rgba(61,74,46,.08); }
+  .t-sec:nth-child(odd) { margin-right: 34px; }
+  .t-sec:nth-child(even) { margin-left: 34px; }
+  .t-sec img { border-radius: 10px; margin: 10px 0; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .t-sec h2 { font-size: 1.3rem; }
+  .t-knot { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--sage-deep);
+    box-shadow: 0 0 0 3px var(--paper-cream); top: -6px; z-index: 2; transform: scale(0); transition: transform .35s; }
+  .t-sec.hit .t-knot { transform: scale(1); }
+  .t-start { text-align: center; padding: 18px 0 60px; }
+  .t-start img { width: 72px; margin: 0 auto 6px; }
+
+  /* ---------- 2. patchwork ---------- */
+  .pw-head { padding: 18px 0 14px; }
+  .pw-head h2 { font-size: 1.5rem; }
+  .pw-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .pw-grid li { position: relative; padding: 12px; }
+  .pw-grid li:nth-child(4n+1) { background: #E6D8BE; }
+  .pw-grid li:nth-child(4n+2) { background: #D9DCC3; }
+  .pw-grid li:nth-child(4n+3) { background: #EAD3C0; }
+  .pw-grid li:nth-child(4n+4) { background: #E2DCCB; }
+  .pw-grid li::after { content: ''; position: absolute; inset: 5px; border: 1.6px dashed rgba(61,74,46,.45); border-radius: 4px; pointer-events: none; }
+  .pw-patch { position: relative; background: var(--paper-white); padding: 6px 6px 8px;
+    --zz: radial-gradient(circle at 5px 5px, transparent 4px, #000 4.5px);
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/12px 51% repeat-x,
+                  conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/12px 51% repeat-x;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/12px 51% repeat-x,
+                  conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/12px 51% repeat-x;
+    transform: rotate(var(--r, 0deg)); transition: transform .3s; }
+  .pw-grid li:hover .pw-patch, .pw-grid li:focus-within .pw-patch { transform: rotate(0deg) scale(1.03); }
+  .pw-patch img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  .pw-patch span { display: block; text-align: center; font-weight: 600; color: var(--ink-dark); font-size: .88rem; padding: 8px 2px 4px; }
+  .pw-cross { position: absolute; width: 14px; height: 14px; z-index: 3; }
+  .pw-cross::before, .pw-cross::after { content: ''; position: absolute; left: 6px; top: -1px; width: 2px; height: 16px;
+    background: var(--kraft); border-radius: 1px; transform: rotate(45deg); }
+  .pw-cross::after { transform: rotate(-45deg); }
+  .pw-more { text-align: center; margin-top: 22px; }
+
+  /* ---------- 3. stitch it yourself ---------- */
+  .st-head { padding: 18px 0 8px; }
+  .st-head h2 { font-size: 1.5rem; }
+  .st-hoop { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: 14px auto 8px; border-radius: 50%;
+    padding: 14px; background: linear-gradient(145deg, #D8B983, #B08A52); box-shadow: 0 10px 26px rgba(61,74,46,.18); }
+  .st-hoop::before { content: ''; position: absolute; top: -12px; left: 50%; width: 30px; height: 22px; transform: translateX(-50%);
+    background: linear-gradient(#D9C08A, #B8975E); border-radius: 4px; }
+  .st-cloth { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative;
+    background: var(--paper-white) repeating-linear-gradient(0deg, rgba(61,74,46,.06) 0 1px, transparent 1px 9px),
+                repeating-linear-gradient(90deg, rgba(61,74,46,.06) 0 1px, transparent 1px 9px); background-blend-mode: multiply; }
+  .st-cloth canvas { width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
+  .st-hint { text-align: center; font-size: .9rem; color: var(--ink-soft); min-height: 3em; }
+  .st-done { text-align: center; display: none; }
+  .st-done.on { display: block; animation: rise .5s both; }
+  .st-reset { background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; min-height: 44px; }
+
+  /* ---------- 4. QR thank you ---------- */
+  .q-hero { padding: 20px 0 14px; }
+  .q-hero h1 { font-size: 1.8rem; }
+  .q-hero h1 em { font-style: normal; color: var(--sage-deep); }
+  .q-card { position: relative; margin: 18px 0; padding: 22px 20px 20px; background: var(--paper-white); border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(61,74,46,.1); animation: rise .6s .2s both; }
+  .q-card::before { content: ''; position: absolute; inset: 8px; border: 1.6px dashed var(--sage-deep); border-radius: 10px; opacity: .6; pointer-events: none; }
+  .q-top { display: flex; gap: 14px; align-items: center; }
+  .q-mini { width: 62px; height: 62px; flex: none; }
+  .q-card h3 { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: var(--ink-dark); font-weight: 600; }
+  .q-card p { margin: 10px 0 0; }
+  .q-en { color: var(--ink-soft); font-size: .88rem; margin-top: 4px !important; }
+  .q-en-h { margin: 0 !important; }
+  .q-meta { font-size: .88rem; color: var(--ink-soft); }
+  .q-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .q-photo { border-radius: 14px; margin-top: 6px; aspect-ratio: 4/3; object-fit: cover; width: 100%; opacity: .9; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <p>Mock 4 hướng cho trang chủ sau màn chào. Chọn từng hướng để xem.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="1">1. Đường chỉ</button>
+    <button role="tab" aria-selected="false" data-p="2">2. Vải ghép</button>
+    <button role="tab" aria-selected="false" data-p="3">3. Tự thêu</button>
+    <button role="tab" aria-selected="false" data-p="4">4. Cảm ơn QR</button>
+  </div>
+</div>
+
+<!-- 1. thread -->
+<section class="panel on" id="p1">
+  <p class="note">Cuộn xuống: đường chỉ chạy từ logo, khâu dần qua từng mục. Mỗi mục được chỉ chạm tới thì hiện một nút chỉ nhỏ. Các mục ở đây là bản rút gọn của trang chủ thật.</p>
+  <div class="phone">
+    <div class="t-start"><img src="img/gem_logo_icon_120.png" alt=""><span class="hand">Chạm Xanh · Gửi Sắc</span></div>
+    <div class="t-wrap" id="tWrap">
+      <svg class="t-svg" id="tSvg" aria-hidden="true">
+        <defs><mask id="tMask"><path id="tReveal" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
+        <path id="tPath" fill="none" stroke="#87965A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="9 7" mask="url(#tMask)"/>
+      </svg>
+      <div class="t-sec"><span class="t-knot"></span><span class="hand">Studio 2D,</span>
+        <h2>Dạo một vòng studio, ngay trên màn hình.</h2>
+        <img src="img/studio-2d-doc-vi.webp" alt="" loading="lazy">
+        <a class="btn" href="#">Vào Studio 2D</a></div>
+      <div class="t-sec"><span class="t-knot"></span><span class="hand">Season 02 · đang mở cửa</span>
+        <h2>A Space To Stay</h2>
+        <img src="img/studio-workshop.webp" alt="" loading="lazy">
+        <a class="btn" href="#">Xem chi tiết &amp; ghé thăm</a></div>
+      <div class="t-sec"><span class="t-knot"></span><span class="hand">Workshop,</span>
+        <h2>Tự tay làm một món đồ.</h2>
+        <img src="img/kinusaiga-ngua-sq.webp" alt="" loading="lazy">
+        <a class="btn" href="#">Xem workshop &amp; đặt lịch</a></div>
+      <div class="t-sec"><span class="t-knot"></span><span class="hand">Sản phẩm,</span>
+        <h2>Đa dạng các sắc màu từ Gem.</h2>
+        <img src="img/vai-vun-goi-patchwork-thumb.jpg" alt="" loading="lazy">
+        <a class="btn" href="#">Khám phá tất cả sản phẩm</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. patchwork -->
+<section class="panel" id="p2">
+  <p class="note">Khối Sản phẩm thành một tấm vải ghép: mỗi món là một mảnh cắt răng cưa, các ô nối nhau bằng đường chỉ, chỗ giao nhau có mũi chữ thập. Chạm vào mảnh thì mảnh thẳng lại.</p>
+  <div class="phone">
+    <div class="pw-head"><span class="hand">Sản phẩm,</span><h2>Đa dạng các sắc màu từ Gem.</h2></div>
+    <ul class="pw-grid" id="pwGrid">
+      <li><a href="#"><div class="pw-patch" style="--r:-2deg"><img src="img/vai-vun-goi-patchwork-thumb.jpg" alt=""><span>Gối Chắp Sắc</span></div></a></li>
+      <li><a href="#"><div class="pw-patch" style="--r:1.5deg"><img src="img/vai-vun-bookmark-vai-thumb.jpg" alt=""><span>Bookmark</span></div></a></li>
+      <li><a href="#"><div class="pw-patch" style="--r:2deg"><img src="img/vai-vun-lot-ly-hoa-thumb.jpg" alt=""><span>Lót Cốc</span></div></a></li>
+      <li><a href="#"><div class="pw-patch" style="--r:-1.5deg"><img src="img/vai-vun-scrunchie-thumb.jpg" alt=""><span>Dây buộc tóc</span></div></a></li>
+      <li><a href="#"><div class="pw-patch" style="--r:-1deg"><img src="img/set-qua-tang-thumb.jpg" alt=""><span>Set quà tặng</span></div></a></li>
+      <li><a href="#"><div class="pw-patch" style="--r:2.5deg"><img src="img/ky-gui-nen-thom-thumb.webp" alt=""><span>Hàng ký gửi</span></div></a></li>
+    </ul>
+    <div class="pw-more"><a class="btn" href="#">Khám phá tất cả sản phẩm</a></div>
+  </div>
+</section>
+
+<!-- 3. stitch it yourself -->
+<section class="panel" id="p3">
+  <p class="note">Một mục mới, đặt trước khối Workshop. Khách kéo ngón tay theo các chấm để khâu hình xoắn của logo Gem. Khâu xong thì hiện lời mời sang workshop.</p>
+  <div class="phone">
+    <div class="st-head"><span class="hand">Thử một chút,</span><h2>Khâu vài mũi chỉ cùng Gem.</h2></div>
+    <div class="st-hoop"><div class="st-cloth"><canvas id="stCanvas" aria-label="Khung thêu: kéo theo các chấm để khâu"></canvas></div></div>
+    <p class="st-hint" id="stHint">Đặt ngón tay vào chấm đậm, rồi kéo theo các chấm.</p>
+    <div class="st-done" id="stDone">
+      <p><strong>Bạn vừa khâu xong một đường chỉ chạy.</strong><br>Muốn tự tay làm một món đồ?</p>
+      <a class="btn" href="#">Xem workshop &amp; đặt lịch</a><br>
+      <button class="st-reset" id="stReset" type="button">Khâu lại</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. QR thank you -->
+<section class="panel" id="p4">
+  <p class="note">Chỉ khách vào bằng mã QR thêu tay mới thấy thẻ này, ngay dưới đầu trang, có cả tiếng Việt và tiếng Anh như màn chào. Khách vào bình thường thấy trang chủ như cũ.</p>
+  <div class="phone">
+    <div class="q-hero"><span class="hand">Chạm Xanh · Gửi Sắc</span>
+      <h1>Hành trình của những điều <em>tử tế và bền vững.</em></h1></div>
+    <div class="q-card">
+      <div class="q-top">
+        <svg class="q-mini" id="qMini" viewBox="0 0 25 25" aria-hidden="true"></svg>
+        <div><h3>Cảm ơn bạn đã quét mã.</h3><p class="q-en q-en-h">Thank you for scanning.</p></div>
+      </div>
+      <p>Mã QR bạn vừa quét được thêu tay bằng mũi chữ thập. Ghé studio của Gem để xem tận tay những món đồ làm thủ công.</p>
+      <p class="q-en">The QR code you just scanned was cross-stitched by hand. Visit the Gem studio to see the handmade pieces up close.</p>
+      <p class="q-meta">114 Lê Gia Đỉnh, Hà Nội · Open Studio 09:00–19:00 hàng ngày / daily</p>
+      <div class="q-btns"><a class="btn" href="#">Ghé thăm Season 02</a><a class="btn ghost" href="#">Vào Studio 2D</a></div>
+    </div>
+    <img class="q-photo" src="img/studio-workshop.webp" alt="" loading="lazy">
+  </div>
+</section>
+
+<script>
+(function () {
+  // tabs
+  var tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'p' + b.dataset.p); });
+      window.scrollTo(0, 0);
+      if (b.dataset.p === '1') layoutThread();
+      if (b.dataset.p === '3') stSetup();
+    });
+  });
+
+  // 1. thread: a wavy path through the section edges, revealed by scroll
+  var wrap = document.getElementById('tWrap'), svg = document.getElementById('tSvg');
+  var path = document.getElementById('tPath'), reveal = document.getElementById('tReveal');
+  var secs = wrap.querySelectorAll('.t-sec'), len = 0, knots = [];
+  function layoutThread() {
+    var W = wrap.clientWidth, H = wrap.scrollHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var pts = [[W / 2, -60]];
+    knots = [];
+    secs.forEach(function (s, i) {
+      var top = s.offsetTop, left = i % 2 ? W - 20 : 20, kx = i % 2 ? s.offsetLeft + 26 : s.offsetLeft + s.offsetWidth - 26;
+      s.querySelector('.t-knot').style.left = (kx - s.offsetLeft - 6) + 'px';
+      pts.push([kx, top]);
+      pts.push([left, top + s.offsetHeight + 60]);
+    });
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2;
+      d += ' C' + a[0] + ' ' + my + ',' + b[0] + ' ' + my + ',' + b[0] + ' ' + b[1];
+    }
+    path.setAttribute('d', d); reveal.setAttribute('d', d);
+    len = path.getTotalLength();
+    reveal.style.strokeDasharray = len;
+    // where along the path each section top is
+    knots = [];
+    var k = 1;
+    for (var s2 = 0; s2 < secs.length; s2++) {
+      var target = pts[1 + s2 * 2][1], lo = 0, hi = len;
+      for (var it = 0; it < 30; it++) { var mid = (lo + hi) / 2; if (path.getPointAtLength(mid).y < target) lo = mid; else hi = mid; }
+      knots.push(lo);
+    }
+    onScroll();
+  }
+  function onScroll() {
+    if (!len || !document.getElementById('p1').classList.contains('on')) return;
+    var r = wrap.getBoundingClientRect(), vh = innerHeight;
+    var p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
+    var drawn = len * p;
+    reveal.style.strokeDashoffset = len - drawn;
+    secs.forEach(function (s, i) { s.classList.toggle('hit', drawn >= knots[i] - 4); });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', layoutThread);
+  addEventListener('load', layoutThread);
+  layoutThread();
+
+  // 2. patchwork: cross stitches where four patches meet
+  function crosses() {
+    var g = document.getElementById('pwGrid');
+    g.querySelectorAll('.pw-cross').forEach(function (c) { c.remove(); });
+    var items = g.children;
+    for (var i = 0; i < items.length; i++) {
+      if (i % 2 === 0 && i + 2 < items.length) {
+        var c = document.createElement('span'); c.className = 'pw-cross';
+        c.style.right = '-7px'; c.style.bottom = '-7px'; items[i].appendChild(c);
+      }
+    }
+  }
+  crosses();
+
+  // 3. stitch it yourself: follow the dots along the Gem spiral
+  var cv = document.getElementById('stCanvas'), ctx = cv.getContext('2d');
+  var dots = [], got = 0, size = 0, dpr = 1, drag = false, tip = null, ready = false;
+  function stSetup() {
+    var r = cv.getBoundingClientRect(); if (!r.width) return;
+    dpr = Math.min(2, devicePixelRatio || 1); size = r.width;
+    cv.width = size * dpr; cv.height = size * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // spiral from outside in, like the snail in the logo
+    dots = []; var cx = size / 2, cy = size / 2, step = size * 0.055;
+    var a = 0, rad = size * 0.36, prev = null;
+    while (rad > size * 0.06) {
+      var x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+      if (!prev || Math.hypot(x - prev[0], y - prev[1]) >= step) { dots.push([x, y]); prev = [x, y]; }
+      a += 0.02; rad -= size * 0.00042;
+    }
+    if (!ready) { got = 0; ready = true; }
+    draw();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, size, size);
+    var w = Math.max(2.4, size / 110);
+    // guide dots
+    for (var i = got; i < dots.length; i++) {
+      ctx.beginPath(); ctx.arc(dots[i][0], dots[i][1], i === got ? w * 1.6 : w * 0.7, 0, 7);
+      ctx.fillStyle = i === got ? '#B89968' : 'rgba(138,134,116,.45)'; ctx.fill();
+    }
+    // running stitch: every other gap is thread
+    ctx.lineCap = 'round';
+    for (var j = 1; j <= got && j < dots.length; j++) {
+      if (j % 2) {
+        var p = dots[j - 1], q = dots[j];
+        ctx.strokeStyle = 'rgba(61,74,46,.25)'; ctx.lineWidth = w * 1.3;
+        ctx.beginPath(); ctx.moveTo(p[0] + .8, p[1] + 1); ctx.lineTo(q[0] + .8, q[1] + 1); ctx.stroke();
+        ctx.strokeStyle = '#87965A'; ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      }
+    }
+    // needle
+    if (tip && drag) {
+      ctx.strokeStyle = '#9AA0A6'; ctx.lineWidth = w * 0.8;
+      ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(tip[0] + size * 0.07, tip[1] - size * 0.05); ctx.stroke();
+    }
+  }
+  function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cv.addEventListener('pointerdown', function (e) { drag = true; cv.setPointerCapture(e.pointerId); move(e); });
+  cv.addEventListener('pointermove', function (e) { if (drag) move(e); });
+  cv.addEventListener('pointerup', function () { drag = false; draw(); });
+  function move(e) {
+    tip = pos(e);
+    while (got < dots.length && Math.hypot(tip[0] - dots[got][0], tip[1] - dots[got][1]) < size * 0.07) got++;
+    var left = dots.length - got;
+    document.getElementById('stHint').textContent = left ? 'Còn ' + left + ' chấm nữa.' : '';
+    if (!left) document.getElementById('stDone').classList.add('on');
+    draw();
+  }
+  document.getElementById('stReset').addEventListener('click', function () {
+    got = 0; document.getElementById('stDone').classList.remove('on');
+    document.getElementById('stHint').textContent = 'Đặt ngón tay vào chấm đậm, rồi kéo theo các chấm.'; draw();
+  });
+  addEventListener('resize', function () { if (document.getElementById('p3').classList.contains('on')) stSetup(); });
+
+  // 4. tiny cross-stitched QR mark (same matrix as the intro)
+  var QR = '1111111000100000101111111100000100100110110100000110111010111000110010111011011101011001101001011101101110101001110010101110110000010110101111010000011111111010101010101111111000000001011100000000000010111110000101111011111001111000101111000100100010001011101011010111111101111101001101100111111000010100011100110110011010111100010011000110010010101010001010011001111101110111001000110001011011110001101010110000111111111010000000000111001011000110001111111001111010101010111100000101001001010001100010111010110100011111101111011101010001101011011111101110101000011110000110110000010010011011011110011111111011001010010111111';
+  var m = document.getElementById('qMini');
+  if (QR) {
+    var s = '';
+    for (var i2 = 0; i2 < 625; i2++) if (QR[i2] === '1') {
+      var x = i2 % 25, y = (i2 / 25) | 0;
+      s += '<path d="M' + (x + .15) + ' ' + (y + .15) + 'L' + (x + .85) + ' ' + (y + .85) + 'M' + (x + .85) + ' ' + (y + .15) + 'L' + (x + .15) + ' ' + (y + .85) + '"/>';
+    }
+    m.innerHTML = '<g stroke="#3D4A2E" stroke-width=".32" stroke-linecap="round">' + s + '</g>';
+  }
+})();
+</script>
+</body>
+</html>
