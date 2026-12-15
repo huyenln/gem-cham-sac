@@ -3437,6 +3437,35 @@ Gmail giới hạn ~500 mail/ngày, dư cho lượng đơn hiện tại.
 Trang quản trị cũng hiện **số việc tồn** trên tab: đơn `new`, giữ chỗ `held`,
 lời nhắn `pending`.
 
+### Việc: việc chung của nhân sự (15/12/2026, Anna duyệt)
+
+Tab "Việc" trong `admin.html` (ngay sau "Hôm nay"), code ở `renderTasks()` /
+`renderTaskForm()` trong `js/admin.js`. Bảng `tasks`, migration
+`supabase/migrations/20261215_viec.sql`, **chạy trước khi merge** (chưa có
+bảng thì tab báo "Không tải được dữ liệu", các tab khác vẫn chạy).
+
+- Cột: `title`, `assignee` + `created_by` (khoá ngoại `staff.user_id`, mặc
+  định `auth.uid()`, xoá người thì về trống), `due_on`, `status`
+  (`todo` Chưa làm / `doing` Đang làm / `waiting` Chờ người khác / `done` Xong),
+  `grp` (`event` Sự kiện / `product` Sản phẩm / `media` Truyền thông /
+  `partner` Đối tác / `ops` Vận hành, trống = chưa chọn), `note`, `link`
+  (chỉ `http(s)://`, database cũng chặn), `done_at` (trigger tự ghi khi chuyển
+  sang Xong, xoá khi mở lại), `created_at`, `updated_at`. Giữ phẳng để Claude
+  đọc / ghi bằng SQL.
+- Quyền: bốn policy `is_staff()` cho `authenticated` + `GRANT select, insert,
+  update, delete` cho `authenticated`, không gì cho `anon`. Đã thử trên
+  Postgres 16 dựng giả (auth.uid() + staff + is_staff() như thật): câu kiểm
+  GRANT-vs-policy không có dòng nào của `tasks`; nhân sự đọc / sửa / xoá được
+  việc của nhau; đăng nhập không phải nhân sự → đọc 0 dòng, sửa / xoá 0 dòng,
+  thêm → `violates row-level security policy`; `anon` → `permission denied`.
+- Màn hình: mặc định "Việc của tôi" + "Chưa xong"; lọc người (Việc của tôi /
+  Tất cả / từng người / Chưa giao) và trạng thái. Quá hạn lên đầu (viền đỏ),
+  rồi theo hạn, việc không hạn xuống cuối; tab Xong xếp theo lúc xong, 50 việc
+  gần nhất. Mỗi thẻ có nút đổi trạng thái một lần bấm + "Sửa". Việc mới mặc
+  định giao cho người đang đăng nhập. Số trên tab = việc chưa xong của mình
+  có hạn hôm nay hoặc đã quá hạn.
+- Tên người làm lấy từ `staff.display_name`.
+
 ### Chủ tài khoản quản trị
 
 Cả ba là `owner`. Chưa có ai là `staff` — thêm khi tuyển người.
