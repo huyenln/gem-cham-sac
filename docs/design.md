@@ -3742,9 +3742,9 @@ Tết nghỉ.
   ngân hàng, có mã đơn ở nội dung, rồi mới bấm.
 - **Hàng đặt riêng:** `CONFIG.madeToOrder` trong `js/basket.js` (hiện `kit-kinusaiga-theo-yeu-cau`)
   + món có mã thiết kế: không chọn cách trả lúc đặt, chữ nói trả trước 30% khi Gem nhắn duyệt. Admin
-  (`MADE_TO_ORDER`, cùng danh sách) hiện "Làm riêng · trả trước 30% qua Zalo" và nút "Đã nhận trả
-  trước" (vẫn là `payment_status = 'paid'`: bảng chỉ có unpaid / paid / refunded). Thêm món làm riêng
-  thì thêm sku vào **cả hai** danh sách.
+  (`MADE_TO_ORDER`, cùng danh sách) hiện "Làm riêng · trả trước 30% qua Zalo". Tiền đã nhận: xem
+  "Admin: trả trước 30% / một phần / đủ tiền" ngay dưới. Thêm món làm riêng thì thêm sku vào **cả hai**
+  danh sách.
 - **Workshop cuối tuần:** khung Đặt lịch, trang từng workshop (`ws.book_wkend`), màn giữ chỗ xong
   cho buổi Thứ Bảy / Chủ Nhật theo giờ Việt Nam (`ws.done_wkend_p`). Cách huỷ đi kèm.
 - **Chính sách:** cách nhận hàng (`order_1`), Gem nhắn Zalo theo số điện thoại để hẹn giao (`order_2`),
@@ -3755,6 +3755,27 @@ Tết nghỉ.
   tổng số tiền hiện đủ trước khi gửi đơn (đã ghi ở mục Pháp lý: chờ biểu phí giao).
 - Kiểm: `tools/check-studio.py order` (hai lựa chọn nhận hàng, khoá COD chỉ khi giao, `p_pickup`, khối
   gửi ảnh chuyển khoản, kit theo yêu cầu không có ô chọn cách trả).
+
+### Admin: trả trước 30% / một phần / đủ tiền (16/12/2026)
+
+Trước đây nút "Đã nhận trả trước" lưu `payment_status = 'paid'` luôn: đơn rời "Chờ tiền", mất dấu
+70% còn lại. Anna chốt 16/12:
+
+- **Lưu** (`supabase/migrations/20261216d_order_tien_da_nhan.sql`, **đã chạy 16/12**, chỉ thêm cột):
+  `orders.amount_paid` = tổng đã nhận tới giờ (ghi đè, không cộng dồn), `agreed_total` = giá chốt
+  (đơn có món Liên hệ, kit theo yêu cầu; trống thì so với `subtotal`), `paid_at` = lần ghi gần nhất,
+  `payment_status` thêm `partial`. Admin tự đặt: 0 → `unpaid`, chưa tới tổng → `partial`, bằng hoặc
+  hơn → `paid`.
+- **Nút:** đơn làm riêng chưa nhận gì có "Đã nhận trả trước 30%" (30% làm tròn tới nghìn) và "Đã nhận
+  đủ"; đơn khác chỉ "Đã nhận đủ". Khách trả đủ một lần thì bấm thẳng "Đã nhận đủ". "Số tiền khác ▾"
+  gập sẵn (ít dùng): giá chốt + tổng đã nhận, sửa khi bấm nhầm, nhập 0 là về chưa nhận. Đơn có món Liên
+  hệ chưa có giá chốt: bấm nút nào cũng mở ô giá chốt trước.
+- **Hiển thị:** "chưa nhận tiền" / "đã nhận trả trước 30%" (đúng 30% giá, chỉ đơn làm riêng) / "đã
+  nhận một phần" / "đã nhận đủ"; đơn chưa đủ có dòng "Đã nhận 90.000đ / 300.000đ · còn 210.000đ".
+- **Bộ lọc:** "Chờ tiền" = đơn chuyển khoản / làm riêng chưa nhận đồng nào; "Còn thiếu" = đã nhận một
+  phần. Bấm "Xong" khi đơn còn thiếu thì hỏi lại.
+- Đặt lịch workshop (cả cuối tuần trả trước 30%) chưa có nút tiền: chưa làm.
+- Kiểm: `tools/check-studio.py tien`.
 
 ### Khách nước ngoài: đặt lịch bằng tin nhắn, kênh liên hệ, giá tiếng Anh (14/11/2026)
 

@@ -762,14 +762,45 @@
         return /^Thiết kế riêng/.test(it.option_vi || '') || MADE_TO_ORDER.indexOf(it.sku) >= 0;
       });
     }
+    // Tiền đã nhận (Anna 16/12/2026). amount_paid = tổng đã nhận tới giờ (ghi đè,
+    // không cộng dồn), agreed_total = giá chốt (đơn có món Liên hệ, kit theo yêu
+    // cầu); trống thì so với subtotal. payment_status đi theo: unpaid / partial / paid.
+    // Chữ là "trả trước 30%", không phải "cọc" (Anna 18/11, xem docs/design.md).
+    function orderTotal(o) {
+      if (o.agreed_total != null) return o.agreed_total;
+      return o.has_unpriced ? null : (o.subtotal || 0);
+    }
+    function received(o) { return o.amount_paid || 0; }
+    function payState(o) {
+      if (o.payment_status === 'paid') return 'paid';
+      if (o.payment_status === 'partial' || received(o) > 0) return 'partial';
+      return 'unpaid';
+    }
+    // 30% làm tròn tới nghìn đồng
+    function thirty(total) { return Math.round(total * 0.3 / 1000) * 1000; }
+    function needsMoney(o) { return o.payment_method === 'qr' || (!o.payment_method && madeToOrder(o)); }
     function waitingMoney(o) {
-      return (o.payment_method === 'qr' || (!o.payment_method && madeToOrder(o))) &&
-             o.payment_status !== 'paid' && o.status !== 'cancelled';
+      return needsMoney(o) && payState(o) === 'unpaid' && o.status !== 'cancelled';
+    }
+    function owing(o) { return payState(o) === 'partial' && o.status !== 'cancelled'; }
+    function moneyPatch(got, agreed, o) {
+      var total = agreed != null ? agreed : (o.has_unpriced ? null : (o.subtotal || 0));
+      return {
+        amount_paid: got,
+        agreed_total: agreed,
+        payment_status: got <= 0 ? 'unpaid' : (total != null && got >= total ? 'paid' : 'partial'),
+        paid_at: got > 0 ? new Date().toISOString() : null
+      };
+    }
+    function digits(v) {
+      var d = String(v || '').replace(/[^0-9]/g, '');
+      return d === '' ? null : parseInt(d, 10);
     }
 
     var list = orders.filter(function (o) {
       if (orderFilter === 'open')  return OD_OPEN.indexOf(o.status) >= 0;
       if (orderFilter === 'money') return waitingMoney(o);
+      if (orderFilter === 'owing') return owing(o);
       if (orderFilter === 'done')  return o.status === 'done';
       return true;
     });
@@ -779,6 +810,7 @@
     var chips = [
       ['open',  'Cần xử lý', function (o) { return OD_OPEN.indexOf(o.status) >= 0; }],
       ['money', 'Chờ tiền',  waitingMoney],
+      ['owing', 'Còn thiếu', owing],
       ['done',  'Xong',      null],
       ['all',   'Tất cả',    null]
     ].map(function (c) {
@@ -797,12 +829,18 @@
                '<span class="ad-od-price">' + esc(itemPrice(it)) + '</span></li>';
       }).join('');
 
-      var paid = o.payment_status === 'paid';
+      var state = payState(o);
       var mto = !o.payment_method && madeToOrder(o);
+      var total = orderTotal(o);
+      var got = received(o);
       var pm = o.payment_method === 'qr' ? 'Chuyển khoản'
              : o.payment_method === 'cod' ? 'Trả khi nhận'
              : mto ? 'Làm riêng · trả trước 30% qua Zalo' : null;
-      var paidWord = mto ? 'trả trước' : 'tiền';
+      var payWord = state === 'paid' ? 'đã nhận đủ'
+                  : state === 'unpaid' ? 'chưa nhận tiền'
+                  : mto && total && got === thirty(total) ? 'đã nhận trả trước 30%'
+                  : 'đã nhận một phần';
+      var hasPay = !!(o.payment_method || mto);
 
       return '<article class="ad-order" data-id="' + esc(o.id) + '">' +
         '<div class="ad-od-head">' +
@@ -810,8 +848,12 @@
           '<span class="ad-chip ' + st.cls + '">' + st.label + '</span>' +
         '</div>' +
         (pm ? '<p class="ad-od-pay">' + pm +
-              ' · <span class="ad-paid' + (paid ? ' yes' : '') + '">' +
-              (paid ? 'đã nhận ' : 'chưa nhận ') + paidWord + '</span></p>' : '') +
+              ' · <span class="ad-paid ' + state + '">' + payWord + '</span></p>' : '') +
+        (state === 'partial'
+          ? '<p class="ad-od-money">Đã nhận <b>' + esc(money(got)) + '</b>' +
+            (total != null ? ' / ' + esc(money(total)) + ' · còn <b>' + esc(money(Math.max(total - got, 0))) + '</b>'
+                           : ' · chưa có giá chốt') + '</p>'
+          : '') +
         '<p class="ad-od-when">' + esc(whenLabel(o.created_at)) + '</p>' +
         '<p class="ad-od-who"><b>' + esc(o.name) + '</b></p>' +
         phoneLinks(o.phone) +
@@ -821,20 +863,23 @@
         fabricsToTake(o) +
         '<p class="ad-od-sum"><span>Tổng</span><b>' + esc(money(o.subtotal)) +
           (o.has_unpriced ? ' + món Liên hệ' : '') + '</b></p>' +
+        (o.agreed_total != null
+          ? '<p class="ad-od-sum ad-od-agreed"><span>Giá chốt</span><b>' + esc(money(o.agreed_total)) + '</b></p>'
+          : '') +
         // A screenshot of a transfer proves nothing (it is easy to edit): the
         // money has to be seen in the bank app, with the order code in the note.
-        ((o.payment_method === 'qr' || mto) && !paid
+        ((o.payment_method === 'qr' || mto) && state !== 'paid'
           ? '<p class="ad-hint ad-paid-hint">Khách gửi ảnh chuyển khoản qua Zalo chỉ để khớp nhanh. ' +
             'Mở app ngân hàng, thấy tiền về có mã ' + esc(o.code) + ' trong nội dung rồi mới bấm.</p>'
           : '') +
         '<div class="ad-acts">' +
           // Web không tự biết tiền đã về. Anna mở app ngân hàng, thấy nội dung
-          // chuyển khoản trùng mã đơn, rồi bấm nút này.
-          (o.payment_method || mto
-            ? '<button type="button" class="ad-btn' + (paid ? ' on' : '') + '" data-paid="' +
-              (paid ? 'unpaid' : 'paid') + '">' +
-              (paid ? 'Bỏ đánh dấu đã nhận' : 'Đã nhận ' + paidWord) + '</button>'
-            : '') +
+          // chuyển khoản trùng mã đơn, rồi bấm. Khách trả đủ một lần thì bấm
+          // thẳng "Đã nhận đủ", không qua bước 30%.
+          (hasPay && mto && state === 'unpaid'
+            ? '<button type="button" class="ad-btn" data-pay="thirty">Đã nhận trả trước 30%</button>' : '') +
+          (hasPay && state !== 'paid'
+            ? '<button type="button" class="ad-btn" data-pay="full">Đã nhận đủ</button>' : '') +
           (st.next
             ? '<button type="button" class="ad-btn ad-primary" data-to="' + st.next + '">' +
               esc(st.nextLabel) + '</button>'
@@ -846,6 +891,21 @@
             ? '<button type="button" class="ad-btn" data-to="new">Mở lại</button>'
             : '') +
         '</div>' +
+        // Ít dùng (Anna 16/12): số tiền khác, sửa khi bấm nhầm, nhập 0 = chưa nhận
+        (hasPay
+          ? '<details class="ad-pay-more"><summary>Số tiền khác <span aria-hidden="true">▾</span></summary>' +
+              '<div class="ad-pay-form">' +
+                '<label class="ad-f"><span>Giá chốt (đ)</span>' +
+                  '<input name="agreed" inputmode="numeric" placeholder="' +
+                  (o.has_unpriced ? 'Bắt buộc: đơn có món Liên hệ' : 'Để trống = tổng đơn') + '" value="' +
+                  (o.agreed_total != null ? esc(String(o.agreed_total)) : '') + '"></label>' +
+                '<label class="ad-f"><span>Tổng đã nhận tới giờ (đ)</span>' +
+                  '<input name="got" inputmode="numeric" value="' + (got ? esc(String(got)) : '') + '"></label>' +
+                '<p class="ad-hint">Ghi tổng số đã nhận, không phải số vừa nhận thêm. Nhập 0 là về chưa nhận.</p>' +
+                '<button type="button" class="ad-btn ad-primary ad-pay-save">Lưu</button>' +
+              '</div>' +
+            '</details>'
+          : '') +
       '</article>';
     }).join('') : '<div class="ad-empty"><p>Chưa có đơn nào ở mục này.</p></div>';
 
@@ -858,16 +918,53 @@
       });
     });
 
-    el.main.querySelectorAll('.ad-order .ad-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var id = b.closest('.ad-order').getAttribute('data-id');
-        var patch = b.hasAttribute('data-paid')
-          ? { payment_status: b.getAttribute('data-paid') }
-          : { status: b.getAttribute('data-to') };
-        b.disabled = true;
-        window.GemDB.updateOrder(id, patch)
-          .then(function () { toast('Đã cập nhật'); return load(); })
-          .catch(function () { b.disabled = false; toast('Không lưu được', true); });
+    function saveOrder(b, id, patch) {
+      b.disabled = true;
+      window.GemDB.updateOrder(id, patch)
+        .then(function () { toast('Đã cập nhật'); return load(); })
+        .catch(function () { b.disabled = false; toast('Không lưu được', true); });
+    }
+
+    el.main.querySelectorAll('.ad-order').forEach(function (card) {
+      var id = card.getAttribute('data-id');
+      var o = orders.filter(function (x) { return String(x.id) === id; })[0];
+      var fold = card.querySelector('.ad-pay-more');
+
+      // Đơn có món Liên hệ chưa có giá chốt: không tính được 30% hay "đủ"
+      function askAgreed() {
+        fold.open = true;
+        var f = fold.querySelector('[name=agreed]');
+        f.focus();
+        toast('Nhập giá chốt trước', true);
+      }
+
+      card.querySelectorAll('[data-pay]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var total = orderTotal(o);
+          if (total == null) return askAgreed();
+          var got = b.getAttribute('data-pay') === 'thirty' ? thirty(total) : total;
+          saveOrder(b, id, moneyPatch(got, o.agreed_total != null ? o.agreed_total : null, o));
+        });
+      });
+
+      card.querySelectorAll('[data-to]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var to = b.getAttribute('data-to');
+          if (to === 'done' && payState(o) === 'partial') {
+            var total = orderTotal(o);
+            var left = total != null ? ' ' + money(Math.max(total - received(o), 0)) : '';
+            if (!window.confirm('Đơn ' + o.code + ' còn thiếu' + left + '. Vẫn chuyển sang Xong?')) return;
+          }
+          saveOrder(b, id, { status: to });
+        });
+      });
+
+      var save = card.querySelector('.ad-pay-save');
+      if (save) save.addEventListener('click', function () {
+        var agreed = digits(fold.querySelector('[name=agreed]').value);
+        var got = digits(fold.querySelector('[name=got]').value) || 0;
+        if (o.has_unpriced && agreed == null && got > 0) return askAgreed();
+        saveOrder(save, id, moneyPatch(got, agreed, o));
       });
     });
   }
