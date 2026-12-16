@@ -322,16 +322,21 @@ window.GemDB = (function () {
     },
 
     // Cả bài còn nháp, khác posts() ở chỗ đó.
-    // Số việc còn tồn cho các tab: đơn mới, giữ chỗ chưa xác nhận, lời chờ duyệt.
+    // Số việc còn tồn cho các tab, khớp với cái tab đó hiện:
+    // - Đơn hàng: đơn "Cần xử lý" (mới, đã xác nhận, đang gói, đã gửi).
+    // - Đặt lịch: giữ chỗ chưa xác nhận của buổi từ fromISO trở đi (tab chỉ
+    //   hiện các buổi đó, nên giữ chỗ của buổi đã qua không đếm).
+    // - Lời nhắn: lời chờ duyệt.
     // uid + today (YYYY-MM-DD, giờ VN): count that person's open tasks due
     // today or earlier, for the "Việc" tab.
-    adminCounts: function (uid, today) {
+    adminCounts: function (uid, today, fromISO) {
       var n = function (path) {
         return req(path).then(function (rows) { return (rows || []).length; }, function () { return 0; });
       };
       return Promise.all([
-        n('/rest/v1/orders?select=id&status=eq.new'),
-        n('/rest/v1/bookings?select=id&status=eq.held'),
+        n('/rest/v1/orders?select=id&status=in.(new,confirmed,packing,shipped)'),
+        n('/rest/v1/bookings?select=id,sessions!inner(starts_at)&status=eq.held' +
+          (fromISO ? '&sessions.starts_at=gte.' + encodeURIComponent(fromISO) : '')),
         n('/rest/v1/notes?select=id&status=eq.pending'),
         uid && today
           ? n('/rest/v1/tasks?select=id&status=neq.done&assignee=eq.' + encodeURIComponent(uid) +

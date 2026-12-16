@@ -217,7 +217,7 @@
   // Việc tồn hiện ngay trên tab, để mở trang là thấy, không phải bấm từng tab.
   function paintCounts() {
     if (!window.GemDB.adminCounts) return;
-    window.GemDB.adminCounts(me && me.user_id, todayVN()).then(function (c) {
+    window.GemDB.adminCounts(me && me.user_id, todayVN(), sessionsFrom()).then(function (c) {
       el.root.querySelectorAll('.ad-tabs button').forEach(function (b) {
         var n = c[b.getAttribute('data-tab')] || 0;
         var badge = b.querySelector('.ad-tab-count');
@@ -2630,6 +2630,15 @@
     renderSessions();
   }
 
+  // Buổi từ mốc này trở đi mới hiện ở Hôm nay / Đặt lịch, và số trên tab Đặt lịch
+  // cũng chỉ đếm giữ chỗ của các buổi đó.
+  // lấy từ đầu hôm nay theo giờ VN, để buổi sáng nay vẫn còn trong danh sách
+  function sessionsFrom() {
+    var from = new Date();
+    from.setUTCHours(from.getUTCHours() - 24);
+    return from.toISOString();
+  }
+
   function load() {
     var job;
     if (window.GemStudioEditor) window.GemStudioEditor.unmount();
@@ -2657,11 +2666,8 @@
         window.GemDB.staffList()
       ]).then(function (r) { tasks = r[0] || []; staffRows = r[1] || []; });
     } else {
-      // lấy từ đầu hôm nay theo giờ VN, để buổi sáng nay vẫn còn trong danh sách
-      var from = new Date();
-      from.setUTCHours(from.getUTCHours() - 24);
       job = Promise.all([
-        window.GemDB.adminSessions(from.toISOString()),
+        window.GemDB.adminSessions(sessionsFrom()),
         window.GemDB.workshopTypes()
       ]).then(function (r) { sessions = r[0] || []; wtypes = r[1] || []; });
     }
