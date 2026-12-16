@@ -337,6 +337,7 @@
     'products.kit_i6':       { vi: `<strong>Băng urgo</strong> phòng khi lỡ tay`, en: `<strong>Plasters</strong>, just in case` },
     'products.kit_safety':   { vi: `Dụng cụ có đầu nhọn, lưỡi sắc. Trẻ em làm tranh cần có người lớn đồng hành.`, en: `The tools are sharp. Children should craft with an adult.` },
     'products.fabric_note':  { vi: `Vải trong kit là vải vụn, nên họa tiết và màu có thể khác ảnh. Gem chọn vải gần với mẫu nhất.`, en: `The fabric in the kit is scrap fabric, so its pattern and colour may differ from the photos. Gem picks the fabric closest to the design.` },
+    'products.setqua_fabric_note': { vi: `Vải trong set là vải vụn, nên họa tiết và màu có thể khác ảnh. Gem chọn vải gần với mẫu nhất.`, en: `The fabric in the set is scrap fabric, so its pattern and colour may differ from the photos. Gem picks the fabric closest to the design.` },
     'products.kit_buy_h':    { vi: `Chọn mẫu tranh`, en: `Choose a design` },
     'products.kit_next_h':   { vi: `Làm xong tranh rồi?`, en: `Finished your picture?` },
     'products.kit_next1_h':  { vi: `Khoe với Gem`, en: `Show us` },
