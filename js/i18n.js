@@ -348,10 +348,10 @@
     'products.kit_next2_p':  { vi: `Workshop Kinusaiga tại studio, có người hướng dẫn tận tay bằng tiếng Việt hoặc tiếng Anh.`, en: `A Kinusaiga workshop at the studio, taught hands-on in English or Vietnamese.` },
     'products.kit_next2_btn':{ vi: `Xem workshop & đặt lịch`, en: `See the workshop & book` },
     'products.kit_next3_h':  { vi: `Tặng thêm một bộ`, en: `Give one as a gift` },
-    'products.kit_next3_p':  { vi: `14 mẫu, có 5 mẫu Giáng Sinh, độ khó từ 1 sao (nón lá) đến 5 sao (mèo nằm ngửa). Ngoài ra, Gem nhận làm kit theo ảnh hoặc ý tưởng riêng của bạn, giá từ 300.000đ.`, en: `14 designs including 5 for Christmas, from 1 star (conical hat) to 5 stars (belly-up cat). Gem also makes kits from your own photo or idea, from 300,000₫.` },
+    'products.kit_next3_p':  { vi: `Chín mẫu, độ khó từ 1 sao (nón lá) đến 5 sao (mèo nằm ngửa). Ngoài ra, Gem nhận làm kit theo ảnh hoặc ý tưởng riêng của bạn, giá từ 300.000đ.`, en: `Nine designs, from 1 star (conical hat) to 5 stars (belly-up cat). Gem also makes kits from your own photo or idea, from 300,000₫.` },
     'products.kit_next3_btn':{ vi: `Chọn mẫu`, en: `Choose a design` },
     'products.kit_card_h':   { vi: `Kit DIY Kinusaiga`, en: `DIY Kinusaiga kit` },
-    'products.kit_card_p':   { vi: `14 mẫu tranh, có 5 mẫu Giáng Sinh`, en: `14 designs, including 5 for Christmas` },
+    'products.kit_card_p':   { vi: `9 mẫu tranh, độ khó từ 1 đến 5 sao`, en: `9 designs, difficulty from 1 to 5 stars` },
     // difficulty stars on a choice (js/gallery.js): {x} = 1 … 5, half steps
     'products.level_aria':   { vi: `Độ khó {x} trên 5`, en: `Difficulty {x} out of 5` },
     'products.level_hint':   { vi: `Độ khó từ 1 đến 5 sao. Nếu bạn làm lần đầu, nên chọn mẫu 1 sao.`, en: `Difficulty from 1 to 5 stars. If this is your first time, a 1-star design is recommended.` },
