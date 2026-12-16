@@ -55,7 +55,7 @@ Static website cho cửa hàng **Gem Chạm Sắc** — pop-up store sustainabil
 ├── js/studio-layout.js        Định dạng + kiểm tra bố cục studio (dùng chung studio.html / admin.html)
 ├── js/wear.js                 Góc thử đồ: điểm tay / gáy từng khung nhân vật, cách đeo (products.wear), túi tự thiết kế (dùng chung studio.html / admin.html)
 ├── js/studio-editor.js        Tab "Lắp studio" trong admin (chỉ owner): kéo, đổi cỡ, xoay asset — cả trong studio lẫn ngoài cửa
-├── supabase/functions/notify/ Edge Function báo mail cho nhân sự (đơn / workshop / lời nhắn) — xem docs/design.md
+├── supabase/functions/notify/ Edge Function báo mail cho nhân sự (đơn / workshop / lời nhắn; Việc: mail giao việc + nhắc 8:00 theo staff.task_mail) — xem docs/design.md
 ├── supabase/migrations/      SQL chạy tay trong Supabase SQL Editor (khi Claude không có quyền ghi)
 ├── tools/studio-assets.py    Chạy tay khi có tranh mới: ghép dải studio, tách nền nhân vật → images/studio/
 ├── tools/clean-white.py      Xoá phần giấy trắng còn sót trong asset đã tách nền

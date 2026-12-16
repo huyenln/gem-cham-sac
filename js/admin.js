@@ -63,7 +63,8 @@
   var taskWho = 'me';           // me | all | none | <user_id>
   var taskStatus = 'open';      // open | todo | doing | waiting | done
   var editingTask = null;       // null = danh sách, {} = việc mới, {…} = sửa việc
-  var tab = 'today';
+  // admin.html#viec (link trong mail Việc) mở thẳng tab Việc.
+  var tab = location.hash === '#viec' ? 'tasks' : 'today';
   var orderFilter = 'open';   // open | done | all
 
   /* ---------- tiện ích ---------- */

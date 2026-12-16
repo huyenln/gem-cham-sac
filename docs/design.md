@@ -3466,6 +3466,38 @@ bảng thì tab báo "Không tải được dữ liệu", các tab khác vẫn c
   có hạn hôm nay hoặc đã quá hạn.
 - Tên người làm lấy từ `staff.display_name`.
 
+#### Mail Việc: giao việc + nhắc 8 giờ sáng (16/12/2026, Anna duyệt)
+
+Migration `supabase/migrations/20261216c_viec_mail.sql`, Edge Function
+`notify` (thêm kind `task`, `digest`). Đi chung đường mail đơn hàng (pg_net →
+`notify` → `notify_payload()` → Gmail); mail đơn / workshop / lời nhắn giữ nguyên.
+
+- **Mail giao việc:** trigger `tasks_notify_assign` (sau insert / đổi
+  `assignee`). Mỗi lần giao là một dòng `task_mail_events` nên giao lại cùng
+  người vẫn có mail. Không gửi khi tự giao cho mình, khi việc đã Xong, khi chỉ
+  sửa chỗ khác. Người thao tác = `auth.uid()`; Claude ghi bằng SQL thì lúc tạo
+  lấy `created_by`. Chỉ người được giao nhận (không theo `NOTIFY_TO`).
+- **Mail nhắc:** pg_cron job `gem-task-digest` `0 1 * * *` (8:00 giờ Việt
+  Nam) gọi `tasks_digest_kick()`, mỗi nhân sự một lượt. `staff.task_mail`:
+  `own` (mặc định: việc của mình quá hạn / hạn hôm nay / ngày mai),
+  `own_unassigned` (thêm việc chưa giao: tài khoản của Anna), `all` (mọi việc
+  chưa xong, kể cả không hạn: tài khoản chung gemchamsac), `none`. Việc "Chờ
+  người khác" quá hạn vẫn nhắc. Không có gì thì không gửi; mỗi người một mail
+  một ngày (`notify_log` kind `digest`, ref = md5(người + ngày)).
+- Link trong mail: `admin.html#viec` mở thẳng tab Việc.
+- `task_mail_events`, `notify_post()`, `tasks_digest_kick()` chỉ hàm
+  SECURITY DEFINER dùng; `anon` / `authenticated` không gọi / đọc được.
+- Đã thử trên Postgres 16 dựng giả (27 kiểm tra: giao / tự giao / đổi người /
+  việc Xong, SQL không có auth.uid(), chống trùng, 4 kiểu mail nhắc, quyền 3
+  vai, nhánh lời nhắn cũ, câu GRANT-vs-policy). Nội dung mail dựng thử bằng Node.
+- Lên thật: deploy `notify` trước, rồi chạy migration, rồi đặt
+  `staff.task_mail` (câu mẫu ở cuối migration, không ghi email vào repo).
+- Đã lên thật 16/12/2026: `notify` v7, migration `viec_mail`, lịch cron
+  `gem-task-digest` (`0 1 * * *`). Anna `own_unassigned`, tài khoản chung `all`,
+  Mai `own`. GRANT-vs-policy vẫn chỉ 3 dòng cũ.
+- Tiêu đề mail: denomailer ngắt tiêu đề có dấu dài thành header hỏng (mail thử
+  đầu tiên vỡ), nên `notify` tự mã hoá tiêu đề (`encodeSubject`, RFC 2047).
+
 ### Chủ tài khoản quản trị
 
 Cả ba là `owner`. Chưa có ai là `staff` — thêm khi tuyển người.
