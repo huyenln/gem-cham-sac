@@ -1867,6 +1867,81 @@
     requestAnimationFrame(step);
   }
 
+  /* ---------- held: walk while an arrow key or the mouse button is down ----------
+     A held arrow key sends keydown again ~30 times a second. Each one used to
+     start walkTo afresh, from a standstill at the slow start of its easing, so
+     the character crawled (12/2026). Now a press starts a steady walk that
+     lasts while the key (or the mouse button, pressed and held still on the
+     scene) is down, speeding up and slowing down smoothly; a short press
+     still takes one step of KEY_STEP. Any other walk (walkToken) takes over. */
+  var KEY_STEP = 300;            // strip px: one short press of an arrow key
+  var GLIDE_ACC = 6000;          // strip px / s²: full speed in 0.15 s
+  var glide = { raf: 0, token: 0, v: 0, last: 0, keys: [], mouse: null, from: 0, min: 0, dir: 0 };
+
+  function glideWant() {
+    // where the hold points: -1, 0, 1 (and how far it may still go, for braking)
+    var g = glide;
+    if (g.keys.length) return { dir: g.keys[g.keys.length - 1], room: Infinity };
+    if (g.mouse) {
+      var px = (g.mouse.x - stage.getBoundingClientRect().left + cam) / k, d = px - player.x;
+      if (Math.abs(d) * k < 40) return { dir: 0, room: 0 };   // the pointer is on the character: wait there
+      return { dir: d > 0 ? 1 : -1, room: Math.abs(d) - 40 / k };
+    }
+    if (g.min) {   // a short press: finish its step
+      var done = (player.x - g.from) * g.dir;
+      if (done < g.min) return { dir: g.dir, room: g.min - done };
+    }
+    return { dir: 0, room: 0 };
+  }
+
+  function glideStep(now) {
+    var g = glide;
+    if (g.token !== walkToken) { g.raf = 0; g.v = 0; return; }   // another walk took over
+    var dt = Math.min(0.05, Math.max(0, (now - g.last) / 1000));
+    g.last = now;
+    var w = glideWant(), max = SCENE.speed;
+    // brake in time to stop where the step (or the pointer) ends
+    var want = w.dir && w.room > g.v * g.v / (2 * GLIDE_ACC) ? w.dir * max : 0;
+    if (g.v < want) g.v = Math.min(want, g.v + GLIDE_ACC * dt);
+    else if (g.v > want) g.v = Math.max(want, g.v - GLIDE_ACC * dt);
+    var x = player.x + g.v * dt, lo = 120, hi = SCENE.width - 120;
+    if (x <= lo || x >= hi) { x = Math.max(lo, Math.min(hi, x)); g.v = 0; }
+    player.x = x;
+    player.moving = Math.abs(g.v) > 1;   // at a wall, or the pointer reached: stands while held
+    if (player.moving) { player.facing = g.v > 0 ? 1 : -1; player.moved = true; }
+    if (!g.v && !want && !g.mouse && !g.keys.length) {
+      g.raf = 0; g.min = 0;
+      player.moving = false;
+      rest();
+      render(now);
+      return;
+    }
+    render(now);
+    g.raf = requestAnimationFrame(glideStep);
+  }
+
+  // Start (or keep) the steady walk; step = one press's minimum distance in dir.
+  function glideGo(dir, step) {
+    var g = glide;
+    if (dir && step) { g.from = player.x; g.dir = dir; g.min = step; }
+    if (g.raf && g.token === walkToken) return;
+    if (g.raf) cancelAnimationFrame(g.raf);
+    g.token = ++walkToken;   // stops a walk on its way
+    g.v = 0;
+    g.last = performance.now();
+    g.raf = requestAnimationFrame(glideStep);
+  }
+
+  function glideKey(dir, down) {
+    var g = glide;
+    g.keys = g.keys.filter(function (d) { return d !== dir; });
+    if (down) g.keys.push(dir);
+  }
+
+  function glideLetGo() {   // the window lost focus: no key or button is down any more
+    glide.keys = []; glide.mouse = null;
+  }
+
   /* ======================================================================
      UDON SAYS
      ====================================================================== */
@@ -2270,6 +2345,8 @@
   var swiped = 0;   // time of the last swipe: the click that follows is not a tap
   var lastPointer = 'mouse';   // 'mouse' | 'touch' | 'pen', of the last press on the stage
   var lastDown = null;         // where the last press anywhere was (the sheet's double-tap guard)
+  var HOLD_MS = 280;           // the mouse held this long without a drag: walk while held
+  var holdTimer = 0;
   function bindSwipe() {
     var st = null;
     stage.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
@@ -2279,13 +2356,31 @@
       var pc = pickAt(e.clientX, e.clientY, e.pointerType !== 'mouse').piece;   // so are products and stories (where their picture is)
       if (pc && (pc.classList.contains('st-shelf-prod') || pc.getAttribute('data-kind') === 'story')) return;
       st = { x: e.clientX, y: e.clientY, px: player.x, t: performance.now(), lastX: e.clientX, lastT: performance.now(), v: 0, on: false, id: e.pointerId };
+      // The mouse button held still on the scene (not on a name tag): the
+      // character walks towards the pointer while it is held, and stops when
+      // it is let go. A drag before then moves the world as before.
+      clearTimeout(holdTimer);
+      if (e.pointerType === 'mouse' && !e.target.closest('.st-hot-label, .st-zone-label, .st-pick-label')) {
+        var s0 = st;
+        holdTimer = setTimeout(function () {
+          if (st !== s0 || st.on) return;
+          st.hold = true;
+          try { stage.setPointerCapture(s0.id); } catch (x) { /* fine */ }
+          guideDid('walk');
+          glide.mouse = { x: s0.cx != null ? s0.cx : s0.x };
+          glideGo(0, 0);
+        }, HOLD_MS);
+      }
     });
     stage.addEventListener('pointermove', function (e) {
       if (!st || e.pointerId !== st.id) return;
+      if (st.hold) { if (glide.mouse) glide.mouse.x = e.clientX; return; }
+      st.cx = e.clientX;   // where the pointer is now (for a hold that starts later)
       var dx = e.clientX - st.x, dy = e.clientY - st.y;
       if (!st.on) {
         if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy)) return;
         st.on = true;
+        clearTimeout(holdTimer);
         walkToken++;                 // stop any walk in progress
         try { stage.setPointerCapture(e.pointerId); } catch (x) { /* fine */ }
       }
@@ -2303,6 +2398,12 @@
       if (!st || e.pointerId !== st.id) return;
       var was = st;
       st = null;
+      clearTimeout(holdTimer);
+      if (was.hold) {               // let go: the walk slows to a stop there
+        glide.mouse = null;
+        swiped = Date.now();        // the click that follows is not a tap
+        return;
+      }
       if (!was.on) return;
       swiped = Date.now();
       guideDid('walk');
@@ -6039,9 +6140,19 @@
       if (e.key === 'Escape') { closeSheet(); return; }
       if (!modal.hidden || document.body.classList.contains('gb-lock')) return;
       if (e.target.closest && e.target.closest('input, textarea, select')) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); guideDid('walk'); walkTo(player.x + 300); }
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); guideDid('walk'); walkTo(player.x - 300); }
+      var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      // held down, the key repeats: the walk already going keeps going
+      if (!e.repeat) guideDid('walk');
+      glideKey(dir, true);
+      glideGo(dir, e.repeat ? 0 : KEY_STEP);
     });
+    document.addEventListener('keyup', function (e) {
+      if (e.key === 'ArrowRight') glideKey(1, false);
+      if (e.key === 'ArrowLeft') glideKey(-1, false);
+    });
+    window.addEventListener('blur', glideLetGo);
 
     // Keyboard focus on a hotspot (or Udon) brings it into view (not a tap's focus).
     world.addEventListener('focusin', function (e) {
