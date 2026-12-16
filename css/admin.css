@@ -283,7 +283,24 @@
 /* ---------- THANH TOÁN ---------- */
 .ad-od-pay { font-size: var(--text-xs); color: var(--ink-soft); margin: var(--space-1) 0 0; }
 .ad-paid { color: #A6503C; font-weight: 600; }
-.ad-paid.yes { color: var(--sage-deep); }
+.ad-paid.yes, .ad-paid.paid { color: var(--sage-deep); }
+/* đã nhận trả trước 30% / một phần: chưa xong, nhưng không đỏ như chưa nhận */
+.ad-paid.partial { color: #9A6A1E; }
+.ad-od-money { font-size: var(--text-sm); color: var(--ink-body); margin: var(--space-1) 0 0; }
+.ad-od-money b { color: var(--ink-dark); }
+.ad-od-agreed { border-top: 0; padding-top: 0; margin-top: var(--space-1); }
+
+/* "Số tiền khác ▾": ít dùng, gập sẵn dưới các nút (Anna 16/12/2026) */
+.ad-pay-more { margin-top: var(--space-2); }
+.ad-pay-more > summary {
+  display: inline-flex; align-items: center; gap: 0.3em; min-height: 36px;
+  font-size: var(--text-xs); color: var(--ink-soft); cursor: pointer; list-style: none;
+}
+.ad-pay-more > summary::-webkit-details-marker { display: none; }
+.ad-pay-more[open] > summary span { display: inline-block; transform: rotate(180deg); }
+.ad-pay-form { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2); }
+.ad-pay-form .ad-hint { margin: 0; font-size: var(--text-xs); }
+.ad-pay-form .ad-btn { align-self: flex-start; }
 
 /* ==========================================================
    BẢN TIN

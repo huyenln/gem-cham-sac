@@ -68,6 +68,11 @@ and walks through what broke before:
   order    the order form: each field's complaint under the field, a phone
            number that can be called, an address unless picked up; the QR code
            and its amount only when the price is settled
+  tien     (admin) Đơn hàng: "Đã nhận trả trước 30%" only on made-to-order,
+           "Đã nhận đủ" straight from nothing, "Còn thiếu" lists part-paid
+           orders with what is left, "Số tiền khác ▾" sets the total received
+           and the agreed price (asked for first when the order has a "Liên
+           hệ" piece), "Xong" on a part-paid order asks first
   topbar   the top bar fits a phone (320px up), in Vietnamese and English
   motion   a device asking for less motion: no walking, "Hiệu ứng" turns it on
   phone    held sideways the studio fits (one bar, the scene to the bottom);
@@ -251,6 +256,7 @@ class FakeDB:
         self.pricing = None       # settings 'design_pricing' (None: no row)
         self.pricing_saved = []   # what admin wrote there
         self.order_calls = []     # create_order bodies
+        self.order_patches = []   # admin writes to orders: (id, body) (the tien check)
         self.order_reply = None   # over the default answer of create_order (the order check)
         self.payment = None       # settings 'payment' (None: no row, so no payment choice in the form)
 
@@ -329,6 +335,14 @@ class FakeDB:
             self.order_calls.append(json.loads(r.request.post_data))
             reply = dict({'ok': True, 'code': 'GEM-TEST1', 'subtotal': 0, 'has_unpriced': False, 'payment_method': 'cod'}, **(self.order_reply or {}))
             return await r.fulfill(status=200, content_type='application/json', body=json.dumps(reply))
+        if '/rest/v1/orders' in u and m == 'PATCH':
+            b = json.loads(r.request.post_data)
+            i = re.search(r'id=eq\.([^&]+)', u).group(1)
+            self.order_patches.append((i, b))
+            hit = [o for o in self.orders if str(o['id']) == i]
+            for o in hit:
+                o.update(b)
+            return await r.fulfill(status=200, content_type='application/json', body=json.dumps(hit))
         if '/rest/v1/orders' in u and m == 'GET':
             return await r.fulfill(status=200, content_type='application/json', body=json.dumps(self.orders))
         if '/rest/v1/studio_info' in u:
@@ -3057,6 +3071,95 @@ async def order_form(browser, db):
     db.orders = []
 
 
+async def tien(browser, db):
+    print('tien')
+    item = lambda sku, name, price, opt=None: {'sku': sku, 'name_vi': name, 'option_vi': opt, 'qty': 1, 'price': price, 'price_max': None}
+    base = {'phone': '0900000000', 'address': 'Tự đến lấy tại studio', 'note': None, 'created_at': '2026-12-16T03:00:00Z',
+            'amount_paid': 0, 'agreed_total': None, 'paid_at': None, 'payment_status': 'unpaid', 'has_unpriced': False}
+    db.orders = [
+        dict(base, id='o1', code='GEM-KIT1', name='Khách kit', status='confirmed', payment_method=None, subtotal=300000,
+             order_items=[item('kit-kinusaiga-theo-yeu-cau', 'Kit theo yêu cầu', 300000)]),
+        dict(base, id='o2', code='GEM-QR1', name='Khách QR', status='new', payment_method='qr', subtotal=200000,
+             order_items=[item('tui-a', 'Túi', 200000)]),
+        dict(base, id='o3', code='GEM-LH1', name='Khách liên hệ', status='new', payment_method=None, subtotal=0, has_unpriced=True,
+             order_items=[item('mon-x', 'Túi thiết kế', None, 'Thiết kế riêng · GEM-ABC')]),
+        dict(base, id='o4', code='GEM-PART', name='Khách một phần', status='shipped', payment_method=None, subtotal=500000,
+             payment_status='partial', amount_paid=200000,
+             order_items=[item('mon-y', 'Túi thiết kế', 500000, 'Thiết kế riêng · GEM-DEF')]),
+    ]
+    db.order_patches = []
+    pg = await admin_page(browser, db, 412, 900)
+    dialogs = []
+    pg.on('dialog', lambda d: dialogs.append(d.message))
+    await js_click(pg, '.ad-tabs [data-tab="orders"]')
+    await pg.wait_for_timeout(800)
+
+    card = lambda oid: f'.ad-order[data-id="{oid}"]'
+    btns = lambda oid: pg.evaluate("s => [...document.querySelectorAll(s + ' [data-pay]')].map(b => b.textContent)", card(oid))
+    word = lambda oid: pg.evaluate("s => (document.querySelector(s + ' .ad-paid') || {}).textContent", card(oid))
+    last = lambda: db.order_patches[-1] if db.order_patches else (None, {})
+
+    check(await btns('o1') == ['Đã nhận trả trước 30%', 'Đã nhận đủ'], 'made to order, nothing paid: 30% and paid in full')
+    check(await btns('o2') == ['Đã nhận đủ'], 'transfer order: only paid in full')
+    check(await word('o4') == 'đã nhận một phần', 'part-paid (not 30%) reads "đã nhận một phần"')
+    money_o4 = await pg.evaluate("s => document.querySelector(s + ' .ad-od-money').textContent", card('o4'))
+    check('200.000đ' in money_o4 and '500.000đ' in money_o4 and 'còn 300.000đ' in money_o4, f'what is left shows: {money_o4!r}')
+    chips = await pg.evaluate("[...document.querySelectorAll('.ad-filter')].map(b => b.textContent)")
+    check('Chờ tiền 2' in chips and 'Còn thiếu 1' in chips, f'filter counts: {chips}')
+
+    await js_click(pg, card('o1') + ' [data-pay="thirty"]')
+    await pg.wait_for_timeout(600)
+    i, b = last()
+    check(i == 'o1' and b.get('amount_paid') == 90000 and b.get('payment_status') == 'partial' and b.get('paid_at'),
+          f'30% of 300.000đ saved as part paid: {b}')
+    check(await word('o1') == 'đã nhận trả trước 30%', 'then reads "đã nhận trả trước 30%"')
+    check(await btns('o1') == ['Đã nhận đủ'], 'then only "Đã nhận đủ" is left')
+    await pg.screenshot(path=str(OUT / 'tien-30.png'), full_page=True)
+
+    await js_click(pg, card('o2') + ' [data-pay="full"]')
+    await pg.wait_for_timeout(600)
+    i, b = last()
+    check(i == 'o2' and b.get('amount_paid') == 200000 and b.get('payment_status') == 'paid',
+          f'paid in full straight from nothing: {b}')
+
+    n = len(db.order_patches)
+    await js_click(pg, card('o3') + ' [data-pay="thirty"]')
+    await pg.wait_for_timeout(400)
+    is_open = await pg.evaluate("s => document.querySelector(s + ' .ad-pay-more').open", card('o3'))
+    check(len(db.order_patches) == n and is_open, 'a "Liên hệ" order without an agreed price: nothing saved, the fold opens for it')
+    await pg.fill(card('o3') + ' [name=agreed]', '400.000')
+    await pg.fill(card('o3') + ' [name=got]', '120000')
+    await js_click(pg, card('o3') + ' .ad-pay-save')
+    await pg.wait_for_timeout(600)
+    i, b = last()
+    check(i == 'o3' and b.get('agreed_total') == 400000 and b.get('amount_paid') == 120000 and b.get('payment_status') == 'partial',
+          f'"Số tiền khác": agreed price and total received saved: {b}')
+    check(await word('o3') == 'đã nhận trả trước 30%', '120.000đ of 400.000đ reads as 30%')
+
+    await js_click(pg, '.ad-filter[data-filter="owing"]')
+    await pg.wait_for_timeout(300)
+    listed = await pg.evaluate("[...document.querySelectorAll('.ad-order')].map(a => a.dataset.id)")
+    check(sorted(listed) == ['o1', 'o3', 'o4'], f'"Còn thiếu" lists the part-paid orders: {listed}')
+
+    await pg.fill(card('o1') + ' [name=got]', '0')
+    await js_click(pg, card('o1') + ' .ad-pay-save')
+    await pg.wait_for_timeout(600)
+    i, b = last()
+    check(i == 'o1' and b.get('amount_paid') == 0 and b.get('payment_status') == 'unpaid' and b.get('paid_at') is None,
+          f'0 takes it back to nothing received: {b}')
+
+    await js_click(pg, '.ad-filter[data-filter="all"]')
+    await pg.wait_for_timeout(300)
+    await js_click(pg, card('o4') + ' [data-to="done"]')
+    await pg.wait_for_timeout(600)
+    i, b = last()
+    check(any('còn thiếu' in d and '300.000đ' in d for d in dialogs) and i == 'o4' and b == {'status': 'done'},
+          f'"Xong" on a part-paid order asks first ({dialogs})')
+    await pg.screenshot(path=str(OUT / 'tien-all.png'), full_page=True)
+    check(not pg.errors, f'no page errors {pg.errors}')
+    await pg.context.close()
+
+
 async def plphone(browser, db):
     """Phân loại rác on a phone's own screen (11/2026). Safari on an iPhone
     shows about 390 x 664 and a small Android 360 x 640: every bag of levels 1
@@ -5630,7 +5733,7 @@ async def main(which):
         browser = await launch(p)
         for name, fn in (('street', street), ('wear', wear), ('shop', shop), ('spots', spots), ('editor', editor),
                          ('library', library), ('product', product), ('prodlib', prodlib), ('workshop', workshop), ('design', design), ('catalog', catalog), ('kinds', kinds),
-                         ('layers', layers), ('zones', zones), ('cart', cart), ('choices', choices), ('kitlevel', kit_levels), ('kittabs', kit_tabs), ('zither', zither), ('guide', guide), ('vai', vai), ('tui', tui), ('kho', kho), ('guidance', guidance), ('onefab', onefab), ('mau', mau), ('phoi', phoi), ('thudo', thudo), ('taggroup', taggroup), ('phanloai', phanloai), ('phanloai_lv', phanloai_lv), ('racroi', racroi), ('plphone', plphone), ('order', order_form), ('slow', slow), ('launch', launch_bits), ('topbar', topbar), ('motion', motion),
+                         ('layers', layers), ('zones', zones), ('cart', cart), ('choices', choices), ('kitlevel', kit_levels), ('kittabs', kit_tabs), ('zither', zither), ('guide', guide), ('vai', vai), ('tui', tui), ('kho', kho), ('guidance', guidance), ('onefab', onefab), ('mau', mau), ('phoi', phoi), ('thudo', thudo), ('taggroup', taggroup), ('phanloai', phanloai), ('phanloai_lv', phanloai_lv), ('racroi', racroi), ('plphone', plphone), ('order', order_form), ('tien', tien), ('slow', slow), ('launch', launch_bits), ('topbar', topbar), ('motion', motion),
                          ('phone', phone), ('taps', taps), ('homevideo', home_video)):
             if which in (None, name):
                 await fn(browser, db)
