@@ -3638,6 +3638,38 @@ mọi chữ về khoản 30%, kể cả đợt sau (đơn trên 100.000đ, works
   18/11). Giá chuyển khoản và tiền mặt phải như nhau (không thu thêm phí), chỉ dùng tài khoản của
   hộ kinh doanh. Thủ tục và các điểm còn hỏi luật sư nằm trong danh sách riêng của chủ shop.
 
+### Kit Kinusaiga: 5 mẫu Giáng Sinh, giá 280.000đ (16/12/2026)
+
+Anna chốt 16/12: kit thường và kit Giáng Sinh **đồng giá 280.000đ**, 9 Mẫu cũ giữ nguyên. Không Mẫu nào hết
+hàng lúc đưa lên.
+
+**Cùng ngày, đổi sang thẻ riêng** (`20261216b_kit_giang_sinh_rieng.sql`): mục Kit có 3 thẻ — kit thường
+(`kit-kinusaiga`, 9 Mẫu, sort 10), kit theo yêu cầu (sort 20), **kit Giáng Sinh** (`kit-kinusaiga-giang-sinh`,
+5 Mẫu, sort 30, ảnh thẻ `kit-kinusaiga-giang-sinh-thumb.jpg` = lưới 2×2 bốn tranh thành phẩm). Lý do (Anna):
+hết Giáng Sinh chỉ cần bỏ thẻ đó; dịp lễ khác thêm thẻ riêng. Thẻ theo mùa không có thẻ dựng sẵn trong
+`san-pham.html`: `catalog.js` dựng từ database, nên **ẩn thẻ trong admin (Sản phẩm → Sửa → bỏ tích "Đăng lên web") là đủ**, không cần sửa
+code. Chữ tĩnh của khối kit (`products.kit_card_p`, `products.kit_next3_p`) chỉ nói về 9 mẫu thường, không
+nhắc mùa nào. Đoạn dưới đây là lần đầu (gộp vào thẻ thường), giữ lại để biết ảnh / tên dụng cụ:
+
+- **Mẫu:** ông già Noel · mèo Noel · cây thông Noel · vịt Noel · xe tải Giáng Sinh, đứng **đầu** danh
+  sách (mùa Giáng Sinh), chưa có `level`: chip hiện tên, không sao. Có độ khó thì điền ở admin →
+  Sản phẩm → Sửa → "Độ khó (sao)"; hết mùa thì bấm Hết hoặc xoá Mẫu trong admin.
+- **Ảnh** `images/products/kit-kinusaiga-{ong-gia-noel,meo-noel,cay-thong-noel,vit-noel,xe-tai-giang-sinh}.jpg`
+  = poster gộp 1080×1350 (ảnh mở hộp có ghi tên món, dưới là hộp kit + thành phẩm; xe tải chưa có
+  thành phẩm nên chỉ có ảnh mở hộp). Anna chọn **dùng nguyên poster, có in giá 280.000đ**: đổi giá thì
+  phải làm lại 5 ảnh này. Ông già Noel chưa có ảnh mở hộp (bán hết): mẫu Noel ghép lên ảnh mở hộp của
+  kit mèo. Tranh mèo trên kệ còn hai sọc trắng chưa nhét vải: đã phủ bằng vải dệt kim be như ảnh hoàn thiện.
+- **Tên dụng cụ theo poster** (Anna 16/12): "Dụng cụ nhét vải" (thay "dụng cụ thùa khuyết"), "Kéo cắt"
+  (thay "kéo cắt vải"); EN "Fabric-tucking tool", "Snips". Sửa ở `products.kit_i3/i4` (`js/i18n.js` +
+  fallback HTML) và `notes_vi/en` của thẻ (migration).
+- **Chữ:** lần đầu ghi "14 mẫu tranh, có 5 mẫu Giáng Sinh"; khi tách thẻ đã trả về "9 mẫu tranh, độ khó từ 1
+  đến 5 sao" / "Chín mẫu…". Thẻ Giáng Sinh: "5 mẫu tranh Giáng Sinh" (`desc_*` trong database).
+- **Dữ liệu:** `supabase/migrations/20261216_kit_kinusaiga_giang_sinh.sql` — **chạy sau khi merge** (ảnh
+  phải có trên web trước). Thêm 5 Mẫu vào đầu `options.choices` và `gallery` (giữ nguyên phần admin đã
+  sửa), giá 280000, đổi tên dụng cụ trong ghi chú. Chạy lại không sinh Mẫu trùng.
+- Ngưỡng chuyển khoản trước 250.000đ (đơn giao tận nơi) không đổi: một kit 280.000đ giao tận nơi vẫn
+  phải chuyển khoản trước như khi kit 250.000đ.
+
 ### Thanh toán: tự đến lấy, ngưỡng 250.000đ, ảnh chuyển khoản, trả trước 30% (18/11/2026)
 
 Anna chốt 18/11 (bàn kỹ: hàng có sẵn **không** thu trả trước 30% — rủi ro thật là bom hàng khi giao,
