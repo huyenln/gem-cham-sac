@@ -201,6 +201,7 @@
     'basket.recv_ship_p':   { vi: `Gem giao qua app xe công nghệ (Grab, Xanh SM). Cách giao và phí ship, Gem sẽ nhắn bạn qua Zalo để thống nhất. Bạn đồng ý rồi Gem mới gửi hàng.`, en: `Gem delivers through a ride-hailing app (Grab, Xanh SM). Gem will message you on Zalo to agree the delivery method and shipping fee. Gem only sends your order once you agree.` },
     'basket.recv_pick':     { vi: `Nhận tại studio · Miễn phí`, en: `Collect at the studio · Free` },
     'basket.recv_pick_p':   { vi: `Ghé Gem ở tầng 3, 114 Lê Gia Đỉnh, từ 9:00 đến 19:00. Gem giữ hàng và nhắn hẹn ngày với bạn.`, en: `Visit Gem on the 3rd floor, 114 Lê Gia Đỉnh, from 9:00 to 19:00. Gem holds your order and messages you to arrange a day.` },
+    'basket.fabric_note':   { vi: `Sản phẩm làm từ vải vụn nên họa tiết có thể khác ảnh. Muốn xem vải thật trước, bạn ghi vào ghi chú, Gem gửi ảnh qua Zalo khi xác nhận đơn.`, en: `Our pieces are made from scrap fabric, so the pattern may differ from the photos. To see the real fabric first, say so in the note and Gem will send you photos on Zalo when confirming your order.` },
     'basket.send':          { vi: `Gửi đơn cho Gem`, en: `Send order to Gem` },
     'basket.sending':       { vi: `Đang gửi...`, en: `Sending...` },
     'basket.err_name':      { vi: `Bạn cho chúng mình xin tên nhé.`, en: `Please tell us your name.` },
@@ -1022,6 +1023,8 @@
         // what the details are for, and what sending the order agrees to
         '<p class="gb-legal" data-i18n-html="basket.legal">Gem dùng thông tin này chỉ để xử lý đơn và liên lạc với bạn về đơn. ' +
           'Bấm “Gửi đơn cho Gem” là bạn đồng ý với <a href="chinh-sach.html" target="_blank" rel="noopener">điều kiện mua hàng và cách Gem dùng thông tin của bạn</a>.</p>' +
+        // scrap fabric may not match the photos (Anna 16/12/2026)
+        '<p class="gb-fine" data-i18n="basket.fabric_note">Sản phẩm làm từ vải vụn nên họa tiết có thể khác ảnh. Muốn xem vải thật trước, bạn ghi vào ghi chú, Gem gửi ảnh qua Zalo khi xác nhận đơn.</p>' +
         // above the button: under it the line sat below the fold on a phone
         '<p class="gb-err" role="alert" hidden></p>' +
         '<button type="submit" class="btn btn-primary gb-submit" data-i18n="basket.send">Gửi đơn cho Gem</button>' +

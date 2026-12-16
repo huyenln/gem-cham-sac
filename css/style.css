@@ -1741,7 +1741,8 @@ html[lang="en"] .season-card.done::before { content: '✓ wrapped'; }
   background: var(--sage-deep);
 }
 .kit-list strong { color: var(--ink-dark); font-weight: 600; }
-.kit-safety {
+.kit-safety,
+.fabric-note {
   margin: var(--space-5) 0 0;
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--kraft);
