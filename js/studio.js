@@ -164,6 +164,7 @@
     'studio.list_view':    { vi: `Xem dạng danh sách`, en: `List view` },
     'studio.list_short':   { vi: `Danh sách`, en: `List` },
     'studio.back_web':     { vi: `Về trang web`, en: `Back to website` },
+    'studio.back_short':   { vi: `Về web`, en: `Website` },
     'studio.nav_aria':     { vi: `Đi tới khu`, en: `Go to` },
     'studio.go_door':      { vi: `Cửa vào`, en: `Entrance` },
     'studio.go_fitting':   { vi: `Thử đồ`, en: `Fitting` },
@@ -469,6 +470,8 @@
     'studio.motion_on':     { vi: `Đã bật hiệu ứng — nhân vật sẽ bước đi.`, en: `Motion on — your character walks.` },
     'studio.motion_off':    { vi: `Đã tắt hiệu ứng — nhân vật tới thẳng chỗ bạn chạm.`, en: `Motion off — your character just appears where you tap.` },
     'studio.motion_calm':   { vi: `Máy bạn đang bật "giảm chuyển động" nên nhân vật không bước. Muốn xem đi lại thì bấm "Hiệu ứng" ở trên nhé.`, en: `Your device asks for less motion, so your character doesn't walk. Tap "Motion" at the top to turn it on.` },
+    'studio.motion_calm_help': { vi: `Máy bạn đang bật "giảm chuyển động" nên nhân vật không bước. Muốn xem đi lại thì bật "Hiệu ứng" trong nút "?" nhé.`, en: `Your device asks for less motion, so your character doesn't walk. Turn on "Motion" under the "?" button.` },
+    'studio.motion_p':      { vi: `Nhân vật bước đi và các hiệu ứng chuyển động.`, en: `Your character walks, and things move.` },
     'studio.prod_out':      { vi: `Món này đang tạm hết, bạn ghé lại sau nhé.`, en: `This one's sold out for now — check back soon.` },
     'studio.pt_extra':     { vi: `Tự chỉnh: tông màu, họa tiết, chất vải, tự vẽ, ảnh, lời nhắn`, en: `Fine-tune: colours, prints, fabrics, a drawing, a photo, a note` },
     'studio.pt_size':      { vi: `Cỡ nét`, en: `Brush size` },
@@ -560,6 +563,16 @@
     document.documentElement.classList.toggle('st-calm', reduceMotion);
     var b = document.querySelector('.st-motion');
     if (b) b.setAttribute('aria-pressed', String(!reduceMotion));
+    // the same switch in the "?" sheet (where it lives on a phone)
+    var s = document.querySelector('[data-motion-toggle]');
+    if (s) { s.setAttribute('aria-checked', String(!reduceMotion)); s.textContent = t(reduceMotion ? 'studio.bn_off' : 'studio.bn_on'); }
+  }
+
+  function toggleMotion() {
+    reduceMotion = !reduceMotion;
+    try { localStorage.setItem('gem-motion', reduceMotion ? 'off' : 'on'); } catch (e) { /* private mode */ }
+    syncMotion();
+    say(reduceMotion ? 'studio.motion_off' : 'studio.motion_on', 3000);
   }
 
   syncMotion();   // before anything animates (the button itself comes later)
@@ -568,18 +581,14 @@
     syncMotion();
     var b = document.querySelector('.st-motion');
     if (!b) return;
-    b.addEventListener('click', function () {
-      reduceMotion = !reduceMotion;
-      try { localStorage.setItem('gem-motion', reduceMotion ? 'off' : 'on'); } catch (e) { /* private mode */ }
-      syncMotion();
-      say(reduceMotion ? 'studio.motion_off' : 'studio.motion_on', 3000);
-    });
+    b.addEventListener('click', toggleMotion);
     // The device asks for less motion and nobody chose yet: say why the
     // character doesn't walk, once.
     var told = false;
     try { told = !!localStorage.getItem('gem-motion') || localStorage.getItem('gem-motion-told') === '1'; } catch (e) { told = true; }
     if (systemCalm && !told) {
-      setTimeout(function () { say('studio.motion_calm', 7000); }, 2500);
+      // on a phone the button is not in the top bar but in the "?" sheet
+      setTimeout(function () { say(b.offsetParent ? 'studio.motion_calm' : 'studio.motion_calm_help', 7000); }, 2500);
       try { localStorage.setItem('gem-motion-told', '1'); } catch (e) { /* ignore */ }
     }
   }
@@ -2196,6 +2205,9 @@
           return '<li><span>' + esc(p.name) + '</span><button type="button" class="st-help-go" data-help-go="' + i + '" data-i18n="studio.help_go">' +
             esc(t('studio.help_go')) + '</button></li>';
         }).join('') + '</ul>' : '') +
+      // "Hiệu ứng": in the top bar from 768px, here on a phone (css hides this row where the bar has it)
+      '<div class="st-bn st-mo-row"><div><b data-i18n="studio.motion">' + esc(t('studio.motion')) + '</b>' + tr('p', 'studio.motion_p', ' class="st-bn-p"') + '</div>' +
+        '<button type="button" class="st-bn-sw" role="switch" aria-checked="' + !reduceMotion + '" data-motion-toggle>' + esc(t(reduceMotion ? 'studio.bn_off' : 'studio.bn_on')) + '</button></div>' +
       // surprises out on the street (falling litter now, more later)
       '<div class="st-bn"><div><b data-i18n="studio.bn_h">' + esc(t('studio.bn_h')) + '</b>' + tr('p', 'studio.bn_p', ' class="st-bn-p"') + '</div>' +
         '<button type="button" class="st-bn-sw" role="switch" aria-checked="' + bnOn() + '" data-bn-toggle>' + esc(t(bnOn() ? 'studio.bn_on' : 'studio.bn_off')) + '</button></div>' +
@@ -2209,6 +2221,7 @@
       e.currentTarget.setAttribute('aria-checked', String(on));
       e.currentTarget.textContent = t(on ? 'studio.bn_on' : 'studio.bn_off');
     });
+    sheetBody.querySelector('[data-motion-toggle]').addEventListener('click', toggleMotion);
     sheetBody.querySelectorAll('[data-help-go]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = list[+b.getAttribute('data-help-go')];
