@@ -8,7 +8,14 @@
    Scrolling reveals it from the top (a clip rect, cheap on phones), a knot
    tightens where it enters each card, and a needle leads while it is in the
    open. Less motion asked for: the whole thread, no needle. Decorative only:
-   aria-hidden, no text, no clicks. */
+   aria-hidden, no text, no clicks.
+
+   Other pages (16/12/2026: Câu chuyện, Mô hình) give a card selector in
+   data-thread. There the cards sit under headings and text, so the thread
+   never cuts across to a card's corner: it runs down the right margin and,
+   where a card reaches that margin (the right column of a grid), it tucks
+   in at the card's right edge, runs hidden behind it and comes back out
+   near its bottom. Index keeps data-thread empty and the layout above. */
 (function () {
   var run = document.querySelector('[data-thread]');
   if (!run || !window.SVGElement || !document.createElementNS) return;
@@ -72,6 +79,7 @@
 
     var secs = run.querySelectorAll(':scope > section');
     if (!secs.length) return;
+    var side = (run.getAttribute('data-thread') || '').trim();
     var first = box(secs[0]);
     var pt = [W / 2, Math.max(8, first.t + 16)];
     var d = ['M' + pt[0] + ' ' + pt[1]];
@@ -79,6 +87,7 @@
 
     for (var i = 0; i < secs.length; i++) {
       var s = secs[i];
+      if (side) { pt = margin(d, s, pt, W, side); continue; }
       var card = s.querySelector('.studio-teaser, .season-banner, .ws-teaser, .email-section');
       var inner = box(s.querySelector('.container, .container-narrow') || s);
       var cs = s.querySelector('.container, .container-narrow');
@@ -117,6 +126,40 @@
       samples.push([l, p.x, p.y]);
     }
     tick();
+  }
+
+  // other pages: down the right margin of one section, tucking into each
+  // card that reaches that margin; returns where the thread leaves it
+  function margin(d, s, pt, W, sel) {
+    var cs = s.querySelector('.container, .container-narrow, .prose');
+    var inner = box(cs || s);
+    var pad = cs ? parseFloat(getComputedStyle(cs).paddingRight) || 0 : 0;
+    var gutR = inner.r - pad;
+    var gx = gutR + Math.max(8, Math.min(40, (W - gutR) / 2));
+    if (gx > W - 6) gx = W - 6;
+    var sb = box(s), top = sb.t + 24, bot = sb.b - 24;
+    var head = s.querySelector('.section-header, h2');
+    to(d, pt, [gx, top]);
+    if (head) addKnot(gx, box(head).t + 10);
+    var y = top;
+    var list = s.querySelectorAll(sel);
+    for (var j = 0; j < list.length; j++) {
+      var c = box(list[j]);
+      // only the right column, one card per row, tall enough to tuck into
+      if (c.r < gutR - 24 || c.t < y + 12 || c.b - c.t < 90 || c.b > bot) continue;
+      var inY = c.t + 22, outY = c.b - 22;
+      down(d, gx, y, inY - 4);
+      d.push('L' + (c.r - 2) + ' ' + inY);
+      addKnot(c.r, inY);
+      // hidden behind the card
+      d.push('L' + (c.r - 18) + ' ' + (inY + 10) + ' L' + (c.r - 18) + ' ' + outY);
+      d.push('L' + (c.r - 2) + ' ' + (outY + 4));
+      to(d, [c.r - 2, outY + 4], [gx, c.b + 6]);
+      cards.push(c);
+      y = c.b + 6;
+    }
+    if (bot > y) down(d, gx, y, bot);
+    return [gx, Math.max(y, bot)];
   }
 
   function addKnot(x, top, start) {
