@@ -3492,6 +3492,11 @@ Migration `supabase/migrations/20261216c_viec_mail.sql`, Edge Function
   vai, nhánh lời nhắn cũ, câu GRANT-vs-policy). Nội dung mail dựng thử bằng Node.
 - Lên thật: deploy `notify` trước, rồi chạy migration, rồi đặt
   `staff.task_mail` (câu mẫu ở cuối migration, không ghi email vào repo).
+- Đã lên thật 16/12/2026: `notify` v7, migration `viec_mail`, lịch cron
+  `gem-task-digest` (`0 1 * * *`). Anna `own_unassigned`, tài khoản chung `all`,
+  Mai `own`. GRANT-vs-policy vẫn chỉ 3 dòng cũ.
+- Tiêu đề mail: denomailer ngắt tiêu đề có dấu dài thành header hỏng (mail thử
+  đầu tiên vỡ), nên `notify` tự mã hoá tiêu đề (`encodeSubject`, RFC 2047).
 
 ### Chủ tài khoản quản trị
 
