@@ -163,6 +163,7 @@
     'studio.loading':      { vi: `Đang mở cửa studio…`, en: `Opening the studio door…` },
     'studio.list_view':    { vi: `Xem dạng danh sách`, en: `List view` },
     'studio.list_short':   { vi: `Danh sách`, en: `List` },
+    'studio.back_web':     { vi: `Về trang web`, en: `Back to website` },
     'studio.nav_aria':     { vi: `Đi tới khu`, en: `Go to` },
     'studio.go_door':      { vi: `Cửa vào`, en: `Entrance` },
     'studio.go_fitting':   { vi: `Thử đồ`, en: `Fitting` },

@@ -68,6 +68,18 @@
 
 .st-long { display: none; }
 
+/* "← Về trang web": the way out of the studio, first of the controls on the right.
+   Shown from 768px up: on a phone the bar has no room left for it (layout for
+   phones still to be settled), so there the logo remains the way back. */
+.st-back {
+  display: none; align-items: center; gap: 6px;
+  min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--sage-deep); background: var(--paper-white); color: var(--ink-dark);
+  font-size: var(--text-sm); font-weight: 500; white-space: nowrap;
+}
+.st-back:hover { background: var(--paper-cream); color: var(--ink-dark); }
+.st-back:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: 2px; }
+
 /* "Hiệu ứng": on / off for walking + motion */
 .st-motion {
   min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer;
@@ -896,6 +908,7 @@ html:has(.studio-page) { overscroll-behavior: none; }   /* own rule: a Safari wi
 /* ---------- DESKTOP ---------- */
 @media (min-width: 768px) {
   .st-top { padding-left: var(--space-6); padding-right: var(--space-6); }
+  .st-back { display: inline-flex; }
   .st-long { display: inline; }
   .st-short { display: none; }
 
@@ -2160,6 +2173,7 @@ input.pt-done-name:focus { border-bottom-style: solid; border-bottom-color: var(
   .st-brand img { width: 30px; height: 30px; }
   .st-long { display: none; }
   .st-short { display: inline; }
+  .st-back { display: none; }   /* a landscape phone: no room, as upright */
   .st-list-link { min-height: 36px; }
   .st-motion { min-height: 32px; padding: 0 10px; }
   .st-nav {
