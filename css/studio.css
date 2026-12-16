@@ -19,6 +19,9 @@
    caret in a button (a browser in caret-browsing mode, F7, blinks one
    wherever the selection lands). Words worth copying stay selectable. */
 .studio-page button, .studio-page [role="button"], .studio-page summary { -webkit-user-select: none; user-select: none; }
+/* The same for the top bar: a click on the scene (not selectable) put the
+   caret in the nearest text left, "Gem Studio 2D". Nothing up there to copy. */
+.st-top, .st-sr { -webkit-user-select: none; user-select: none; }
 
 /* ---------- TOP BAR ---------- */
 .st-top {
@@ -915,6 +918,9 @@ html:has(.studio-page) { overscroll-behavior: none; }   /* own rule: a Safari wi
   .st-top { padding-left: var(--space-6); padding-right: var(--space-6); }
   .st-motion { display: inline-block; }
   .st-bn.st-mo-row { display: none; }
+  /* "Về trang web" sits right after the name, where the eye starts (Anna 16/12/2026) */
+  .st-brand { margin-right: 0; }
+  .st-back { margin-right: auto; }
   .st-long { display: inline; }
   .st-short { display: none; }
 
