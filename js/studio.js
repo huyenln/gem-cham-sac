@@ -415,7 +415,7 @@
     'studio.pt_prints':    { vi: `Họa tiết (chọn bao nhiêu cũng được)`, en: `Prints (pick any)` },
     'studio.pt_fabrics':   { vi: `Chất vải`, en: `Fabrics` },
     'studio.pt_other':     { vi: `Khác:`, en: `Other:` },
-    'studio.pt_other_ph':  { vi: `vd: lụa, vải áo dài cũ`, en: `e.g. silk, an old áo dài` },
+    'studio.pt_other_ph':  { vi: `vd: lụa`, en: `e.g. silk` },
     'studio.pt_gem':       { vi: `Để Gem chọn`, en: `Let Gem choose` },
     'studio.pt_draw':      { vi: `Tự vẽ`, en: `Draw it` },
     'studio.pt_draw_p':    { vi: `Không bắt buộc. Vẽ hình, chữ hay bố cục bạn muốn, Gem may theo tinh thần đó.`, en: `Optional. Sketch a shape, a letter or a layout and Gem sews in that spirit.` },
