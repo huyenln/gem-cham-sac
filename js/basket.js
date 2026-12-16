@@ -196,15 +196,16 @@
     'basket.f_note_ph':     { vi: `Màu bạn thích, gói quà, ngày cần nhận…`, en: `Colours you like, gift wrap, when you need it…` },
     // How the order reaches the customer (Anna 18/11/2026): two plain choices at the top of the form
     'basket.recv_h':        { vi: `Cách nhận hàng`, en: `How you'll get it` },
-    'basket.recv_ship':     { vi: `Giao tận nơi`, en: `Delivery` },
-    'basket.recv_ship_p':   { vi: `Bạn thanh toán phí giao hàng. Gem sẽ báo phí qua Zalo theo số điện thoại bạn cung cấp.`, en: `You pay the shipping. Gem will tell you the fee by message.` },
-    'basket.recv_pick':     { vi: `Đặt trước, nhận tại studio`, en: `Reserve and collect at the studio` },
-    'basket.recv_pick_p':   { vi: `Gem giữ hàng cho bạn. Bạn thanh toán khi đến nhận (tiền mặt hoặc chuyển khoản) hoặc chuyển khoản trước.`, en: `Gem holds your order. Pay when you collect it (cash or bank transfer), or transfer in advance.` },
+    // Hai lựa chọn nhận hàng, câu chữ Anna chốt 16/12/2026
+    'basket.recv_ship':     { vi: `Giao tận nơi · Phí ship tùy địa chỉ`, en: `Delivery · Shipping fee depends on your address` },
+    'basket.recv_ship_p':   { vi: `Gem giao qua app xe công nghệ (Grab, Xanh SM). Cách giao và phí ship, Gem sẽ nhắn bạn qua Zalo để thống nhất. Bạn đồng ý rồi Gem mới gửi hàng.`, en: `Gem delivers through a ride-hailing app (Grab, Xanh SM). Gem will message you on Zalo to agree the delivery method and shipping fee. Gem only sends your order once you agree.` },
+    'basket.recv_pick':     { vi: `Nhận tại studio · Miễn phí`, en: `Collect at the studio · Free` },
+    'basket.recv_pick_p':   { vi: `Ghé Gem ở tầng 3, 114 Lê Gia Đỉnh, từ 9:00 đến 19:00. Gem giữ hàng và nhắn hẹn ngày với bạn.`, en: `Visit Gem on the 3rd floor, 114 Lê Gia Đỉnh, from 9:00 to 19:00. Gem holds your order and messages you to arrange a day.` },
     'basket.send':          { vi: `Gửi đơn cho Gem`, en: `Send order to Gem` },
     'basket.sending':       { vi: `Đang gửi...`, en: `Sending...` },
     'basket.err_name':      { vi: `Bạn cho chúng mình xin tên nhé.`, en: `Please tell us your name.` },
     'basket.err_phone':     { vi: `Số điện thoại chưa đúng. Bạn xem lại giúp chúng mình nhé.`, en: `That phone number doesn't look right. Please check it.` },
-    'basket.err_addr':      { vi: `Vui lòng điền địa chỉ nhận hàng, hoặc chọn “Đặt trước, nhận tại studio”.`, en: `Please enter a delivery address, or choose to reserve and collect at the studio.` },
+    'basket.err_addr':      { vi: `Vui lòng điền địa chỉ nhận hàng, hoặc chọn “Nhận tại studio”.`, en: `Please enter a delivery address, or choose to collect at the studio.` },
 
     'basket.chat_h':        { vi: `Bạn muốn nhắn qua đâu?`, en: `Where would you like to message us?` },
     'basket.chat_p':        { vi: `Chúng mình đã copy nội dung giỏ hàng — bạn chỉ cần dán vào cửa sổ chat là xong.`, en: `We've copied your basket — just paste it into the chat window.` },
@@ -231,7 +232,7 @@
     'basket.pay_qr':        { vi: `Chuyển khoản QR`, en: `Bank transfer (QR)` },
     'basket.pay_qr_p':      { vi: `Quét mã, số tiền và mã đơn điền sẵn.`, en: `Scan the code — amount and order code are filled in.` },
     'basket.pay_qr_open_p': { vi: `Gem nhắn bạn tổng tiền kèm mã QR sau khi chốt giá.`, en: `Gem will message you the total and a QR code once the price is settled.` },
-    'basket.prepay_required': { vi: `Đơn giao tận nơi này cần chuyển khoản trước. Vui lòng chọn “Chuyển khoản QR”, hoặc chọn “Đặt trước, nhận tại studio”.`, en: `This delivery order must be paid by transfer in advance. Please choose “Bank transfer (QR)”, or reserve and collect at the studio.` },
+    'basket.prepay_required': { vi: `Đơn giao tận nơi này cần chuyển khoản trước. Vui lòng chọn “Chuyển khoản QR”, hoặc chọn “Nhận tại studio”.`, en: `This delivery order must be paid by transfer in advance. Please choose “Bank transfer (QR)”, or collect at the studio.` },
     // {x}: the threshold (settings.payment.prepay_threshold), shown when "Trả khi nhận" is locked
     'basket.prepay_note':   { vi: `Đơn giao tận nơi từ {x} cần chuyển khoản trước. Đơn nhận tại studio có thể thanh toán khi đến nhận.`, en: `Delivery orders from {x} are paid by transfer in advance. Orders collected at the studio can be paid on collection.` },
     'basket.copy':          { vi: `Chép`, en: `Copy` },
@@ -271,7 +272,7 @@
     'basket.txt_name':      { vi: `Tên`, en: `Name` },
     'basket.txt_phone':     { vi: `SĐT`, en: `Phone` },
     'basket.txt_addr':      { vi: `Địa chỉ`, en: `Address` },
-    'basket.txt_pickup':    { vi: `Đặt trước, nhận tại studio`, en: `Reserved, to collect at the studio` },
+    'basket.txt_pickup':    { vi: `Nhận tại studio`, en: `Collect at the studio` },
     'basket.txt_prepay':    { vi: `Trả trước 30% sau khi Gem xác nhận`, en: `30% in advance once Gem confirms` },
     'basket.txt_note':      { vi: `Ghi chú`, en: `Note` }
   };
@@ -991,10 +992,10 @@
         '<fieldset class="gb-pay gb-recv">' +
           '<legend data-i18n="basket.recv_h">Cách nhận hàng</legend>' +
           '<label class="gb-pay-opt"><input type="radio" name="recv" value="ship" checked>' +
-            '<span class="gb-pay-text"><b data-i18n="basket.recv_ship">Giao tận nơi</b>' +
+            '<span class="gb-pay-text"><b data-i18n="basket.recv_ship">Giao tận nơi · Phí ship tùy địa chỉ</b>' +
             '<small data-i18n="basket.recv_ship_p"></small></span></label>' +
           '<label class="gb-pay-opt"><input type="radio" name="recv" value="pickup">' +
-            '<span class="gb-pay-text"><b data-i18n="basket.recv_pick">Đặt trước, tự đến lấy tại studio</b>' +
+            '<span class="gb-pay-text"><b data-i18n="basket.recv_pick">Nhận tại studio · Miễn phí</b>' +
             '<small data-i18n="basket.recv_pick_p"></small></span></label>' +
         '</fieldset>' +
         '<label class="gb-field">' +
