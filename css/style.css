@@ -3640,9 +3640,9 @@ html.intro-done .hero-content > :nth-child(5) { animation-delay: 0.32s; }
   .intro, .intro-hoop, .intro-eyebrow, html.intro-done .hero-content > * { animation: none; transition: none; }
 }
 
-/* HOME: đường chỉ nối các mục (js/thread.js, chỉ index.html). The svg sits
-   under the sections, so the thread hides behind each card as if sewn
-   through it; knots and the needle sit on top. */
+/* Đường chỉ nối các mục (js/thread.js): index.html, cau-chuyen.html,
+   mo-hinh.html. The svg sits under the sections, so the thread hides behind
+   each card as if sewn through it; knots and the needle sit on top. */
 .thread-run { position: relative; overflow-x: clip; }
 .thread-run > section { position: relative; z-index: 1; }
 .thread-svg {
@@ -3675,4 +3675,31 @@ html.intro-done .hero-content > :nth-child(5) { animation-delay: 0.32s; }
 .thread-needle ellipse { fill: var(--paper-white); }
 @media (prefers-reduced-motion: reduce) {
   .thread-knot { transition: none; }
+}
+
+/* Đường may ngắn dưới tiêu đề trang con (16/12/2026): the same thread as on
+   the home page (colour, stitch length, knot), sewn once when the page
+   opens, no needle. Sản phẩm, Chính sách, Ghé thăm, Workshop, Đối tác,
+   Season 02, Bản tin. Decorative only (aria-hidden). */
+.hero-seam {
+  display: block; position: relative;
+  width: 136px; height: 12px; margin: 0 auto var(--space-5);
+  pointer-events: none;
+}
+.hero-seam::before {
+  content: ''; position: absolute; left: 0; right: 7px; top: 5px; height: 2.4px;
+  background: repeating-linear-gradient(90deg, var(--sage-deep) 0 9px, transparent 9px 16px);
+  border-radius: 2px; opacity: .85;
+  animation: seam-sew 1.1s cubic-bezier(.5, 0, .3, 1) .3s both;
+}
+.hero-seam::after {
+  content: ''; position: absolute; right: 0; top: 0.5px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--sage-deep); box-shadow: 0 0 0 3px var(--paper-cream);
+  animation: seam-knot .35s cubic-bezier(.3, 1.6, .5, 1) 1.35s both;
+}
+@keyframes seam-sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes seam-knot { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-seam::before, .hero-seam::after { animation: none; }
 }
