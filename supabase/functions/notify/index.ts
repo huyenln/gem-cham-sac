@@ -180,6 +180,34 @@ function render(m: Mail) {
   return { text, html: asciiHtml(html) };
 }
 
+// denomailer turns a non-ASCII subject into one quoted-printable word and
+// breaks it with "=\r\n" after 74 characters: in a header that ends the
+// header block, so a long Vietnamese subject ("[Gem] Việc mới: ...") arrived
+// broken with the headers spilled into the body. It leaves a plain-ASCII
+// subject alone, so we encode it ourselves: RFC 2047 base64 words of at most
+// 36 bytes (header lines stay under 78), folded with "\r\n " (a valid header
+// fold), after an ASCII lead so the result never starts with "=?".
+function encodeSubject(s: string) {
+  s = s.replace(/[\r\n\t]+/g, ' ').trim();
+  const lead = '[Gem] ';
+  const rest = s.startsWith(lead) ? s.slice(lead.length) : s;
+  if (!/[^\x20-\x7e]/.test(rest)) return lead + rest;
+  const enc = new TextEncoder();
+  const words: string[] = [];
+  let chunk: number[] = [];
+  const flush = () => {
+    if (chunk.length) words.push(`=?utf-8?B?${btoa(String.fromCharCode(...chunk))}?=`);
+    chunk = [];
+  };
+  for (const ch of rest) {
+    const b = enc.encode(ch);
+    if (chunk.length + b.length > 36) flush();
+    chunk.push(...b);
+  }
+  flush();
+  return lead + words.join('\r\n ');
+}
+
 function asciiHtml(s: string) {
   let out = '';
   for (const ch of s) {
@@ -222,7 +250,7 @@ Deno.serve(async (req) => {
     connection: { hostname: 'smtp.gmail.com', port: 465, tls: true, auth: { username: user, password: pass } },
   });
   try {
-    await client.send({ from: `Gem Chạm Sắc <${user}>`, to, subject: mail.subject, content: text, html });
+    await client.send({ from: `Gem Chạm Sắc <${user}>`, to, subject: encodeSubject(mail.subject), content: text, html });
   } catch (e) {
     console.error('notify: send failed', kind, id, String(e));
     await rpc('notify_unclaim', { p_kind: kind, p_id: p.ref || id }).catch(() => {});   // digest claims a per-day ref
