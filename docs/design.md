@@ -3647,7 +3647,7 @@ hàng lúc đưa lên.
 (`kit-kinusaiga`, 9 Mẫu, sort 10), kit theo yêu cầu (sort 20), **kit Giáng Sinh** (`kit-kinusaiga-giang-sinh`,
 5 Mẫu, sort 30, ảnh thẻ `kit-kinusaiga-giang-sinh-thumb.jpg` = lưới 2×2 bốn tranh thành phẩm). Lý do (Anna):
 hết Giáng Sinh chỉ cần bỏ thẻ đó; dịp lễ khác thêm thẻ riêng. Thẻ theo mùa không có thẻ dựng sẵn trong
-`san-pham.html`: `catalog.js` dựng từ database, nên **ẩn thẻ trong admin (bỏ "Đăng") là đủ**, không cần sửa
+`san-pham.html`: `catalog.js` dựng từ database, nên **ẩn thẻ trong admin (Sản phẩm → Sửa → bỏ tích "Đăng lên web") là đủ**, không cần sửa
 code. Chữ tĩnh của khối kit (`products.kit_card_p`, `products.kit_next3_p`) chỉ nói về 9 mẫu thường, không
 nhắc mùa nào. Đoạn dưới đây là lần đầu (gộp vào thẻ thường), giữ lại để biết ảnh / tên dụng cụ:
 
