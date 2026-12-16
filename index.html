@@ -21,7 +21,7 @@
   <script src="js/i18n.js" defer></script>
   <!-- Màn chào thêu tay (js/intro.js): decide before the first paint, so the
        page never flashes under it. ?src=qr = came from the stitched QR (once
-       per tab); otherwise first visit on this device; ?intro=qr|1 forces it;
+       per tab), nobody else; ?intro=qr|1 forces it;
        never with reduced motion. -->
   <script>
     (function () {
@@ -30,7 +30,6 @@
         if (f) m = f[1] === 'qr' ? 'qr' : 'hi';
         else if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
           if (/[?&]src=qr\b/.test(q) && !sessionStorage.getItem('gem-intro-s')) m = 'qr';
-          else if (!localStorage.getItem('gem-intro')) m = 'hi';
         }
         if (m) {
           var d = document.documentElement;
