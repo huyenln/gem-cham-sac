@@ -438,6 +438,9 @@
       p.options  = r.options && Array.isArray(r.options.choices) && r.options.choices.length ? r.options : null;
       p.consignor = r.consignor || null;
       p.notesVi  = r.notes_vi || null;
+      p.category = r.category || null;
+      p.descVi   = r.desc_vi || null;
+      p.descEn   = r.desc_en || null;
       p.notesEn  = r.notes_en || null;
       p.gallery  = Array.isArray(r.gallery) && r.gallery.length ? r.gallery.slice() : null;
       if (r.sprite) p.sprite = r.sprite;
@@ -1682,6 +1685,8 @@
                  // the product sheet (js/gallery.js, the Studio's): choices, whose it is, notes, photos
                  options: p.options || null, consignor: p.consignor || null,
                  notes: (isEn() && p.notesEn) || p.notesVi || null,
+                 // the Studio's kit tabs: which kits go together, and the line under the price
+                 category: p.category || null, desc: (isEn() && p.descEn) || p.descVi || null,
                  gallery: p.gallery ? p.gallery.slice() : null };
       },
       // Skus on sale, in the shop's order — null until the database answers.

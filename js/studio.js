@@ -5043,10 +5043,36 @@
     var info = window.GemBasket.info(sku);
     var pics = (info.gallery || []).map(pdSrc).filter(Boolean);
     if (!pics.length && info.image) pics = [info.image];
-    PD = { sku: sku, cut: cut || null, pics: pics, at: 0, pick: null, msg: '' };
-    openSheet('<div class="st-pd"></div>' +
+    var kits = pdKits(info);
+    PD = { sku: sku, cut: cut || null, pics: pics, at: 0, pick: null, msg: '', kits: kits };
+    openSheet((kits ? '<div class="st-shop-tabs st-pd-tabs" role="tablist">' + kits.map(function (k) {
+        return '<button type="button" role="tab" class="pt-tab st-shop-tab" data-pd-kit="' + esc(k) + '">' +
+          esc(window.GemBasket.info(k).name) + '</button>';
+      }).join('') + '</div>' : '') +
+      '<div class="st-pd"></div>' +
       '<p class="st-foot">' + tr('a', 'studio.all_products', ' href="san-pham.html"') + '</p>');
     if (nudge) pdHint(); else pdRender();
+  }
+
+  /* Kits (category kit: the year-round one, each festive one, the custom
+     one) open as one sheet with a tab each, in the shop's order (admin →
+     Sản phẩm, sort). A new festive kit gets its tab by being published;
+     one hidden at the end of its season loses it. Anna 16/12/2026. */
+  function pdKits(info) {
+    if (!info || info.category !== 'kit') return null;
+    var all = window.GemBasket.skus() || [];
+    var kits = all.filter(function (s) { var i = window.GemBasket.info(s); return i && i.category === 'kit'; });
+    return kits.length > 1 && kits.indexOf(info.sku) >= 0 ? kits : null;
+  }
+
+  function pdTabs() {
+    sheetBody.querySelectorAll('[data-pd-kit]').forEach(function (b) {
+      var on = b.getAttribute('data-pd-kit') === PD.sku;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on);
+      var i = window.GemBasket.info(b.getAttribute('data-pd-kit'));
+      if (i) b.textContent = i.name;   // the language may have changed
+    });
   }
 
   // focus: a selector to give the focus back to (the chip or arrow just used)
@@ -5054,12 +5080,14 @@
     var root = PD && sheetBody.querySelector('.st-pd');
     var info = root && window.GemBasket.info(PD.sku);
     if (!info) return;
+    if (PD.kits) pdTabs();
     var cs = pdChoices(info), cur = pdChoice(info, PD.pick), n = PD.pics.length;
     root.innerHTML =
       '<div class="st-pd-head">' +
         (info.consignor ? '<span class="pg-consign">' + esc(t('products.consign') + ' · ' + info.consignor) + '</span>' : '') +
         '<h2 id="st-sheet-title">' + esc(info.name) + '</h2>' +
         '<p class="pg-price">' + esc(info.price) + '</p>' +
+        (PD.kits && info.desc ? '<p class="st-pd-desc">' + esc(info.desc) + '</p>' : '') +
       '</div>' +
       '<div class="st-pd-media">' +
         (n ? '<img class="st-pd-img" src="' + esc(PD.pics[PD.at]) + '" alt="' + esc(info.name) + '">' : '') +
@@ -5106,6 +5134,16 @@
 
   function pdClick(b) {
     if (b.hasAttribute('data-pd-open')) { productSheet(b.getAttribute('data-pd-open')); return true; }
+    var kit = b.getAttribute('data-pd-kit');
+    if (kit) {
+      var ki = window.GemBasket && window.GemBasket.info(kit);
+      if (!PD || !ki || kit === PD.sku) return true;
+      var kp = (ki.gallery || []).map(pdSrc).filter(Boolean);
+      if (!kp.length && ki.image) kp = [ki.image];
+      PD = { sku: kit, cut: null, pics: kp, at: 0, pick: null, msg: '', kits: PD.kits };
+      pdRender('[data-pd-kit="' + kit + '"]');
+      return true;
+    }
     var info = PD && window.GemBasket && window.GemBasket.info(PD.sku);
     if (!info) return true;
     var go = b.getAttribute('data-pd-go');
@@ -5939,7 +5977,7 @@
       if (sheetBody.querySelector('.pt') && designerClick(e)) return;
       if (sheetBody.querySelector('.kho') && khoClick(e)) return;
       if (sheetBody.querySelector('.tu') && tuClick(e)) return;
-      var pd = e.target.closest('[data-pd-open], [data-pd-go], [data-pd-pick], [data-pd-add]');
+      var pd = e.target.closest('[data-pd-open], [data-pd-kit], [data-pd-go], [data-pd-pick], [data-pd-add]');
       if (pd && pdClick(pd)) return;
       var add = e.target.closest('[data-add]');
       if (add && window.GemBasket) {
