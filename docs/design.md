@@ -3434,7 +3434,11 @@ Mật khẩu ứng dụng chỉ nằm trong Secrets của Supabase — **không*
 repo hay trang web. Lộ thì vào trang ở bước 2 thu hồi và tạo cái mới.
 Gmail giới hạn ~500 mail/ngày, dư cho lượng đơn hiện tại.
 
-Trang quản trị cũng hiện **số việc tồn** trên tab: đơn `new`, giữ chỗ `held`,
+Trang quản trị cũng hiện **số việc tồn** trên tab, khớp với cái tab đó hiện
+(sửa 16/12/2026, trước đó Đơn hàng chỉ đếm đơn `new` nên đơn đang gói không có
+số, còn Đặt lịch đếm cả giữ chỗ của buổi đã qua mà tab không hiện):
+đơn "Cần xử lý" (`new`, `confirmed`, `packing`, `shipped`), giữ chỗ `held` của
+buổi từ hôm qua trở đi (cùng mốc `sessionsFrom()` với danh sách buổi),
 lời nhắn `pending`.
 
 ### Việc: việc chung của nhân sự (15/12/2026, Anna duyệt)
