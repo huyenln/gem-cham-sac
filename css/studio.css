@@ -44,6 +44,7 @@
 }
 
 .st-brand span { white-space: nowrap; }
+.st-brand img { flex-shrink: 0; }   /* the logo keeps its size when the bar is full */
 
 /* A phone has no room for the name beside the three controls: with it the
    list link sat on the name and the language switch ran off the screen.
@@ -56,6 +57,8 @@
 /* the smallest phones (320px) */
 @media (max-width: 359px) {
   .st-top { gap: var(--space-2); padding-left: var(--space-3); padding-right: var(--space-3); }
+  .st-back { gap: 4px; padding: 0 10px; }
+  .st-top .lang-btn { padding-left: 7px; padding-right: 7px; }
 }
 
 .st-list-link {
@@ -69,10 +72,10 @@
 .st-long { display: none; }
 
 /* "← Về trang web": the way out of the studio, first of the controls on the right.
-   Shown from 768px up: on a phone the bar has no room left for it (layout for
-   phones still to be settled), so there the logo remains the way back. */
+   A phone has no room for it beside "Hiệu ứng", so there it is "← Về web" and
+   "Hiệu ứng" moves into the "?" sheet (Anna 16/12/2026). */
 .st-back {
-  display: none; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 6px;
   min-height: 36px; padding: 0 14px; border-radius: 999px;
   border: 1.5px solid var(--sage-deep); background: var(--paper-white); color: var(--ink-dark);
   font-size: var(--text-sm); font-weight: 500; white-space: nowrap;
@@ -80,8 +83,10 @@
 .st-back:hover { background: var(--paper-cream); color: var(--ink-dark); }
 .st-back:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: 2px; }
 
-/* "Hiệu ứng": on / off for walking + motion */
+/* "Hiệu ứng": on / off for walking + motion. In the top bar from 768px; on a
+   phone it is a switch in the "?" sheet (.st-mo-row) instead. */
 .st-motion {
+  display: none;
   min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer;
   border: 1.5px solid var(--sage-light); background: var(--paper-white); color: var(--ink-dark);
   font: inherit; font-size: var(--text-sm); white-space: nowrap;
@@ -908,7 +913,8 @@ html:has(.studio-page) { overscroll-behavior: none; }   /* own rule: a Safari wi
 /* ---------- DESKTOP ---------- */
 @media (min-width: 768px) {
   .st-top { padding-left: var(--space-6); padding-right: var(--space-6); }
-  .st-back { display: inline-flex; }
+  .st-motion { display: inline-block; }
+  .st-bn.st-mo-row { display: none; }
   .st-long { display: inline; }
   .st-short { display: none; }
 
@@ -2173,9 +2179,10 @@ input.pt-done-name:focus { border-bottom-style: solid; border-bottom-color: var(
   .st-brand img { width: 30px; height: 30px; }
   .st-long { display: none; }
   .st-short { display: inline; }
-  .st-back { display: none; }   /* a landscape phone: no room, as upright */
+  .st-motion { display: none; }   /* a landscape phone: in the "?" sheet, as upright */
+  .st-bn.st-mo-row { display: flex; }
   .st-list-link { min-height: 36px; }
-  .st-motion { min-height: 32px; padding: 0 10px; }
+  .st-back { min-height: 32px; padding: 0 10px; }
   .st-nav {
     grid-row: 1; grid-column: 2;
     align-items: center;
