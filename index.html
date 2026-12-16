@@ -19,6 +19,28 @@
 
   <link rel="stylesheet" href="css/style.css">
   <script src="js/i18n.js" defer></script>
+  <!-- Màn chào thêu tay (js/intro.js): decide before the first paint, so the
+       page never flashes under it. ?src=qr = came from the stitched QR (once
+       per tab), nobody else; ?intro=qr|1 forces it;
+       never with reduced motion. -->
+  <script>
+    (function () {
+      try {
+        var q = location.search, f = /[?&]intro=(qr|1)\b/.exec(q), m = '';
+        if (f) m = f[1] === 'qr' ? 'qr' : 'hi';
+        else if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          if (/[?&]src=qr\b/.test(q) && !sessionStorage.getItem('gem-intro-s')) m = 'qr';
+        }
+        if (m) {
+          var d = document.documentElement;
+          d.classList.add('gem-intro');
+          d.setAttribute('data-intro', m);
+          window.__gemIntroT = setTimeout(function () { d.classList.remove('gem-intro'); }, 4000);
+        }
+      } catch (e) { /* storage blocked: no intro */ }
+    })();
+  </script>
+  <script src="js/intro.js" defer></script>
 </head>
 <body>
 
@@ -145,6 +167,11 @@
       </div>
     </div>
   </section>
+
+  <!-- One running stitch sews the sections below together (js/thread.js,
+       15/12/2026): it goes into each card at the top and comes out at the
+       bottom. Decorative only; without JavaScript nothing changes. -->
+  <div class="thread-run" data-thread>
 
   <!-- STUDIO 2D — right under the hero (18/11/2026), with a preview video
        recorded from the real studio (tools/studio-trailer.py): portrait on a
@@ -393,6 +420,8 @@
     </div>
   </section>
 
+  </div>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <img src="images/mascot/udon_lying_flat.png" alt="" class="footer-mascot" aria-hidden="true" loading="lazy">
@@ -466,6 +495,7 @@
 
   <script src="js/main.js"></script>
   <script src="js/studio-teaser.js" defer></script>
+  <script src="js/thread.js" defer></script>
   <script src="js/mailerlite.js" defer></script>
 </body>
 </html>
