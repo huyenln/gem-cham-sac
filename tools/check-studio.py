@@ -2166,6 +2166,97 @@ async def choices(browser, db):
     db.extra = []
 
 
+async def kit_tabs(browser, db):
+    """Kit Kinusaiga in the Studio (Anna 16/12/2026): the kit on the counter
+    opens one sheet with a tab for every kit on sale (the year-round one, each
+    festive one, the custom one), in the shop's order; each tab is that kit's
+    own sheet. Other products keep their sheet without tabs."""
+    print('kittabs')
+    db.rows.clear(); db.info.clear()
+    xmas = {'label_vi': 'Mẫu', 'label_en': 'Design', 'choices': [
+        {'key': f'gs-{i}', 'vi': f'Giáng Sinh {i}', 'en': f'Christmas {i}', 'image': 'images/products/kit-kinusaiga-giang-sinh-thumb.jpg'}
+        for i in range(1, 6)]}
+    rows = kit_rows()
+    rows.append(dict(rows[0], id='kit3', sku='kit-kinusaiga-giang-sinh', sort_order=30, name_vi='Kit DIY Kinusaiga Giáng Sinh',
+                     name_en='Christmas DIY Kinusaiga kit', desc_vi='5 mẫu tranh Giáng Sinh', desc_en='5 Christmas designs',
+                     price=280000, image='images/products/kit-kinusaiga-giang-sinh-thumb.jpg',
+                     gallery=['images/products/kit-kinusaiga-giang-sinh-thumb.jpg'], options=xmas))
+    db.extra = rows + choice_rows()
+    db.rows['live'] = {
+        'v': 1, 'bg': {'src': 'images/studio/bg/strip-tron.webp', 'w': 5792, 'h': 1024},
+        'items': [dict(src='images/products/kit-kinusaiga-thumb.jpg', x=200, y=560, w=110, h=110, rot=0, flip=False, layer='back',
+                       frame=True, sku='kit-kinusaiga', kind='product'),
+                  dict(src='images/studio/cay/cay-10.webp', x=380, y=560, w=100, h=120, rot=0, flip=False, layer='back',
+                       frame=False, sku='nen-thom-120')],
+        'udon': {'x': 5200, 'y': 560, 'w': 128, 'h': 140}, 'start': 40,
+    }
+    init = ("sessionStorage.setItem('gem-scene','in');localStorage.setItem('gem-studio-intro','1');"
+            "localStorage.setItem('gem-studio-intro-touch','1');localStorage.removeItem('gem-basket')")
+    body = "document.getElementById('st-sheet-body')"
+    STATE = f"""(() => {{ const b = {body};
+        return {{ tabs: [...b.querySelectorAll('[data-pd-kit]')].map(t => [t.dataset.pdKit, t.textContent, t.getAttribute('aria-selected')]),
+                  title: (b.querySelector('.st-pd h2') || {{}}).textContent || '', price: (b.querySelector('.pg-price') || {{}}).textContent || '',
+                  desc: (b.querySelector('.st-pd-desc') || {{}}).textContent || '', chips: b.querySelectorAll('.pg-chip').length,
+                  img: (b.querySelector('.st-pd-img') || {{ getAttribute: () => '' }}).getAttribute('src') }}; }})()"""
+    for name, w, h in (('desktop', 1440, 900), ('mobile', 390, 844)):
+        pg = await page(browser, db, w, h, init)
+        await pg.goto(f'{BASE}/studio.html')
+        await pg.wait_for_timeout(2500)
+        await pg.add_style_tag(content='.lang-hint{display:none!important}')
+
+        async def tap(sku):
+            c = await center(pg, f'.st-shelf-prod[data-sku="{sku}"]')
+            if name == 'mobile':
+                await pg.touchscreen.tap(*c)
+                await pg.wait_for_timeout(900)
+                await pg.touchscreen.tap(*(await center(pg, '.st-pick-label')))
+            else:
+                await pg.mouse.click(*c)
+            await pg.wait_for_timeout(700)
+
+        await tap('kit-kinusaiga')
+        got = await pg.evaluate(STATE)
+        check([t[0] for t in got['tabs']] == ['kit-kinusaiga', 'kit-kinusaiga-theo-yeu-cau', 'kit-kinusaiga-giang-sinh']
+              and [t[2] for t in got['tabs']] == ['true', 'false', 'false'],
+              f"{name}: three kit tabs, shop order, the tapped one on ({got['tabs']})")
+        check(got['title'] == 'Kit DIY Kinusaiga' and got['chips'] == 9 and got['desc'].startswith('9 mẫu'),
+              f"{name}: its own sheet: 9 Mẫu, the line under the price ({got['title']}, {got['chips']}, {got['desc']})")
+        await pg.screenshot(path=OUT / f'kittabs-{name}-kit.png')
+        await js_click(pg, '[data-pd-kit="kit-kinusaiga-giang-sinh"]')
+        await pg.wait_for_timeout(300)
+        got = await pg.evaluate(STATE)
+        check(got['title'] == 'Kit DIY Kinusaiga Giáng Sinh' and got['chips'] == 5 and got['tabs'][2][2] == 'true'
+              and got['img'].endswith('kit-kinusaiga-giang-sinh-thumb.jpg'),
+              f"{name}: the Christmas tab: its name, 5 Mẫu, its photo ({got['title']}, {got['chips']}, {got['img']})")
+        await js_click(pg, '.pg-chip[data-pd-pick="gs-2"]')
+        await pg.wait_for_timeout(200)
+        await js_click(pg, '[data-pd-add]')
+        await pg.wait_for_timeout(1200)
+        bag = await pg.evaluate("JSON.parse(localStorage.getItem('gem-basket') || '[]').map(i => [i.sku, i.opt])")
+        check(['kit-kinusaiga-giang-sinh', 'gs-2'] in [list(b) for b in bag], f'{name}: a Christmas Mẫu goes in the basket ({bag})')
+        await js_click(pg, '[data-pd-kit="kit-kinusaiga-theo-yeu-cau"]')
+        await pg.wait_for_timeout(300)
+        got = await pg.evaluate(STATE)
+        check(got['title'] == 'Kit Kinusaiga theo yêu cầu' and got['price'] == 'Liên hệ' and got['desc'].startswith('Từ 300.000đ')
+              and got['chips'] == 0, f"{name}: the custom tab: Liên hệ, from 300.000đ, no Mẫu ({got['price']}, {got['desc']})")
+        await pg.screenshot(path=OUT / f'kittabs-{name}-custom.png')
+        await pg.evaluate("window.GemI18n.setLang('en')")
+        await pg.wait_for_timeout(300)
+        got = await pg.evaluate(STATE)
+        check([t[1] for t in got['tabs']] == ['DIY Kinusaiga kit', 'Custom Kinusaiga kit', 'Christmas DIY Kinusaiga kit']
+              and got['title'] == 'Custom Kinusaiga kit', f"{name}: in English the tabs follow ({[t[1] for t in got['tabs']]})")
+        await pg.evaluate("window.GemI18n.setLang('vi')")
+        await pg.keyboard.press('Escape')
+        await pg.wait_for_timeout(400)
+        await tap('nen-thom-120')
+        got = await pg.evaluate(STATE)
+        check(got['tabs'] == [] and got['title'] == 'Nến thơm hũ 120g' and got['desc'] == '',
+              f"{name}: a candle's sheet has no tabs ({got['tabs']}, {got['title']})")
+        check(not pg.errors, f'{name}: no script errors {pg.errors}')
+        await pg.context.close()
+    db.extra = []
+
+
 async def zither(browser, db):
     print('zither')
     db.rows.clear(); db.info.clear()
@@ -5539,7 +5630,7 @@ async def main(which):
         browser = await launch(p)
         for name, fn in (('street', street), ('wear', wear), ('shop', shop), ('spots', spots), ('editor', editor),
                          ('library', library), ('product', product), ('prodlib', prodlib), ('workshop', workshop), ('design', design), ('catalog', catalog), ('kinds', kinds),
-                         ('layers', layers), ('zones', zones), ('cart', cart), ('choices', choices), ('kitlevel', kit_levels), ('zither', zither), ('guide', guide), ('vai', vai), ('tui', tui), ('kho', kho), ('guidance', guidance), ('onefab', onefab), ('mau', mau), ('phoi', phoi), ('thudo', thudo), ('taggroup', taggroup), ('phanloai', phanloai), ('phanloai_lv', phanloai_lv), ('racroi', racroi), ('plphone', plphone), ('order', order_form), ('slow', slow), ('launch', launch_bits), ('topbar', topbar), ('motion', motion),
+                         ('layers', layers), ('zones', zones), ('cart', cart), ('choices', choices), ('kitlevel', kit_levels), ('kittabs', kit_tabs), ('zither', zither), ('guide', guide), ('vai', vai), ('tui', tui), ('kho', kho), ('guidance', guidance), ('onefab', onefab), ('mau', mau), ('phoi', phoi), ('thudo', thudo), ('taggroup', taggroup), ('phanloai', phanloai), ('phanloai_lv', phanloai_lv), ('racroi', racroi), ('plphone', plphone), ('order', order_form), ('slow', slow), ('launch', launch_bits), ('topbar', topbar), ('motion', motion),
                          ('phone', phone), ('taps', taps), ('homevideo', home_video)):
             if which in (None, name):
                 await fn(browser, db)
