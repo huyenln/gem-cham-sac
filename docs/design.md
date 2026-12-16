@@ -3470,9 +3470,9 @@ bảng thì tab báo "Không tải được dữ liệu", các tab khác vẫn c
 
 Cả ba là `owner`. Chưa có ai là `staff` — thêm khi tuyển người.
 
-- `gemchamsac@gmail.com`
-- `lgnhuyen@gmail.com`
-- `luongnguyenngocmai00@gmail.com`
+- `gemchamsac@gmail.com` (email chính thức của shop)
+- Hai email cá nhân của chủ shop: không ghi trong repo (repo công khai), xem
+  trong Supabase → Authentication hoặc bảng `staff`.
 
 Trigger `gem_auto_assign_owners` tự gán vai `owner` khi một trong ba email này
 được tạo trong Authentication — **chưa tạo tài khoản thì chưa đăng nhập được**.
@@ -3864,8 +3864,8 @@ Sản phẩm → Bản tin.
 - [x] **Ai là `owner`** — ba email, xem §13b ✓
 - [x] **Email chính thức của shop** — `gemchamsac@gmail.com` ✓
 - [x] Tạo tài khoản trong Supabase Authentication — đã tạo
-      `gemchamsac@gmail.com` và `lgnhuyen@gmail.com`, cả hai đã có vai `owner` ✓
-- [ ] Tài khoản thứ ba `luongnguyenngocmai00@gmail.com` — **chưa tạo**
+      `gemchamsac@gmail.com` và một email cá nhân của chủ shop, cả hai đã có vai `owner` ✓
+- [ ] Tài khoản thứ ba (email cá nhân, không ghi trong repo) — **chưa tạo**
 
 ### Chặn Sprint 4–5
 
