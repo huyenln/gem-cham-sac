@@ -61,9 +61,15 @@ window.GemDB = (function () {
       return req('/rest/v1/sessions_public?select=*&order=starts_at.asc');
     },
 
-    // Bài Bản tin đã đăng, mới nhất lên trước. RLS lọc sẵn bài còn nháp.
+    // Bài Bản tin đã đăng, mới nhất lên trước. RLS lọc sẵn bài còn nháp và bài chưa tới giờ lên web.
     posts: function () {
-      return req('/rest/v1/posts?select=*&order=happened_on.desc,created_at.desc');
+      // Lọc thêm ở đây vì tab admin gửi kèm token nhân viên (RLS cho nhân viên
+      // thấy cả nháp lẫn bài hẹn giờ). publish_at trống = lên ngay.
+      // Giờ đặt trong ngoặc kép: trong or=(...) dấu chấm và dấu hai chấm là ký tự đặc biệt.
+      var now = encodeURIComponent('"' + new Date().toISOString() + '"');
+      return req('/rest/v1/posts?select=*&is_published=eq.true' +
+        '&or=(publish_at.is.null,publish_at.lte.' + now + ')' +
+        '&order=happened_on.desc,created_at.desc');
     },
 
     // Sản phẩm đang bán. RLS lọc sẵn hàng chưa đăng nên khách không thấy.
