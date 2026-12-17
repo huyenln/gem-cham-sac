@@ -54,6 +54,9 @@
   var wtypes = [];
   var editingProduct = null;
   var editingPricing = false;   // Sản phẩm → Giá thiết kế (owner)
+  var editingMsgs = false;      // Đơn hàng → Mẫu tin (owner)
+  var msgSaved = null;          // settings 'order_messages' (js/order-msg.js)
+  var prepayThreshold = 250000; // settings.payment.prepay_threshold, chọn mẫu 1 / 2
   var fabrics = [];             // Kho vải, each with fabric_private.place
   var fabFilter = 'all';        // all | <tone> | out | hidden
   var editingFabric = null;     // null = xem kho, {} = tấm mới, {…} = sửa tấm
@@ -198,6 +201,7 @@
         editingPost = null;
         editingProduct = null;
         editingPricing = false;
+        editingMsgs = false;
         editingFabric = null;
         editingTask = null;
         paintTabs();
@@ -751,6 +755,7 @@
   }
 
   function renderOrders() {
+    if (editingMsgs) return renderMsgEditor();
     // Đơn chuyển khoản chưa thấy tiền về — việc đối soát hằng ngày
     // Made to order (a design from the Bàn thiết kế, or the custom kit): the
     // customer picks no payment at checkout; Gem asks for 30% up front on Zalo
@@ -890,7 +895,11 @@
           (o.status === 'done' || o.status === 'cancelled'
             ? '<button type="button" class="ad-btn" data-to="new">Mở lại</button>'
             : '') +
+          (o.status !== 'cancelled' && window.GemOrderMsg
+            ? '<button type="button" class="ad-btn ad-msg-open" aria-expanded="false">Tin xác nhận</button>'
+            : '') +
         '</div>' +
+        '<div class="ad-msg" hidden></div>' +
         // Ít dùng (Anna 16/12): số tiền khác, sửa khi bấm nhầm, nhập 0 = chưa nhận
         (hasPay
           ? '<details class="ad-pay-more"><summary>Số tiền khác <span aria-hidden="true">▾</span></summary>' +
@@ -909,9 +918,15 @@
       '</article>';
     }).join('') : '<div class="ad-empty"><p>Chưa có đơn nào ở mục này.</p></div>';
 
-    el.main.innerHTML = '<div class="ad-filters">' + chips + '</div>' + body;
+    // owner only: sửa mẫu tin xác nhận (js/order-msg.js)
+    var msgBtn = me && me.role === 'owner' && window.GemOrderMsg
+      ? '<button type="button" class="ad-filter ad-msg-edit">Mẫu tin</button>' : '';
+    el.main.innerHTML = '<div class="ad-filters">' + chips + msgBtn + '</div>' + body;
 
-    el.main.querySelectorAll('.ad-filter').forEach(function (b) {
+    var msgEdit = el.main.querySelector('.ad-msg-edit');
+    if (msgEdit) msgEdit.addEventListener('click', function () { editingMsgs = true; renderMsgEditor(); });
+
+    el.main.querySelectorAll('.ad-filter[data-filter]').forEach(function (b) {
       b.addEventListener('click', function () {
         orderFilter = b.getAttribute('data-filter');
         renderOrders();
@@ -959,6 +974,15 @@
         });
       });
 
+      var msgOpen = card.querySelector('.ad-msg-open');
+      if (msgOpen) msgOpen.addEventListener('click', function () {
+        var box = card.querySelector('.ad-msg');
+        var show = box.hidden;
+        box.hidden = !show;
+        msgOpen.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show && !box.firstChild) mountMsg(box, o);
+      });
+
       var save = card.querySelector('.ad-pay-save');
       if (save) save.addEventListener('click', function () {
         var agreed = digits(fold.querySelector('[name=agreed]').value);
@@ -966,6 +990,117 @@
         if (o.has_unpriced && agreed == null && got > 0) return askAgreed();
         saveOrder(save, id, moneyPatch(got, agreed, o));
       });
+    });
+  }
+
+  /* ---------- Tin xác nhận đơn (js/order-msg.js, Anna 17/12/2026) ----------
+     Mỗi đơn: web tự chọn mẫu theo đơn, nhân sự gõ phí giao nếu có, điền chữ
+     trong [ ] rồi Chép, dán vào Zalo. Mẫu do owner sửa ở nút Mẫu tin. */
+  function copyText(v, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(done, function () { copyFallback(v, done); });
+      return;
+    }
+    copyFallback(v, done);
+  }
+  function copyFallback(v, done) {
+    // WebView trong app không có clipboard API
+    var ta = document.createElement('textarea');
+    ta.value = v; ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done(); else toast('Không chép được, chọn chữ trong ô rồi chép tay', true);
+  }
+
+  function mountMsg(box, o) {
+    var M = window.GemOrderMsg, tpl = M.merged(msgSaved);
+    var key = M.pick(o, prepayThreshold);
+    box.innerHTML =
+      '<div class="ad-f-row">' +
+        '<label class="ad-f"><span>Mẫu</span><select name="msg-key">' +
+          M.TEMPLATES.map(function (t) {
+            return '<option value="' + t[0] + '"' + (t[0] === key ? ' selected' : '') + '>' + esc(t[1]) + '</option>';
+          }).join('') +
+        '</select></label>' +
+        '<label class="ad-f ad-msg-fee"><span>Phí giao (đ)</span>' +
+          '<input name="msg-fee" inputmode="numeric" placeholder="Để trống nếu chưa biết"></label>' +
+      '</div>' +
+      '<label class="ad-f"><span>Tin nhắn</span><textarea name="msg-text" rows="10"></textarea></label>' +
+      '<p class="ad-hint">Điền chữ trong [ ] trước khi chép.</p>' +
+      '<div class="ad-acts"><button type="button" class="ad-btn ad-primary ad-msg-copy">Chép</button></div>';
+    var sel = box.querySelector('[name=msg-key]');
+    var feeBox = box.querySelector('.ad-msg-fee');
+    var fee = box.querySelector('[name=msg-fee]');
+    var text = box.querySelector('[name=msg-text]');
+    function paint() {
+      var k = sel.value;
+      feeBox.hidden = !(k === 'ship_small' || k === 'ship_big');
+      var d = String(fee.value || '').replace(/[^0-9]/g, '');
+      text.value = M.build(o, k, tpl, { threshold: prepayThreshold, fee: d === '' ? null : parseInt(d, 10) });
+    }
+    sel.addEventListener('change', paint);
+    fee.addEventListener('input', paint);
+    paint();
+    var copy = box.querySelector('.ad-msg-copy');
+    copy.addEventListener('click', function () {
+      copyText(text.value, function () {
+        copy.textContent = 'Đã chép';
+        setTimeout(function () { copy.textContent = 'Chép'; }, 1400);
+      });
+    });
+  }
+
+  /* ---------- Mẫu tin (owner) ----------
+     settings 'order_messages': chỉ lưu ô khác chữ gốc; ô để trống là quay về
+     chữ gốc (GemOrderMsg.DEFAULTS). */
+  function renderMsgEditor() {
+    var M = window.GemOrderMsg, tpl = M.merged(msgSaved);
+    function area(pair) {
+      var short = /^(pay_|kit)/.test(pair[0]);
+      return '<label class="ad-f"><span>' + esc(pair[1]) + '</span>' +
+        '<textarea name="' + pair[0] + '" rows="' + (short ? 3 : 9) + '">' + esc(tpl[pair[0]]) + '</textarea></label>';
+    }
+    el.main.innerHTML =
+      '<button type="button" class="ad-btn ad-cancel">‹ Về danh sách</button>' +
+      '<form class="ad-post-form ad-msg-form">' +
+        '<h3>Mẫu tin xác nhận đơn</h3>' +
+        '<p class="ad-hint">Chỗ điền tự thay bằng thông tin đơn: {ten} {ma_don} {san_pham} {tien_hang} {dia_chi} ' +
+          '{phi_giao} {tra_truoc} {nguong} {cach_nhan} {hen}. {thanh_toan} là câu thanh toán và {kit} là câu hỏi ' +
+          'tông màu, web tự chọn theo đơn từ phần Câu ghép bên dưới. Dòng chỉ có {thanh_toan} hoặc {kit} mà đơn ' +
+          'không cần thì tự bỏ. Chữ trong [ ] để nhân sự điền tay. Để trống một ô là quay về chữ gốc.</p>' +
+        M.TEMPLATES.map(area).join('') +
+        '<h3>Câu ghép</h3>' + M.SNIPPETS.map(area).join('') +
+        '<div class="ad-acts">' +
+          '<button type="submit" class="ad-btn ad-primary">Lưu mẫu tin</button>' +
+          '<button type="button" class="ad-btn ad-msg-reset">Về chữ gốc</button>' +
+        '</div>' +
+      '</form>';
+    el.main.querySelector('.ad-cancel').addEventListener('click', function () { editingMsgs = false; renderOrders(); });
+    var form = el.main.querySelector('.ad-msg-form');
+    function save(value, b) {
+      b.disabled = true;
+      window.GemDB.saveOrderMessages(value).then(function () {
+        msgSaved = value;
+        toast('Đã lưu mẫu tin');
+        editingMsgs = false; renderOrders();
+      }).catch(function () { b.disabled = false; toast('Không lưu được', true); });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = {};
+      Object.keys(M.DEFAULTS).forEach(function (k) {
+        var f = form.querySelector('[name="' + k + '"]');
+        var v = f ? f.value.replace(/\r/g, '').trim() : '';
+        if (v && v !== M.DEFAULTS[k]) value[k] = v;
+      });
+      save(value, form.querySelector('[type=submit]'));
+    });
+    el.main.querySelector('.ad-msg-reset').addEventListener('click', function (e) {
+      if (!window.confirm('Đưa tất cả mẫu tin về chữ gốc?')) return;
+      save({}, e.currentTarget);
     });
   }
 
@@ -2772,10 +2907,16 @@
     }
     if (tab === 'orders') {
       // the fabrics too: a custom design says which ones to take, from where
+      // + mẫu tin xác nhận và ngưỡng chuyển khoản trước (tin chép sẵn)
       job = Promise.all([
         window.GemDB.adminOrders(),
-        window.GemDB.adminFabrics().catch(function () { return []; })
-      ]).then(function (r) { orders = r[0] || []; fabrics = r[1] || []; });
+        window.GemDB.adminFabrics().catch(function () { return []; }),
+        window.GemDB.orderMessages().catch(function () { return null; }),
+        window.GemDB.paymentSettings().catch(function () { return null; })
+      ]).then(function (r) {
+        orders = r[0] || []; fabrics = r[1] || []; msgSaved = r[2];
+        if (r[3] && r[3].prepay_threshold != null) prepayThreshold = +r[3].prepay_threshold || 0;
+      });
     } else if (tab === 'fabrics') {
       job = window.GemDB.adminFabrics().then(function (rows) { fabrics = rows || []; });
     } else if (tab === 'products') {

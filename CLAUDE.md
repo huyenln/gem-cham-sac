@@ -45,6 +45,7 @@ Static website cho cửa hàng **Gem Chạm Sắc** — pop-up store sustainabil
 ├── js/basket.js              Giỏ hàng + đặt đơn + chọn cách trả tiền
 ├── js/workshop.js            Danh sách buổi, form giữ chỗ, .ics
 ├── js/admin.js               Trang quản trị: Hôm nay / Việc / Đơn hàng / Đặt lịch / Sản phẩm
+├── js/order-msg.js           Tin xác nhận đơn (admin → Đơn hàng): mẫu chữ gốc + ghép với đơn; mẫu sửa được lưu ở settings 'order_messages'
 ├── js/ban-tin.js             Danh sách bài + đọc bài (?bai=<slug>)
 ├── js/vietqr.js              Sinh mã VietQR ngay trong trình duyệt (EMVCo + QR encoder)
 ├── js/studio.js              Studio 2D: mặt tiền + cảnh trong, nhân vật + phụ kiện đeo thử, điểm bấm, bàn thiết kế, bảng lời nhắn; mua qua window.GemBasket (món có lựa chọn / ký gửi: bảng chi tiết ảnh thật + ô chọn); đàn tranh Việt Nam 16 / 19 dây cho món "Khu vực" / Khung bấm → "Chơi đàn tranh" (Web Audio, không file âm thanh; vùng nhấn bên trái nhạn ra Fa / Si, dây Bắc / Nam / Đảo, tông, tên Đô Rê Mi / Hò Xự Xang, bàn phím máy tính); thanh dưới ngoài phố có nút cho các điểm ngoài phố; hướng dẫn lần đầu (vuốt / cửa / trong studio, localStorage gem-guide), nhãn mép màn hình, nút "?"; chuông cửa + lời chào khi vào

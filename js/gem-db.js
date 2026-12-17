@@ -414,6 +414,20 @@ window.GemDB = (function () {
       });
     },
 
+    // admin → Đơn hàng → Mẫu tin: mẫu tin xác nhận đơn (js/order-msg.js).
+    // Khoá 'order_messages' không nằm trong st_read_public: chỉ nhân sự đọc / ghi.
+    orderMessages: function () {
+      return req('/rest/v1/settings?select=value&key=eq.order_messages')
+        .then(function (rows) { return (rows && rows[0] && rows[0].value) || null; });
+    },
+    saveOrderMessages: function (value) {
+      return req('/rest/v1/settings?on_conflict=key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ key: 'order_messages', value: value })
+      });
+    },
+
     saveFabricPlace: function (id, place) {
       return req('/rest/v1/fabric_private?on_conflict=fabric_id', {
         method: 'POST',
