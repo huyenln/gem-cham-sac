@@ -3747,6 +3747,10 @@ Tết nghỉ.
   danh sách.
 - **Workshop cuối tuần:** khung Đặt lịch, trang từng workshop (`ws.book_wkend`), màn giữ chỗ xong
   cho buổi Thứ Bảy / Chủ Nhật theo giờ Việt Nam (`ws.done_wkend_p`). Cách huỷ đi kèm.
+- **Chính sách, mục Thanh toán (17/12/2026, Anna duyệt):** thứ tự giao dưới 250.000đ (`pay_1`), từ
+  250.000đ, tính trên tiền hàng chưa gồm phí giao (`pay_6`), phí giao trả cho người giao khi nhận
+  (`pay_7`, `ship_2`), nhận tại studio (`pay_8`), hàng đặt riêng trả phần còn lại khi nhận kể cả từ
+  250.000đ, đơn trộn tính 30% trên cả đơn (`pay_5`), rồi chuyển khoản (`pay_2`), workshop, thẻ.
 - **Chính sách:** cách nhận hàng (`order_1`), Gem nhắn Zalo theo số điện thoại để hẹn giao (`order_2`),
   ngưỡng (`pay_6`), ảnh chuyển khoản (`pay_2`, `data_w9`), hàng đặt riêng (`pay_5`, `order_3`,
   `ret_5`), workshop cuối tuần (`pay_3`, `ret_8`), huỷ đơn đã chuyển khoản: 24 giờ hoàn đủ, sau đó
