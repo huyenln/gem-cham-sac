@@ -302,6 +302,14 @@
 .ad-pay-form .ad-hint { margin: 0; font-size: var(--text-xs); }
 .ad-pay-form .ad-btn { align-self: flex-start; }
 
+/* "Tin xác nhận": tin chép sẵn theo đơn, dán vào Zalo (Anna 17/12/2026) */
+.ad-msg { margin-top: var(--space-3); padding: var(--space-3); border: 1.5px solid var(--sage-light);
+  border-radius: var(--radius-md); background: var(--paper-white); }
+.ad-msg[hidden], .ad-msg-fee[hidden] { display: none; }
+.ad-msg textarea { min-height: 14em; font-size: var(--text-sm); }
+.ad-msg .ad-hint { margin: 0; font-size: var(--text-xs); }
+.ad-msg-form textarea { font-size: var(--text-sm); resize: vertical; }
+
 /* ==========================================================
    BẢN TIN
    ========================================================== */

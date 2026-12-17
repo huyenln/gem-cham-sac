@@ -3798,6 +3798,23 @@ Trước đây nút "Đã nhận trả trước" lưu `payment_status = 'paid'` 
 - Đặt lịch workshop (cả cuối tuần trả trước 30%) chưa có nút tiền: chưa làm.
 - Kiểm: `tools/check-studio.py tien`.
 
+### Admin: tin xác nhận đơn chép sẵn, mẫu sửa được (17/12/2026)
+
+Anna 17/12: sau khi khách đặt, nhân sự nhắn Zalo xác nhận theo kịch bản đã duyệt (Claude Doc "Kịch
+bản xác nhận đơn hàng Gem"). Trong admin:
+
+- **Mỗi đơn** (trừ đơn huỷ) có nút "Tin xác nhận": mở ô tin nhắn đã ghép sẵn tên, mã đơn, món, tiền,
+  địa chỉ. Web tự chọn mẫu: làm theo yêu cầu → mẫu 4; tự đến lấy → mẫu 3; giao tận nơi, tiền hàng từ
+  ngưỡng `settings.payment.prepay_threshold` → mẫu 2, dưới ngưỡng → mẫu 1. Đổi mẫu được ở ô chọn (cả
+  "Tin chốt"). Có ô phí giao (mẫu 1, 2); trống thì để `[phí giao]đ`. Câu thanh toán theo đơn (trả khi
+  nhận / chuyển khoản / phải chuyển trước / nhận tại studio / đã nhận đủ); đơn có kit Kinusaiga thêm câu
+  hỏi tông màu vải. Chữ trong [ ] nhân sự tự điền, sửa thẳng trong ô rồi bấm "Chép".
+- **Mẫu tin** (chỉ owner, nút cạnh bộ lọc): sửa từng mẫu và từng câu ghép, lưu là áp dụng ngay cho
+  "Tin xác nhận". Lưu ở `settings` khoá `order_messages` (chỉ các ô khác chữ gốc); ô để trống hoặc "Về
+  chữ gốc" thì dùng `DEFAULTS` trong `js/order-msg.js`. Không cần migration: policy `st_write_staff`
+  cho nhân sự đọc / ghi, `st_read_public` không mở khoá này cho khách.
+- Không gửi gì cho khách: chỉ tạo chữ để chép.
+
 ### Khách nước ngoài: đặt lịch bằng tin nhắn, kênh liên hệ, giá tiếng Anh (14/11/2026)
 
 Rà web theo góc nhìn khách nước ngoài quét QR (iPhone, trình duyệt tiếng Anh, bản live). Bản
