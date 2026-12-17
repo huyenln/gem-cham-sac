@@ -2,6 +2,9 @@
 //
 //   GemImg.shrink(src, opts)      -> Promise<File>  max 1280px, WebP (~100–150 KB);
 //                                    opts.alpha: keep transparency + cut see-through margins
+//                                    opts.max: longest side in px
+//                                    opts.jpeg: JPEG instead of WebP (Instagram via Buffer
+//                                    takes no WebP; used for Bản tin photos)
 //   GemImg.thumb(src, size)       -> Promise<File>  square centre crop (600px)
 //   GemImg.removeWhite(src, opts) -> Promise<File>  white paper/background -> transparent
 //   GemImg.size(src)              -> Promise<{w, h}>
@@ -56,7 +59,11 @@ window.GemImg = (function () {
 
   // WebP first; if the browser hands back something else, JPEG for opaque
   // pictures and PNG when transparency has to survive.
-  function encode(c, name, alpha) {
+  function encode(c, name, alpha, jpeg) {
+    if (jpeg) return toBlob(c, 'image/jpeg', 0.85).then(function (b) {
+      if (!b) throw new Error('Trình duyệt không xuất được ảnh.');
+      return new File([b], name + '.jpg', { type: 'image/jpeg' });
+    });
     return toBlob(c, 'image/webp', QUALITY).then(function (b) {
       if (b && b.type === 'image/webp') return b;
       return alpha ? toBlob(c, 'image/png') : toBlob(c, 'image/jpeg', 0.85);
@@ -104,7 +111,7 @@ window.GemImg = (function () {
       g.imageSmoothingQuality = 'high';
       g.drawImage(img, 0, 0, d.w, d.h);
       if (opts.alpha) c = trim(c);
-      return encode(c, baseName(src), !!opts.alpha);
+      return encode(c, baseName(src), !!opts.alpha, !!opts.jpeg && !opts.alpha);
     });
   }
 

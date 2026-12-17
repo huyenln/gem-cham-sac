@@ -969,6 +969,23 @@ trong bài, bật tắt đăng. Bài chưa đăng hiện mờ + viền đứt.
 > mình chỉ kiểm được phần giao diện bằng dữ liệu giả. Việc đầu tiên cần thử:
 > tải một ảnh bìa lên xem có hiện ra không.
 
+#### Hẹn giờ lên web, đi cùng bài SNS qua Buffer (17/12/2026)
+
+Anna muốn mỗi bài Facebook / Instagram / Threads (Claude đăng qua Buffer) có một bài Bản tin đi
+kèm, và hai bài lên **cùng lúc** (Anna chọn cách B). Buffer tự đăng theo giờ hẹn; web thì không
+ai bật tay đúng giờ được, nên bài web cũng hẹn giờ ở database.
+
+- Cột `posts.publish_at` (giờ lên web; trống = lên ngay khi bật đăng) và `posts.sns_ref`
+  (mã bài trên Buffer). Migration `20261217_ban_tin_hen_gio.sql`, **chạy trước khi merge**.
+- Policy `po_read_public`: khách chỉ thấy bài `is_published` **và** `publish_at` đã qua.
+  `GemDB.posts()` lọc thêm như vậy, vì tab admin gửi token nhân sự (thấy cả bài hẹn giờ).
+- Admin › Bản tin: ô **Giờ lên web** (giờ Việt Nam); danh sách ghi “hẹn dd/mm/yyyy hh:mm”.
+- Ảnh tải lên ở Bản tin giờ được thu nhỏ (cạnh dài 1600px) và lưu **JPG**: Buffer không đăng
+  WebP lên Instagram. `GemImg.shrink(f, { max: 1600, jpeg: true })`. 5 bài cũ giữ nguyên.
+- Quy trình: Anna (hoặc nhân sự) tải ảnh vào một bài nháp; Claude soạn chữ, Anna duyệt nội dung,
+  kênh và giờ; rồi Claude hẹn bài trên Buffer và ghi chữ + `publish_at` + `sns_ref` vào bài web
+  cùng giờ. Không bài nào lên khi Anna chưa đồng ý.
+
 ### Sprint 6 — UX đợt 2 · **ĐÃ XONG (trừ phần chờ ảnh)**
 
 | | Việc | Kết quả |
@@ -2762,8 +2779,8 @@ nên nhìn bản live (`?v=` trong `studio.html`), đừng chỉ tin là đã l�
   `openSheet` / `closeSheet` của `js/studio.js`). Máy tính không đổi.
 - **Kiểm tra:** `python3 tools/check-studio.py order` và `plphone`.
 
-**Để sau công bố:** ảnh bài Bản tin nặng 6–8 MB (trình tải bài trong admin chưa thu nhỏ ảnh như
-các chỗ khác; 5 bài cũ cần nén lại), trang Workshop không còn buổi nào sắp tới mà đầu trang vẫn
+**Để sau công bố:** ảnh 5 bài Bản tin cũ nặng 6–8 MB cần nén lại (ảnh mới đã được thu nhỏ
+khi tải lên từ 17/12/2026), trang Workshop không còn buổi nào sắp tới mà đầu trang vẫn
 mời "chọn buổi", kiểm số điện thoại ở database, nút tạo QR trong admin, bố cục hai cột cho trò
 chơi khi xoay ngang.
 

@@ -2179,6 +2179,26 @@
       .replace(/^-+|-+$/g, '').slice(0, 60);
   }
 
+  // Giờ lên web (publish_at) <-> ô datetime-local, theo giờ Việt Nam.
+  // Việt Nam không đổi giờ theo mùa nên cộng / trừ 7 tiếng là đủ.
+  var VN_OFFSET_MS = 7 * 3600 * 1000;
+  function publishAtToInput(iso) {
+    if (!iso) return '';
+    return new Date(new Date(iso).getTime() + VN_OFFSET_MS).toISOString().slice(0, 16);
+  }
+  function inputToPublishAt(v) {
+    if (!v) return null;
+    var d = new Date(v + ':00+07:00');
+    return isNaN(d) ? null : d.toISOString();
+  }
+  function isScheduled(p) {
+    return !!p.publish_at && new Date(p.publish_at).getTime() > Date.now();
+  }
+  function fmtVnDateTime(iso) {
+    var s = publishAtToInput(iso);            // yyyy-mm-ddThh:mm
+    return s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) + ' ' + s.slice(11, 16);
+  }
+
   function renderPosts() {
     if (editingPost !== null) return renderPostForm();
 
@@ -2190,6 +2210,7 @@
           '<p class="ad-post-meta">' +
             [p.happened_on, p.place].filter(Boolean).map(esc).join(' · ') +
             (p.is_published ? '' : ' · <span class="ad-paid">nháp</span>') +
+            (isScheduled(p) ? ' · <span class="ad-paid">hẹn ' + esc(fmtVnDateTime(p.publish_at)) + '</span>' : '') +
           '</p>' +
         '</div>' +
         '<div class="ad-acts">' +
@@ -2263,6 +2284,7 @@
           '<div class="ad-gal"></div>' +
           '<label class="ad-btn ad-upload">Thêm ảnh<input type="file" accept="image/*" multiple hidden data-target="images"></label>' +
         '</div>' +
+        field('publish_at', 'Giờ lên web, giờ Việt Nam (để trống thì bài lên ngay khi bật Đăng lên web)', p.publish_at, 'datetime-local') +
         '<label class="ad-check"><input type="checkbox" name="is_published"' +
           (p.is_published ? ' checked' : '') + '><span>Đăng lên web</span></label>' +
         '<div class="ad-acts">' +
@@ -2277,6 +2299,7 @@
     // thuộc tính, và đây là chữ do người dùng gõ.
     ['title_vi','title_en','place','happened_on','excerpt_vi','body_vi','excerpt_en','body_en']
       .forEach(function (k) { if (form.elements[k]) form.elements[k].value = p[k] || ''; });
+    form.elements['publish_at'].value = publishAtToInput(p.publish_at);
 
     var cover = p.cover || null;
     var images = (p.images || []).slice();
@@ -2303,7 +2326,10 @@
         var lbl = inp.closest('.ad-upload');
         var was = lbl.firstChild.nodeValue;
         lbl.firstChild.nodeValue = 'Đang tải…';
-        Promise.all(files.map(function (f) { return window.GemDB.uploadImage(f); }))
+        // JPG, cạnh dài 1600px: vừa đủ nét cho Instagram, và Buffer không nhận WebP.
+        Promise.all(files.map(function (f) {
+          return window.GemImg.shrink(f, { max: 1600, jpeg: true }).then(window.GemDB.uploadImage);
+        }))
           .then(function (urls) {
             if (inp.getAttribute('data-target') === 'cover') {
               cover = urls[0];
@@ -2365,7 +2391,8 @@
         body_en:    f['body_en'].value.trim() || null,
         cover: cover,
         images: images,
-        is_published: f['is_published'].checked
+        is_published: f['is_published'].checked,
+        publish_at: inputToPublishAt(f['publish_at'].value)
       };
 
       var btn = form.querySelector('[type="submit"]');
