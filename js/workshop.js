@@ -130,7 +130,52 @@
     'cm.go_park':       { vi: `Gửi xe`, en: `Parking` },
     'cm.park_moto':     { vi: `Xe máy: gửi tại Trung tâm Văn hóa, 114 Lê Gia Đỉnh`, en: `Motorbikes: at the Culture Centre, 114 Lê Gia Đỉnh` },
     'cm.park_car':      { vi: `Ô tô: gửi vào Trường Tiểu học & THCS Đoàn Kết`, en: `Cars: at Đoàn Kết Primary & Secondary School` },
-    'cm.go_phone':      { vi: `Điện thoại`, en: `Phone` }
+    'cm.go_phone':      { vi: `Điện thoại`, en: `Phone` },
+
+    /* Hội chợ Mùa Đông 26-27/12/2026: khối đăng ký đầu trang (Anna 21/12/2026).
+       Hết sự kiện thì gỡ cả khoá wf.* này. */
+    'wf.label':         { vi: `26-27/12/2026 · 10h - 18h`, en: `26-27 Dec 2026 · 10am - 6pm` },
+    'wf.h':             { vi: `Làm tranh nhét vải ở Hội chợ Mùa Đông`, en: `Fabric-scrap pictures at the Winter Fair` },
+    'wf.lead':          { vi: `Hai ngày cuối tuần, Gem có mặt ở khu workshop của Hội chợ Mùa Đông với hai loại workshop làm tranh nhét vải, giá 100K và 200K.`, en: `On both days, Gem is at the workshop area of the Winter Fair (Hội chợ Mùa Đông) with two no-sew fabric-picture workshops, priced at 100K and 200K.` },
+    'wf.by':            { vi: `Hội chợ do Sgarden x VNCL tổ chức`, en: `The fair is organised by Sgarden x VNCL` },
+    'wf.f_when':        { vi: `Thời gian`, en: `When` },
+    'wf.when_v':        { vi: `Thứ Bảy 26/12 và Chủ Nhật 27/12, 10h - 18h`, en: `Saturday 26 and Sunday 27 December, 10am - 6pm` },
+    'wf.f_where':       { vi: `Địa điểm`, en: `Where` },
+    'wf.where_v':       { vi: `Tầng 2, khu workshop (cùng Nón Lá Việt), 19 ngõ 376, Khương Đình, Hà Nội`, en: `2nd floor, workshop area (alongside Nón Lá Việt), 19 Lane 376, Khương Đình, Hanoi` },
+    'wf.img1_alt':      { vi: `Một bạn nhỏ nhét vải vào tranh ở gian workshop của Gem, trong khung ảnh Hội chợ Mùa Đông`, en: `A child tucking fabric into a picture at Gem's workshop stall, in the Winter Fair photo frame` },
+    'wf.img2_alt':      { vi: `Cả nhà cùng làm tranh nhét vải ở gian workshop của Gem, trong khung ảnh Hội chợ Mùa Đông`, en: `A family making a fabric picture together at Gem's workshop stall, in the Winter Fair photo frame` },
+    'wf.map_alt':       { vi: `Sơ đồ Tầng 2 Hội chợ Mùa Đông, khu workshop Gem Chạm Sắc và Nón Lá Việt`, en: `Floor plan of the 2nd floor of the Winter Fair, with the Gem Chạm Sắc and Nón Lá Việt workshop area` },
+    'wf.map_cap':       { vi: `Sơ đồ Tầng 2`, en: `2nd-floor plan` },
+    'wf.reg_h':         { vi: `Đăng ký trước`, en: `Pre-register` },
+    'wf.gift':          { vi: `Đăng ký trước sẽ nhận quà từ Gem.`, en: `Pre-register and you'll receive a gift from Gem.` },
+    'wf.f_type':        { vi: `Chọn loại workshop`, en: `Choose a workshop` },
+    'wf.t100_h':        { vi: `Tự làm viền`, en: `Make your own border` },
+    'wf.t100_p':        { vi: `Tranh không có khung viền vải, bạn tự làm viền. Kích thước không cố định.`, en: `A picture without a ready-made fabric frame: you make the border yourself. No fixed size.` },
+    'wf.t200_h':        { vi: `Có sẵn viền khung vải`, en: `Fabric frame included` },
+    'wf.t200_p':        { vi: `Tranh có sẵn viền khung vải, hai kích thước: 20x20cm (vuông) hoặc 20x25cm (chữ nhật).`, en: `A picture with a ready-made fabric frame, in two sizes: 20x20cm (square) or 20x25cm (rectangle).` },
+    'wf.f_size':        { vi: `Chọn kích thước`, en: `Choose a size` },
+    'wf.size_sq':       { vi: `20x20cm · vuông`, en: `20x20cm · square` },
+    'wf.size_rect':     { vi: `20x25cm · chữ nhật`, en: `20x25cm · rectangle` },
+    'wf.f_day':         { vi: `Ngày bạn đến`, en: `Day you'll come` },
+    'wf.day_26':        { vi: `26/12 · Thứ Bảy`, en: `26 Dec · Saturday` },
+    'wf.day_27':        { vi: `27/12 · Chủ Nhật`, en: `27 Dec · Sunday` },
+    'wf.day_any':       { vi: `Chưa chắc`, en: `Not sure yet` },
+    'wf.f_people':      { vi: `Số người`, en: `People` },
+    'wf.send':          { vi: `Nhắn Gem để đăng ký`, en: `Message Gem to register` },
+    'wf.ch_note':       { vi: `Chọn loại workshop, rồi bấm một kênh: lời nhắn soạn sẵn được chép lại, bạn chỉ cần dán vào khung chat.`, en: `Choose a workshop, then tap a channel: a ready-made message is copied, so you just paste it into the chat.` },
+    'wf.ch_need':       { vi: `Bạn chọn loại workshop (và kích thước nếu chọn loại 200K) trước nhé.`, en: `Please choose a workshop first (and a size, if you choose the 200K one).` },
+    'wf.ch_copied':     { vi: `Đã chép lời nhắn. Dán vào khung chat là xong, Gem sẽ nhắn xác nhận cho bạn.`, en: `Message copied. Paste it into the chat and you're done; Gem will confirm by message.` },
+    'wf.pay':           { vi: `Thanh toán tại gian workshop khi làm: tiền mặt hoặc chuyển khoản. Gem nhắn xác nhận cho bạn.`, en: `Pay at the workshop stall when you make your picture: cash or bank transfer. Gem confirms by message.` },
+    'wf.msg_hi':        { vi: `Chào Gem, mình muốn đăng ký trước workshop làm tranh nhét vải ở Hội chợ Mùa Đông.`, en: `Hi Gem! I'd like to pre-register for the fabric-picture workshop at the Winter Fair (Hội chợ Mùa Đông).` },
+    'wf.msg_type':      { vi: `Loại:`, en: `Type:` },
+    'wf.msg_t100':      { vi: `100K, tự làm viền`, en: `100K, make your own border` },
+    'wf.msg_t200':      { vi: `200K, có sẵn viền khung vải`, en: `200K, fabric frame included` },
+    'wf.msg_size':      { vi: `Kích thước:`, en: `Size:` },
+    'wf.msg_sq':        { vi: `20x20cm (vuông)`, en: `20x20cm (square)` },
+    'wf.msg_rect':      { vi: `20x25cm (chữ nhật)`, en: `20x25cm (rectangle)` },
+    'wf.msg_day':       { vi: `Ngày đến:`, en: `Day:` },
+    'wf.msg_any':       { vi: `chưa chắc`, en: `not sure yet` },
+    'wf.mail_subject':  { vi: `Đăng ký workshop Hội chợ Mùa Đông`, en: `Winter Fair workshop registration` }
   };
 
   if (window.GemI18n && window.GemI18n.add) window.GemI18n.add(STRINGS);
@@ -359,18 +404,31 @@
   }
 
   // box: khối chứa [data-ws-ch] và dòng .ws-ch-note
-  function fillChannels(box, ty) {
+  // opts (khối Hội chợ Mùa Đông): { msg, subject, ready, needKey, copiedKey }
+  function fillChannels(box, ty, opts) {
     var row = box && box.querySelector('[data-ws-ch]');
     if (!row) return;
     row.innerHTML = channelsHTML();
     var note = box.querySelector('.ws-ch-note');
     row.querySelectorAll('a[data-ch]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        var text = bookMsg(ty);
+        if (opts && opts.ready && !opts.ready()) {
+          // chưa chọn đủ: không mở kênh, nhắc ngay dưới nút
+          e.preventDefault();
+          if (note) {
+            note.setAttribute('data-i18n', opts.needKey);
+            note.textContent = t(opts.needKey, '');
+            note.classList.remove('is-done');
+            note.classList.add('is-warn');
+          }
+          return;
+        }
+        var text = opts && opts.msg ? opts.msg() : bookMsg(ty);
         if (a.getAttribute('data-ch') === 'email') {
           e.preventDefault();
           window.location.href = 'mailto:' + SHOP_EMAIL +
-            '?subject=' + encodeURIComponent(t('ws.mail_subject', 'Đặt workshop') +
+            '?subject=' + encodeURIComponent(opts && opts.subject ? opts.subject() :
+                                             t('ws.mail_subject', 'Đặt workshop') +
                                              (ty ? ': ' + pickField(ty, 'name') : '')) +
             '&body=' + encodeURIComponent(text);
           return;
@@ -379,8 +437,10 @@
         copyText(text);
         if (note) {
           // switch the key, so a later translate() pass keeps "copied" (in the right language)
-          note.setAttribute('data-i18n', 'ws.ch_copied');
-          note.textContent = t('ws.ch_copied', '');
+          var ck = (opts && opts.copiedKey) || 'ws.ch_copied';
+          note.setAttribute('data-i18n', ck);
+          note.textContent = t(ck, '');
+          note.classList.remove('is-warn');
           note.classList.add('is-done');
         }
       });
@@ -390,6 +450,59 @@
   // khung đầu trang + lời nhắc cuối trang: nằm sẵn trong workshop.html
   function fillStatic() {
     document.querySelectorAll('.ws-book, .ws-other').forEach(function (box) { fillChannels(box, null); });
+    document.querySelectorAll('.wf-book').forEach(function (box) { fillChannels(box, null, FAIR); });
+  }
+
+  /* ---------- Hội chợ Mùa Đông 26-27/12/2026 (Anna 21/12/2026) ----------
+     Khối đăng ký lớn ở đầu trang (#hoi-cho-mua-dong). Khách chọn loại, cỡ, ngày,
+     số người rồi bấm kênh nhắn: lời nhắn soạn sẵn từ các lựa chọn cố định, không có
+     chữ khách gõ, không gọi database, không thu gì trên web. HẾT SỰ KIỆN THÌ GỠ khối này. */
+  function fairPick(name) {
+    var el = document.querySelector('#hoi-cho-mua-dong input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function fairReady() {
+    var ty = fairPick('wf-type');
+    return !!ty && (ty !== '200' || !!fairPick('wf-size'));
+  }
+
+  function fairMsg() {
+    var ty = fairPick('wf-type'), size = fairPick('wf-size'), day = fairPick('wf-day');
+    var people = document.getElementById('wf-people');
+    var rows = [
+      t('wf.msg_hi', ''),
+      t('wf.msg_type', '') + ' ' + t(ty === '200' ? 'wf.msg_t200' : 'wf.msg_t100', '')
+    ];
+    if (ty === '200') rows.push(t('wf.msg_size', '') + ' ' + t(size === 'rect' ? 'wf.msg_rect' : 'wf.msg_sq', ''));
+    rows.push(t('wf.msg_day', '') + ' ' + (day === '26' ? '26/12' : day === '27' ? '27/12' : t('wf.msg_any', '')));
+    rows.push(t('ws.msg_people', '') + ' ' + (people ? people.value : '1'));
+    rows.push(t('ws.msg_lang', ''));
+    return rows.filter(function (x) { return x.trim(); }).join('\n');
+  }
+
+  var FAIR = {
+    msg: fairMsg,
+    subject: function () { return t('wf.mail_subject', 'Đăng ký workshop Hội chợ Mùa Đông'); },
+    ready: fairReady,
+    needKey: 'wf.ch_need',
+    copiedKey: 'wf.ch_copied'
+  };
+
+  function initFair() {
+    var box = document.getElementById('hoi-cho-mua-dong');
+    if (!box) return;
+    var size = box.querySelector('.wf-size');
+    var note = box.querySelector('.wf-book .ws-ch-note');
+    // Đổi lựa chọn thì lời nhắn đã chép không còn đúng nữa: nhắc lại từ đầu
+    box.addEventListener('change', function (e) {
+      if (e.target.name === 'wf-type' && size) size.hidden = e.target.value !== '200';
+      if (note && (note.classList.contains('is-done') || note.classList.contains('is-warn'))) {
+        note.classList.remove('is-done', 'is-warn');
+        note.setAttribute('data-i18n', 'wf.ch_note');
+        note.textContent = t('wf.ch_note', '');
+      }
+    });
   }
 
   /* ---------- .ics, sinh hoàn toàn phía trình duyệt ---------- */
@@ -904,6 +1017,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initFair();
     root = document.getElementById('ws-root');
     if (!root) return;
 

@@ -83,6 +83,87 @@
       <span class="hero-seam" aria-hidden="true"></span>
       <p data-i18n="ws.hero_sub">Đặt lúc nào cũng được, chỉ cần nhắn Gem trước. Nhóm nhỏ, hướng dẫn tận tay bằng tiếng Việt hoặc tiếng Anh.</p>
 
+      <!-- HỘI CHỢ MÙA ĐÔNG 26-27/12/2026: đăng ký workshop làm tranh nhét vải (Anna 21/12/2026).
+           Hết sự kiện thì gỡ: cả khối này, khoá wf.* + khối "Hội chợ Mùa Đông" trong js/workshop.js,
+           khối cùng tên cuối css/style.css, câu "Hội chợ Mùa Đông" trong policy.pay_3 (js/i18n.js)
+           và 3 ảnh images/workshop/hoi-cho-mua-dong-*.webp. Chỉ nhắn tin, không thu thông tin trên web. -->
+      <div class="season-banner cm-banner wf" id="hoi-cho-mua-dong">
+        <div class="season-grid">
+          <div class="season-text">
+            <p class="season-label"><span class="pulse"></span> <span data-i18n="wf.label">26-27/12/2026 · 10h - 18h</span></p>
+            <h2 data-i18n="wf.h">Làm tranh nhét vải ở Hội chợ Mùa Đông</h2>
+            <p class="lead" data-i18n="wf.lead">Hai ngày cuối tuần, Gem có mặt ở khu workshop của Hội chợ Mùa Đông với hai loại workshop làm tranh nhét vải, giá 100K và 200K.</p>
+            <p class="cm-by" data-i18n="wf.by">Hội chợ do Sgarden x VNCL tổ chức</p>
+            <dl class="cm-facts">
+              <dt data-i18n="wf.f_when">Thời gian</dt>
+              <dd data-i18n="wf.when_v">Thứ Bảy 26/12 và Chủ Nhật 27/12, 10h - 18h</dd>
+              <dt data-i18n="wf.f_where">Địa điểm</dt>
+              <dd><a href="https://www.google.com/maps/search/?api=1&query=19+ng%C3%B5+376+Kh%C6%B0%C6%A1ng+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener" data-i18n="wf.where_v">Tầng 2, khu workshop (cùng Nón Lá Việt), 19 ngõ 376, Khương Đình, Hà Nội</a></dd>
+            </dl>
+          </div>
+          <div class="season-image wf-photos">
+            <img src="images/workshop/hoi-cho-mua-dong-1.webp" data-i18n-attr="alt:wf.img1_alt" alt="Một bạn nhỏ nhét vải vào tranh ở gian workshop của Gem, trong khung ảnh Hội chợ Mùa Đông" width="900" height="900">
+            <img src="images/workshop/hoi-cho-mua-dong-2.webp" data-i18n-attr="alt:wf.img2_alt" alt="Cả nhà cùng làm tranh nhét vải ở gian workshop của Gem, trong khung ảnh Hội chợ Mùa Đông" width="900" height="900" loading="lazy">
+            <figure class="wf-map">
+              <img src="images/workshop/hoi-cho-mua-dong-so-do.webp" data-i18n-attr="alt:wf.map_alt" alt="Sơ đồ Tầng 2 Hội chợ Mùa Đông, khu workshop Gem Chạm Sắc và Nón Lá Việt" width="750" height="450" loading="lazy">
+              <figcaption data-i18n="wf.map_cap">Sơ đồ Tầng 2</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="wf-reg">
+          <h3 data-i18n="wf.reg_h">Đăng ký trước</h3>
+          <p class="wf-gift" data-i18n="wf.gift">Đăng ký trước sẽ nhận quà từ Gem.</p>
+
+          <fieldset class="wf-fs">
+            <legend data-i18n="wf.f_type">Chọn loại workshop</legend>
+            <div class="wf-opts">
+              <label class="wf-opt"><input type="radio" name="wf-type" value="100">
+                <span class="wf-opt-body"><span class="wf-price">100K</span><strong data-i18n="wf.t100_h">Tự làm viền</strong>
+                  <span class="wf-opt-p" data-i18n="wf.t100_p">Tranh không có khung viền vải, bạn tự làm viền. Kích thước không cố định.</span></span></label>
+              <label class="wf-opt"><input type="radio" name="wf-type" value="200">
+                <span class="wf-opt-body"><span class="wf-price">200K</span><strong data-i18n="wf.t200_h">Có sẵn viền khung vải</strong>
+                  <span class="wf-opt-p" data-i18n="wf.t200_p">Tranh có sẵn viền khung vải, hai kích thước: 20x20cm (vuông) hoặc 20x25cm (chữ nhật).</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wf-fs wf-size" hidden>
+            <legend data-i18n="wf.f_size">Chọn kích thước</legend>
+            <div class="wf-chips">
+              <label class="wf-chip"><input type="radio" name="wf-size" value="sq"><span data-i18n="wf.size_sq">20x20cm · vuông</span></label>
+              <label class="wf-chip"><input type="radio" name="wf-size" value="rect"><span data-i18n="wf.size_rect">20x25cm · chữ nhật</span></label>
+            </div>
+          </fieldset>
+
+          <div class="wf-row">
+            <fieldset class="wf-fs">
+              <legend data-i18n="wf.f_day">Ngày bạn đến</legend>
+              <div class="wf-chips">
+                <label class="wf-chip"><input type="radio" name="wf-day" value="26"><span data-i18n="wf.day_26">26/12 · Thứ Bảy</span></label>
+                <label class="wf-chip"><input type="radio" name="wf-day" value="27"><span data-i18n="wf.day_27">27/12 · Chủ Nhật</span></label>
+                <label class="wf-chip"><input type="radio" name="wf-day" value="any"><span data-i18n="wf.day_any">Chưa chắc</span></label>
+              </div>
+            </fieldset>
+            <div class="wf-fs wf-people">
+              <label for="wf-people" class="wf-legend" data-i18n="wf.f_people">Số người</label>
+              <select id="wf-people" name="wf-people">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="wf-book">
+            <p class="wf-send-h" data-i18n="wf.send">Nhắn Gem để đăng ký</p>
+            <div class="ws-ch" data-ws-ch></div>
+            <p class="ws-ch-note" data-i18n="wf.ch_note" aria-live="polite">Chọn loại workshop, rồi bấm một kênh: lời nhắn soạn sẵn được chép lại, bạn chỉ cần dán vào khung chat.</p>
+          </div>
+          <p class="wf-pay" data-i18n="wf.pay">Thanh toán tại gian workshop khi làm: tiền mặt hoặc chuyển khoản. Gem nhắn xác nhận cho bạn.</p>
+        </div>
+      </div>
+
       <div class="ws-book" id="dat-lich">
         <h2 class="ws-book-h" data-i18n="ws.book_h">Đặt lịch</h2>
         <ol class="ws-book-steps">
