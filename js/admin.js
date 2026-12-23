@@ -865,6 +865,7 @@
         phoneLinks(o.phone) +
         (o.address ? '<p class="ad-od-addr">' + esc(o.address) + '</p>' : '') +
         (o.note ? '<p class="ad-od-note">“' + esc(o.note) + '”</p>' : '') +
+        (o.staff_note ? '<p class="ad-od-staff"><b>Ghi chú:</b> ' + esc(o.staff_note) + '</p>' : '') +
         '<ul class="ad-od-items">' + items + '</ul>' +
         fabricsToTake(o) +
         '<p class="ad-od-sum"><span>Tổng</span><b>' + esc(money(o.subtotal)) +
@@ -901,6 +902,15 @@
             : '') +
         '</div>' +
         '<div class="ad-msg" hidden></div>' +
+        // staff's own note on the order; the customer never sees it
+        '<details class="ad-pay-more ad-staff-more"><summary>' +
+          (o.staff_note ? 'Sửa ghi chú' : 'Thêm ghi chú') + ' <span aria-hidden="true">▾</span></summary>' +
+          '<div class="ad-pay-form">' +
+            '<label class="ad-f"><span>Ghi chú của Gem (khách không thấy)</span>' +
+              '<textarea name="staff_note" rows="3" maxlength="1000">' + esc(o.staff_note || '') + '</textarea></label>' +
+            '<button type="button" class="ad-btn ad-primary ad-note-save">Lưu ghi chú</button>' +
+          '</div>' +
+        '</details>' +
         // Ít dùng (Anna 16/12): số tiền khác, sửa khi bấm nhầm, nhập 0 = chưa nhận
         (hasPay
           ? '<details class="ad-pay-more"><summary>Số tiền khác <span aria-hidden="true">▾</span></summary>' +
@@ -944,7 +954,7 @@
     el.main.querySelectorAll('.ad-order').forEach(function (card) {
       var id = card.getAttribute('data-id');
       var o = orders.filter(function (x) { return String(x.id) === id; })[0];
-      var fold = card.querySelector('.ad-pay-more');
+      var fold = card.querySelector('.ad-pay-more:not(.ad-staff-more)');
 
       // Đơn có món Liên hệ chưa có giá chốt: không tính được 30% hay "đủ"
       function askAgreed() {
@@ -982,6 +992,12 @@
         box.hidden = !show;
         msgOpen.setAttribute('aria-expanded', show ? 'true' : 'false');
         if (show && !box.firstChild) mountMsg(box, o);
+      });
+
+      var noteSave = card.querySelector('.ad-note-save');
+      noteSave.addEventListener('click', function () {
+        var v = card.querySelector('[name=staff_note]').value.trim();
+        saveOrder(noteSave, id, { staff_note: v || null });
       });
 
       var save = card.querySelector('.ad-pay-save');
