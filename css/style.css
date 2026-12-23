@@ -1751,6 +1751,43 @@ html[lang="en"] .season-card.done::before { content: '✓ wrapped'; }
   font-size: var(--text-sm);
   color: var(--ink-dark);
 }
+.tips-list {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tip;
+}
+.tips-list li { border-top: 1px solid rgba(135, 150, 90, 0.18); }
+.tips-list button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink-dark);
+  text-align: left;
+  cursor: pointer;
+}
+.tips-list button::before {
+  counter-increment: tip;
+  content: counter(tip);
+  flex: none;
+  width: 28px;
+  border-radius: 50%;
+  background: var(--sage-deep);
+  color: var(--paper-white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 28px;
+  text-align: center;
+}
+.tips-list button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.tips-list time { margin-left: auto; font-size: var(--text-sm); color: var(--ink-soft); }
+.tips-credit { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--ink-soft); }
 .kit-buy-h { margin: 0 0 var(--space-4); }
 
 /* "Làm xong tranh rồi?" — what comes after the video (the kit's QR code lands

@@ -3635,6 +3635,11 @@ web; khối Kit đứng **đầu** `san-pham.html`.
   Chặn quay màn hình thì web không làm được (chỉ DRM qua dịch vụ video trả phí, mà vẫn quay
   được trên Chrome máy tính và bằng điện thoại khác) — chủ shop chọn không làm, không thêm
   dòng nhắc dưới video.
+- **Video "7749 tips"** (23/12/2026): `video/kinusaiga-7749-tips.mp4`, khối `#kit-tips` ngay dưới
+  video hướng dẫn: bản nén 720×1280, 39 MB, 3 phút 59 giây, poster
+  `images/products/kinusaiga-7749-tips-poster.jpg`. Danh sách 9 tip bấm để nhảy tới đoạn đó
+  (`data-seek` = giây, `js/main.js`): thay video thì sửa lại các mốc. Nhạc "Carefree" của
+  Kevin MacLeod theo giấy phép CC BY 4.0: giữ dòng ghi nguồn dưới danh sách.
 - **Dữ liệu:** `supabase/migrations/20261113b_kit_kinusaiga.sql` — **chạy sau khi merge**
   (ảnh `images/products/kit-kinusaiga-*.jpg` phải có trên web trước). Chỉ thêm 1 dòng
   `products` (sku `kit-kinusaiga`, `price` null, `options` 4 Mẫu), không đổi bảng / quyền.

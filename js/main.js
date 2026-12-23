@@ -25,6 +25,30 @@ document.addEventListener('contextmenu', function (e) {
   if (t && t.closest && t.closest('video[data-no-save]')) e.preventDefault();
 });
 
+// Kinusaiga tips video (23/12/2026): a tip in the list plays its part of the
+// video beside it. Starting one of the kit videos pauses the other.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-seek]');
+  if (!b) return;
+  var v = b.closest('.kit-intro').querySelector('video');
+  var go = function () { v.currentTime = Number(b.dataset.seek); };
+  if (v.readyState) go();
+  else v.addEventListener('loadedmetadata', go, { once: true });
+  var p = v.play();
+  if (p) p.catch(function () {});
+  var r = v.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > window.innerHeight) {
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  }
+});
+document.addEventListener('play', function (e) {
+  if (!e.target.matches || !e.target.matches('.kit-video video')) return;
+  document.querySelectorAll('.kit-video video').forEach(function (v) {
+    if (v !== e.target) v.pause();
+  });
+}, true);
+
 // Mobile menu toggle
 document.addEventListener('DOMContentLoaded', function() {
   const toggle = document.querySelector('.nav-toggle');
