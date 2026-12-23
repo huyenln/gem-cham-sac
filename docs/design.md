@@ -4049,3 +4049,11 @@ Anna: thêm chọn gói quà ở bước đặt hàng, giấy gói quà 20.000đ
   Sửa giá hoặc ẩn trong admin → Sản phẩm → Gói quà.
 - Phí nằm trong tiền hàng: có trong tổng, mã QR, đơn admin, tin xác nhận, mail báo đơn;
   tính cả vào ngưỡng 250.000đ phải chuyển khoản trước.
+
+## Ghi chú đơn hàng (23/12/2026)
+
+Anna: thêm chỗ ghi chú thông tin thêm cho đơn trong admin.
+
+- Admin → Đơn hàng → "Thêm ghi chú" trên từng đơn. Cột `orders.staff_note`, chỉ nhân sự đọc / ghi
+  (`supabase/migrations/20261223c_ghi_chu_don.sql`).
+- Ghi chú không đổi số tiền. Cộng thêm tiền thì nhập "Giá chốt" ở "Số tiền khác".
