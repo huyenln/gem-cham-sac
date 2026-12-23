@@ -429,6 +429,7 @@
       }
       p.price    = r.price;
       p.priceMax = r.price_max;
+      p.salePrice = r.sale_price;
       p.nameVi   = r.name_vi;
       p.nameEn   = r.name_en;
       p.inStock  = r.in_stock !== false;
@@ -508,7 +509,7 @@
       var dp = designPrice(it);
       if (dp !== undefined) return sum + (dp ? dp.a : 0) * it.qty;
       var p = bySku(it.sku);
-      return sum + (p && p.price != null ? p.price * it.qty : 0);
+      return sum + (p && p.price != null ? unitPrice(p) * it.qty : 0);
     }, 0);
   }
 
@@ -539,6 +540,28 @@
     });
   }
 
+  // Giá sale (cột sale_price) chỉ áp cho món một giá: có giá, không theo khoảng,
+  // và giá sale thấp hơn giá gốc. create_order() tính đúng như vậy.
+  function onSale(p) {
+    return !!(p && p.price != null && p.priceMax == null && p.salePrice != null && p.salePrice < p.price);
+  }
+  function unitPrice(p) { return onSale(p) ? p.salePrice : p.price; }
+  // Giá gốc để gạch đi bên cạnh giá sale; '' khi món không sale.
+  function wasLabel(p) { return onSale(p) ? money(p.price) : ''; }
+  // Ô giá trên thẻ: giá gốc gạch ngang (nếu sale) rồi tới giá đang bán.
+  function paintPrice(el, p) {
+    el.textContent = '';
+    var was = wasLabel(p);
+    if (was) {
+      var del = document.createElement('del');
+      del.className = 'gb-was';
+      del.textContent = was;
+      el.appendChild(del);
+      el.appendChild(document.createTextNode(' '));
+    }
+    el.appendChild(document.createTextNode(priceLabel(p)));
+  }
+
   // price == null nghĩa là chưa chốt giá → hiện "Liên hệ", không bịa ra con số.
   // Một cái giá đã đăng là một lời hứa; sai giá là phải chịu hoặc làm khách thất vọng.
   function priceLabel(p, qty) {
@@ -548,7 +571,7 @@
       // một ký hiệu đ ở cuối, không phải hai: "120.000–200.000đ"
       return num(p.price * q) + '–' + money(p.priceMax * q);
     }
-    return money(p.price * q);
+    return money(unitPrice(p) * q);
   }
 
   // Tổng: món có khoảng giá thì cộng mức thấp nhất và ghi rõ là "từ".
@@ -1605,8 +1628,10 @@
       // the text in the current language: cards catalog.js builds after the
       // page's i18n pass would otherwise stay Vietnamese until the next one
       slot.innerHTML =
-        '<span class="gb-price">' + priceLabel(product) + '</span>' +
+        '<span class="gb-price"></span>' +
         '<button type="button" class="gb-add" data-i18n="basket.add">' + esc(t('basket.add', 'Thêm vào giỏ')) + '</button>';
+
+      paintPrice(slot.querySelector('.gb-price'), product);
 
       var btn = slot.querySelector('.gb-add');
       btn.addEventListener('click', function (e) {
@@ -1654,7 +1679,7 @@
       if (liveSkus.indexOf(sku) < 0) { card.hidden = true; return; }
 
       var priceEl = slot.querySelector('.gb-price');
-      if (priceEl) priceEl.textContent = priceLabel(p);
+      if (priceEl) paintPrice(priceEl, p);
 
       var addBtn = slot.querySelector('.gb-add');
       if (addBtn) {
@@ -1680,7 +1705,7 @@
       info: function (sku) {
         var p = bySku(sku);
         if (!p) return null;
-        return { sku: sku, name: pName(p), price: priceLabel(p), inStock: p.inStock !== false,
+        return { sku: sku, name: pName(p), price: priceLabel(p), was: wasLabel(p), inStock: p.inStock !== false,
                  image: p.image || null, cutout: p.cutout || null, shelf: p.shelf || null,
                  // the product sheet (js/gallery.js, the Studio's): choices, whose it is, notes, photos
                  options: p.options || null, consignor: p.consignor || null,

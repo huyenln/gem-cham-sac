@@ -255,6 +255,13 @@
       if (info.consignor) consignEl.textContent = t('products.consign', 'Ký gửi') + ' · ' + info.consignor;
       notesBody.textContent = info.notes || '';
       priceEl.textContent = info.price;
+      if (info.was) {
+        var was = document.createElement('del');
+        was.className = 'gb-was';
+        was.textContent = info.was;
+        priceEl.insertBefore(document.createTextNode(' '), priceEl.firstChild);
+        priceEl.insertBefore(was, priceEl.firstChild);
+      }
 
       var cs = choiceList();
       optsEl.hidden = !cs.length;

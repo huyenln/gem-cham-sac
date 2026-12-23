@@ -254,7 +254,7 @@
   display: flex; align-items: center; gap: var(--space-2);
   font-size: var(--text-sm); color: var(--ink-body);
 }
-.ad-p-min, .ad-p-max {
+.ad-p-min, .ad-p-max, .ad-p-sale {
   /* Vừa đủ hẹp để "Giá __ đến __ [Lưu]" nằm gọn một hàng trên máy 390px */
   width: 5rem; min-height: 44px; padding: 0 0.5em;
   border: 1.5px solid var(--sage-light); border-radius: var(--radius-md);

@@ -1140,6 +1140,10 @@
           '<label class="ad-f"><span>đến (nếu bán theo khoảng)</span>' +
             '<input type="number" name="price_max" min="0" step="1000" placeholder="—"></label>' +
         '</div>' +
+        '<label class="ad-f"><span>Giá sale</span>' +
+          '<input type="number" name="sale_price" min="1000" step="1000" placeholder="Không sale"></label>' +
+        '<p class="ad-hint">Có giá sale thì web gạch giá gốc, hiện giá sale và đơn tính theo giá sale. ' +
+          'Hết sale thì xoá trống ô này.</p>' +
         // choices (scent, size, design): the product sheet shows them as
         // buttons; the order records the one picked
         '<fieldset class="ad-opts">' +
@@ -1245,6 +1249,7 @@
     });
     form.elements['price'].value     = p.price == null ? '' : p.price;
     form.elements['price_max'].value = p.price_max == null ? '' : p.price_max;
+    form.elements['sale_price'].value = p.sale_price == null ? '' : p.sale_price;
     if (p.category) form.elements['category'].value = p.category;
 
     form.elements['shelf'].value = p.shelf || '';
@@ -1647,6 +1652,10 @@
       var max = maxV === '' ? null : parseInt(maxV, 10);
       if (max != null && min == null) { err.textContent = 'Có giá “đến” thì phải có giá đầu.'; err.hidden = false; return; }
       if (max != null && max < min)   { err.textContent = 'Giá “đến” phải lớn hơn giá đầu.'; err.hidden = false; return; }
+      var saleV = f['sale_price'].value.trim();
+      var sale = saleV === '' ? null : parseInt(saleV, 10);
+      var saleErr = saleError(sale, min, max);
+      if (saleErr) { err.textContent = saleErr; err.hidden = false; return; }
 
       var labelVi = f['opt_label_vi'].value.trim(), labelEn = f['opt_label_en'].value.trim();
       for (var ci = 0; ci < choices.length; ci++) {
@@ -1702,7 +1711,7 @@
         options: options,
         notes_vi: f['notes_vi'].value.trim() || null,
         notes_en: f['notes_en'].value.trim() || null,
-        price: min, price_max: max, image: image,
+        price: min, price_max: max, sale_price: sale, image: image,
         gallery: gallery,
         shelf: f['shelf'].value || null,
         in_stock: f['in_stock'].checked,
@@ -1821,6 +1830,15 @@
     });
   }
 
+  // Giá sale chỉ dùng cho món một giá, và phải thấp hơn giá gốc.
+  function saleError(sale, min, max) {
+    if (sale == null) return '';
+    if (min == null) return 'Có giá sale thì phải có giá gốc.';
+    if (max != null) return 'Giá sale chỉ dùng cho món một giá, không dùng cho khoảng giá.';
+    if (!(sale > 0 && sale < min)) return 'Giá sale phải thấp hơn giá gốc.';
+    return '';
+  }
+
   function renderProducts() {
     if (editingProduct !== null) return renderProductForm();
     if (editingPricing) return renderPricing();
@@ -1859,6 +1877,8 @@
                 'value="' + (p.price == null ? '' : p.price) + '" placeholder="Liên hệ"></label>' +
               '<label>đến <input type="number" min="0" step="1000" class="ad-p-max" ' +
                 'value="' + (p.price_max == null ? '' : p.price_max) + '" placeholder="—"></label>' +
+              '<label>Sale <input type="number" min="1000" step="1000" class="ad-p-sale" ' +
+                'value="' + (p.sale_price == null ? '' : p.sale_price) + '" placeholder="—"></label>' +
               '<button type="button" class="ad-btn ad-save">Lưu</button>' +
             '</div>' +
             '<div class="ad-acts">' +
@@ -1935,8 +1955,12 @@
 
         if (max != null && min == null) return toast('Có giá “đến” thì phải có giá đầu', true);
         if (max != null && max < min)   return toast('Giá “đến” phải lớn hơn giá đầu', true);
+        var saleV = d.querySelector('.ad-p-sale').value.trim();
+        var sale = saleV === '' ? null : parseInt(saleV, 10);
+        var saleErr = saleError(sale, min, max);
+        if (saleErr) return toast(saleErr, true);
 
-        window.GemDB.updateProduct(id, { price: min, price_max: max })
+        window.GemDB.updateProduct(id, { price: min, price_max: max, sale_price: sale })
           .then(function () { toast('Đã lưu giá'); return load(); })
           .catch(function () { toast('Không lưu được', true); });
       });
