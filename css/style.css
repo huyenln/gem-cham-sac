@@ -1787,7 +1787,6 @@ html[lang="en"] .season-card.done::before { content: '✓ wrapped'; }
 }
 .tips-list button:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .tips-list time { margin-left: auto; font-size: var(--text-sm); color: var(--ink-soft); }
-.tips-credit { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--ink-soft); }
 .kit-buy-h { margin: 0 0 var(--space-4); }
 
 /* "Làm xong tranh rồi?" — what comes after the video (the kit's QR code lands

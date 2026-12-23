@@ -333,7 +333,6 @@
     'products.tips_lead':   { vi: `Bắt đầu với 9 tips đầu tiên. Chọn một tip để xem ngay đoạn đó.`, en: `Starting with the first 9. Pick a tip to jump to it.` },
     'products.tips_cap':    { vi: `Video tips · 4 phút · chữ Việt và Anh`, en: `Tips video · 4 min · Vietnamese and English text` },
     'products.tips_aria':   { vi: `Video 7749 tips làm tranh nhét vải của Gem`, en: `Gem's video: 7749 tips for tucked-fabric art` },
-    'products.tips_music':  { vi: `Nhạc:`, en: `Music:` },
     'products.tips_1':      { vi: `Dùng giấy làm rập`, en: `Use the paper as a pattern` },
     'products.tips_2':      { vi: `Nhét góc nhọn`, en: `Tucking sharp corners` },
     'products.tips_3':      { vi: `Làm diềm vải nổi`, en: `Making a raised ruffle` },
