@@ -227,6 +227,8 @@
     'basket.option_gone':   { vi: `Một lựa chọn trong giỏ (mùi, cỡ…) vừa hết hàng. Bạn xem lại giỏ giúp chúng mình nhé.`, en: `Something you picked (a scent, a size…) has just sold out. Please check your basket.` },
 
     'basket.pay_h':         { vi: `Cách trả tiền`, en: `How you'll pay` },
+    'basket.wrap_h':        { vi: `Gói quà`, en: `Gift wrap` },
+    'basket.wrap_none':     { vi: `Không gói quà`, en: `No gift wrap` },
     'basket.pay_cod':       { vi: `Trả khi nhận hàng`, en: `Pay on delivery` },
     'basket.pay_cod_p':     { vi: `Đưa tiền cho người giao.`, en: `Hand the cash to the courier.` },
     'basket.pay_cod_pick_p': { vi: `Trả tại cửa hàng khi bạn đến lấy: tiền mặt hoặc chuyển khoản, không nhận thẻ.`, en: `Pay at the shop when you pick it up: cash or bank transfer, no cards.` },
@@ -576,8 +578,8 @@
 
   // Tổng: món có khoảng giá thì cộng mức thấp nhất và ghi rõ là "từ".
   // Không được cộng mức cao nhất — sẽ doạ khách bằng một con số không có thật.
-  function subtotalLabel() {
-    var sum = subtotal();
+  function subtotalLabel(extra) {
+    var sum = subtotal() + (extra || 0);
     if (sum === 0 && hasUnpriced()) return t('basket.price_tbd', 'Liên hệ');
     if (hasRange() || hasUnpriced()) return t('basket.from', 'từ') + ' ' + money(sum);
     return money(sum);
@@ -701,6 +703,43 @@
   // sum of the lowest prices anyway (a 80.000–300.000đ bag: 80.000đ) and said
   // "no need to tell us once you've sent it".
   function priceOpen() { return hasRange() || hasUnpriced(); }
+
+  /* ---------- gói quà ----------
+     Hai cách gói là hai món trong bảng `products` (danh mục goi-qua, không có
+     thẻ trên trang Sản phẩm): giá sửa / ẩn được trong admin, và create_order()
+     tính tiền như mọi món khác. Chọn một lần cho cả đơn, ở màn đặt hàng. */
+  var WRAPS = ['goi-qua-giay', 'goi-qua-vai'];
+  var wrapPick = '';   // sku chosen in the form; '' = no wrapping
+  function wrapsOnSale() {
+    if (!liveSkus) return [];
+    return WRAPS.filter(function (sku) {
+      var p = bySku(sku);
+      return liveSkus.indexOf(sku) >= 0 && p && p.price != null && p.inStock !== false;
+    });
+  }
+  function wrapProduct() { return wrapsOnSale().indexOf(wrapPick) >= 0 ? bySku(wrapPick) : null; }
+  function wrapFee() { var p = wrapProduct(); return p ? unitPrice(p) : 0; }
+
+  function wrapChoiceHTML() {
+    var list = wrapsOnSale();
+    if (!list.length) return '';
+    var chosen = wrapProduct() ? wrapPick : '';
+    function opt(val, label, price) {
+      return '<label class="gb-pay-opt">' +
+        '<input type="radio" name="wrap" value="' + esc(val) + '"' + (val === chosen ? ' checked' : '') + '>' +
+        '<span class="gb-pay-text"><b' + (val ? '' : ' data-i18n="basket.wrap_none"') + '>' + esc(label) + '</b>' +
+        (price ? '<small>+' + esc(price) + '</small>' : '') +
+        '</span></label>';
+    }
+    return '<fieldset class="gb-pay gb-wrap">' +
+      '<legend data-i18n="basket.wrap_h">Gói quà</legend>' +
+      opt('', t('basket.wrap_none', 'Không gói quà')) +
+      list.map(function (sku) {
+        var p = bySku(sku);
+        return opt(sku, pName(p), money(unitPrice(p)));
+      }).join('') +
+    '</fieldset>';
+  }
 
   function payChoiceHTML() {
     // Custom pieces are confirmed by photo first, so nobody pays up front for
@@ -1003,7 +1042,7 @@
       view = 'chat'; renderPanel();
     });
     panelBody.querySelector('.gb-clear').addEventListener('click', function () {
-      items = []; waiting = []; save(); renderWidget(); renderBasketView();
+      items = []; waiting = []; wrapPick = ''; save(); renderWidget(); renderBasketView();
     });
 
     translate();
@@ -1041,10 +1080,11 @@
           '<span data-i18n="basket.f_note">Ghi chú (không bắt buộc)</span>' +
           '<textarea name="note" rows="2" data-i18n-attr="placeholder:basket.f_note_ph"></textarea>' +
         '</label>' +
+        wrapChoiceHTML() +
         payChoiceHTML() +
         '<div class="gb-sum gb-sum-tight">' +
           '<span data-i18n="basket.subtotal">Tổng</span>' +
-          '<strong>' + subtotalLabel() + '</strong>' +
+          '<strong>' + subtotalLabel(wrapFee()) + '</strong>' +
         '</div>' +
         // what the details are for, and what sending the order agrees to
         '<p class="gb-legal" data-i18n-html="basket.legal">Gem dùng thông tin này chỉ để xử lý đơn và liên lạc với bạn về đơn. ' +
@@ -1082,7 +1122,7 @@
       codHint.setAttribute('data-i18n', key);
       codHint.textContent = t(key, pick ? 'Trả tại cửa hàng khi bạn đến lấy.' : 'Đưa tiền cho người giao.');
       var thresh = (PAY && PAY.prepay_threshold) || 0;
-      var over = thresh > 0 && !pick && subtotal() >= thresh;
+      var over = thresh > 0 && !pick && subtotal() + wrapFee() >= thresh;
       codInput.disabled = over;
       codInput.closest('.gb-pay-opt').classList.toggle('is-off', over);
       if (over && codInput.checked) {
@@ -1097,6 +1137,14 @@
       if (e.target && e.target.name) fieldError(form, e.target.name, null);
     });
     form.querySelectorAll('[name="recv"]').forEach(function (r) { r.addEventListener('change', syncRecv); });
+    // the wrap changes the total, and with it whether "Trả khi nhận" is open
+    form.querySelectorAll('[name="wrap"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        wrapPick = r.value;
+        form.querySelector('.gb-sum strong').textContent = subtotalLabel(wrapFee());
+        syncRecv();
+      });
+    });
     syncRecv();
     // The note is built text (the threshold filled in), not a data-i18n key: redo
     // it on a language switch. syncRecv never calls translate(), so no loop; the
@@ -1379,8 +1427,11 @@
         lines.push('   ' + window.GemPatch.url(it.spec));
       }
     });
+    // gift wrap is chosen on the order form, so an enquiry has none
+    var wrap = opts.customer ? wrapProduct() : null;
+    if (wrap) lines.push((items.length + 1) + '. ' + pName(wrap) + ' × 1 — ' + money(unitPrice(wrap)));
     lines.push('———');
-    lines.push(t('basket.txt_total', 'Tổng') + ': ' + subtotalLabel());
+    lines.push(t('basket.txt_total', 'Tổng') + ': ' + subtotalLabel(opts.customer ? wrapFee() : 0));
 
     if (opts.customer) {
       var c = opts.customer;
@@ -1485,7 +1536,7 @@
     function finish(mode) {
       doneMode = mode;
       orderCustom = custom;
-      items = []; waiting = []; save(); renderWidget();
+      items = []; waiting = []; wrapPick = ''; save(); renderWidget();
       view = 'done'; renderPanel();
     }
 
@@ -1535,7 +1586,7 @@
           if (it.opt) line.option = it.opt;
           if (it.spec) line.spec = it.spec;   // a design: priced from its code
           return line;
-        })
+        }).concat(wrapProduct() ? [{ sku: wrapPick, qty: 1 }] : [])
       }).then(function (res) {
         if (res && res.ok) {
           // Tủ sưu tầm (js/collection.js) listens: what was bought, before the

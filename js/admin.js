@@ -40,7 +40,8 @@
     'vpp':     'Văn phòng phẩm',
     'gom':     'Gốm sứ Nhật',
     'set-qua': 'Set quà tặng',
-    'ky-gui':  'Hàng ký gửi'
+    'ky-gui':  'Hàng ký gửi',
+    'goi-qua': 'Gói quà (chọn khi đặt hàng)'
   };
 
   var el = {};

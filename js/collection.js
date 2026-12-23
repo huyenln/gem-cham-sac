@@ -98,6 +98,7 @@ window.GemTu = (function () {
       if (!res || !res.ok) return { ok: false, error: (res && res.error) || 'failed' };
       var before = state.owned.length;
       (res.items || []).forEach(function (sku) {
+        if (/^goi-qua-/.test(sku)) return;   // gift wrap is not a piece to collect
         // Designs bought on another device come back as the plain product:
         // the design itself only lives in the order note.
         var mine = state.owned.filter(function (o) { return o.code === res.code && o.sku === sku; });

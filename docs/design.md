@@ -4039,3 +4039,13 @@ Anna: kit Kinusaiga Giáng Sinh sale còn 250.000đ, sau này nhập giá sale t
 - Admin → Sản phẩm: ô "Sale" ở danh sách và "Giá sale" trong Sửa. Hết sale thì xoá trống. Không có hẹn ngày hết.
 - 5 poster mẫu Giáng Sinh vẫn in giá gốc 280.000đ.
 - Đơn giao tận nơi từ 250.000đ vẫn chuyển khoản trước (một kit sale 250.000đ cũng vậy).
+
+## Gói quà khi đặt hàng (23/12/2026)
+
+Anna: thêm chọn gói quà ở bước đặt hàng, giấy gói quà 20.000đ, vải 50.000đ.
+
+- Một lựa chọn cho cả đơn, mặc định "Không gói quà" (`js/basket.js`, `WRAPS`).
+- Là 2 món `goi-qua-giay`, `goi-qua-vai` trong `products` (`supabase/migrations/20261223b_goi_qua.sql`).
+  Sửa giá hoặc ẩn trong admin → Sản phẩm → Gói quà.
+- Phí nằm trong tiền hàng: có trong tổng, mã QR, đơn admin, tin xác nhận, mail báo đơn;
+  tính cả vào ngưỡng 250.000đ phải chuyển khoản trước.
