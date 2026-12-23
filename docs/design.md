@@ -4028,3 +4028,14 @@ thẻ "Upcycle Station" (đổi thành Góc "Cũ người mới ta", chỉ giữ
 "dịch vụ làm mới ký ức" trong `chinh-sach.html`. File `supabase/migrations/20261026_lam_moi.sql` (chưa từng
 chạy) đã xoá. Gem vẫn là không gian tái chế sáng tạo: nhãn "upcycled" trên sản phẩm và việc Gem tự tân trang
 vật liệu / quần áo 2hand giữ nguyên. Mở lại dịch vụ thì lấy lại các chỗ trên từ lịch sử git.
+
+## Giá sale (23/12/2026)
+
+Anna: kit Kinusaiga Giáng Sinh sale còn 250.000đ, sau này nhập giá sale trong admin.
+
+- Cột `products.sale_price` (`supabase/migrations/20261223_gia_sale.sql`). Trống = không sale.
+- Chỉ áp cho món một giá (`price_max` trống) và khi thấp hơn `price`. `js/basket.js` và `create_order()` theo cùng luật.
+- Web gạch giá gốc (`.gb-was`), hiện giá sale ở thẻ, bảng chi tiết và Studio 2D; giỏ và đơn tính theo giá sale.
+- Admin → Sản phẩm: ô "Sale" ở danh sách và "Giá sale" trong Sửa. Hết sale thì xoá trống. Không có hẹn ngày hết.
+- 5 poster mẫu Giáng Sinh vẫn in giá gốc 280.000đ.
+- Đơn giao tận nơi từ 250.000đ vẫn chuyển khoản trước (một kit sale 250.000đ cũng vậy).

@@ -2291,6 +2291,14 @@ body.pg-lock { overflow: hidden; }
   letter-spacing: 0.01em;
 }
 
+/* the old price of a product on sale, struck out beside the new one */
+.gb-was {
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--ink-body);
+  opacity: 0.75;
+}
+
 .gb-add {
   font-family: var(--font-body);
   font-size: var(--text-xs);

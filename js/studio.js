@@ -2444,6 +2444,11 @@
     return (i && i.cutout) || (CUTOUT[sku] ? 'images/studio/sp/' + sku + '.webp' : null);
   }
 
+  // the struck-out old price of a product on sale, before its price
+  function wasHtml(info) {
+    return info.was ? '<del class="gb-was">' + esc(info.was) + '</del> ' : '';
+  }
+
   function productCard(sku) {
     var info = window.GemBasket ? window.GemBasket.info(sku) : null;
     if (!info) return '';
@@ -2452,7 +2457,7 @@
       '<img src="' + esc(thumbOf(sku) || cutoutOf(sku) || 'images/logo/gem_logo_icon_120.png') +
         '" alt="" loading="lazy" width="300" height="300">' +
       '<b>' + esc(info.name) + '</b>' +
-      '<span class="st-price">' + esc(info.price) + '</span>' +
+      '<span class="st-price">' + wasHtml(info) + esc(info.price) + '</span>' +
       (out
         ? '<button type="button" class="st-btn" disabled>' + esc(t('studio.out')) + '</button>'
         : pdChoices(info).length
@@ -5201,7 +5206,7 @@
       '<div class="st-pd-head">' +
         (info.consignor ? '<span class="pg-consign">' + esc(t('products.consign') + ' · ' + info.consignor) + '</span>' : '') +
         '<h2 id="st-sheet-title">' + esc(info.name) + '</h2>' +
-        '<p class="pg-price">' + esc(info.price) + '</p>' +
+        '<p class="pg-price">' + wasHtml(info) + esc(info.price) + '</p>' +
         (PD.kits && info.desc ? '<p class="st-pd-desc">' + esc(info.desc) + '</p>' : '') +
       '</div>' +
       '<div class="st-pd-media">' +
