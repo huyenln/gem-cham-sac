@@ -408,7 +408,7 @@ Công bố (Anna 12/11/2026, chi tiết: `docs/design.md` → "Studio: công b�
 - Lưu ảnh: iPhone mở bảng chia sẻ, Android tải thẳng; trong Facebook / Zalo / Threads thì nút "Mở trình duyệt để lưu ảnh" (`webLink()` → `?anh=`, dựng lại ảnh ở trình duyệt; ảnh riêng của khách không gửi đi nên phải chọn lại).
 - Mỗi ca 1 khách hỏi bà đi đâu (`where()`): đáp đúng lời bà dặn lúc đi (`gone`) hay sai thì khách nói khác nhau, không phạt.
 - Uống từ 2 cốc trở lên thì có nút "ngồi nghe buôn chuyện" (`listen()` / `story()`): chuyện trong `chat` tự chạy nối nhau tới khi khách thôi.
-- Mẹo và dữ kiện trong `chat` / `tip`: **chỉ thêm khi đã tra nguồn** (Anna 31/12). Đã tra: COP32 (UNFCCC), Net Zero 2050 (COP26), vỏ hộp sữa (Tetra Pak), khóa kéo, giày ẩm, bã trà, xỏ kim.
+- Mẹo và dữ kiện trong `chat` / `tip`: **chỉ thêm khi đã tra nguồn** (Anna 31/12). Đã tra: COP32 (UNFCCC), Net Zero 2050 (COP26), vỏ hộp sữa (Tetra Pak), khóa kéo, giày ẩm, bã trà. Mẹo xỏ kim đã bỏ (Anna 31/12).
 - Ghế đỏ `trada/ghe-vai.webp` cắt từ tranh kinusaiga ghế nhựa của Gem (`kit-kinusaiga-ghe-nhua-2.jpg`), mặt ghế chỗ hai cốc được lấp bằng chính vải đỏ đó.
 - Không pha / pha dở / pha sai 2 lần thì khách tự pha (`takeOver()`), không ai trách, bà cảm ơn. Mỗi ca 1 khách quên trả tiền (`shift.forget`): gọi Udon, hoặc khách sau gửi hộ. Không có khách quỵt (Anna 31/12).
 - Lời chúc: `post_wish()` lọc ở database, lời thường lên thẳng, từ nặng thì khách nhờ xem lại → admin → Lời nhắn (`notes.place = 'tra-da'`). Sửa từ lọc nhầm: `wish_rude()` + `RUDE` trong trang. Migration `20261231_loi_chuc_tra_da.sql` **đã chạy 31/12**.
