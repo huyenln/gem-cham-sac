@@ -401,6 +401,11 @@ Công bố (Anna 12/11/2026, chi tiết: `docs/design.md` → "Studio: công b�
 - Lần tải đầu (`html.st-boot`): Udon + "Đang mở cửa studio…", thanh nút / "?" / giỏ ẩn cho tới khi bố cục về.
 - Khu chỉ có tên tiếng Việt (Lắp studio) thì bản tiếng Anh dùng tên có sẵn của khu đó (`enName` trong `js/studio.js`); muốn tên riêng thì điền "Tên tiếng Anh".
 
+**Quán trà đá (`tra-da.html`, 31/12/2026, Anna):** trò chơi một trang riêng, dùng tranh Studio + người vải vụn (`images/studio/trada/`).
+- Pha trà (ấm trà, ấm nước, đá), trông quán 6 khách, phí 3 lần bà về mắng, khách tranh luận (`chat` trong `T`; Udon không chốt câu), ảnh kỷ niệm ghép trên máy khách.
+- Giờ Hà Nội (`hour()`): 12-13h bà ngủ trưa, 22-6h đóng cửa, `EVE` = đêm mở xuyên, `NY` = ngày bà chúc năm mới. Thử: `#trua`, `#dem`, `#mo`, `#tet`.
+- Lời chúc: `post_wish()` lọc ở database, lời thường lên thẳng, từ nặng thì khách nhờ xem lại → admin → Lời nhắn (`notes.place = 'tra-da'`). Sửa từ lọc nhầm: `wish_rude()` + `RUDE` trong trang. Migration `20261231_loi_chuc_tra_da.sql` **đã chạy 31/12**.
+
 **Studio — làm tiếp (ghi 10/2026, xem chi tiết ở `docs/design.md`):**
 - ✅ Udon giáo viên ở Bàn thiết kế (xong 10/2026): `udon/ud-gv-1..4`, `ui/udgv-bang`.
   Thêm câu / dáng: `teach()` trong `js/studio.js`.

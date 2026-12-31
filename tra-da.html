@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quán trà đá nhà Gem</title>
+<meta name="claude:search" content="Trò chơi nhỏ quán trà đá vỉa hè đầu năm của Gem Chạm Sắc. Người chơi pha trà với nước và đá, trông quán hộ bà phục vụ sáu vị khách vải vụn, rồi ghép ảnh kỷ niệm. Sidewalk iced tea stall mini game, watercolour street scene.">
+<meta name="description" content="Ngồi xuống uống cốc trà đá đầu năm ở quán nhà Gem. Không ly nhựa, có ghế ngồi.">
+<meta property="og:title" content="Quán trà đá nhà Gem">
+<meta property="og:description" content="Ngồi xuống uống cốc trà đá đầu năm. Không ly nhựa, có ghế ngồi.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gem Chạm Sắc">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://gemchamsac.com/images/studio/trada/og-trada.jpg?v=1">
+<link rel="icon" type="image/png" href="images/logo/gem_logo_icon_120.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3D4A2E;--body:#5C5A4A;--cream:#F8EBDB;--sage:#66763F;--line:#8a6238;--red:#b4342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:#f6e6cf;color:var(--ink);font:16px/1.45 'Be Vietnam Pro',system-ui,sans-serif}
+button,label.btn{font:600 16px/1.2 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2f6b8f;outline-offset:2px}
+h1,h2{font-family:Nunito,system-ui,sans-serif;font-weight:800;margin:0}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--cream);border-bottom:1px solid #dcc3a0;z-index:5}
+header a{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;margin-right:auto}
+header h1{font-size:18px;line-height:1.15}
+.ic{min-width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:grid;place-items:center}
+.ic:hover{background:#ecd9bf}.ic svg{width:22px;height:22px}
+#scene{position:relative;flex:1;overflow:hidden}
+#bg{position:absolute;left:50%;bottom:0;transform-origin:0 100%;pointer-events:none}
+#sky{position:absolute;inset:0;background:url(images/studio/bg/ngoai-lap.webp) center top/auto 300% repeat-x}
+#stage{position:absolute;left:50%;bottom:0;width:600px;height:740px;transform-origin:50% 100%;margin-left:-300px}
+#stage>*{position:absolute}
+#stage img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.hit{border:0;padding:0;background:none;cursor:pointer}
+.sway{transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+#kettle{transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 60%}
+#kettle.pour{transform:translate(48px,-64px) rotate(34deg)}
+#kettle{z-index:3}#jug{z-index:2;transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 50%}#jug.pour{z-index:4;transform:translate(-32px,-40px) rotate(-52deg)}
+#stream{z-index:6;width:6px;background:#8a4a1a;border-radius:3px;opacity:0;transition:opacity .12s}
+#stream.on{opacity:.92}
+#ba{transition:opacity .45s,transform .45s;transform-origin:50% 100%}.away #ba{opacity:0;transform:translateX(-170px);pointer-events:none}
+#ba.talk img,.guest.talk img{animation:talk .5s}@keyframes talk{30%{transform:rotate(-2.5deg) translateY(-5px)}65%{transform:rotate(2deg)}}#ba img,.guest img{transform-origin:50% 100%}
+.guest{opacity:0;transform:translateX(260px);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.3,1);pointer-events:none}#guest2{transform:translateX(-260px)}#guest.in,#guest2.in{opacity:1;transform:none}.guest{height:330px;overflow:hidden}.guest.kid{margin-top:46px;height:284px}
+#note{opacity:0;transform:scale(.7) rotate(-5deg);transition:.4s;pointer-events:none}
+.away #note{opacity:1;transform:rotate(-5deg)}
+#note span{position:absolute;inset:26% 23% 10% 6%;display:grid;place-items:center;text-align:center;font:700 16px/1.22 Nunito,sans-serif;color:#5b3b1e}
+#udon.hop img{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-22px) rotate(-3deg)}}
+#scene::after{content:"";position:absolute;inset:0;z-index:1;background:#26305a;mix-blend-mode:multiply;opacity:0;transition:opacity .8s;pointer-events:none}.night #scene::after{opacity:.72}.night #glass,.night #ice{visibility:hidden}
+#puddle{opacity:0;transition:opacity .4s}#puddle.on{opacity:.75}
+.cash{width:62px;height:30px;border-radius:4px;background:#e7b7a0;border:2px solid #a65c45;color:#7c3524;font:800 13px/26px Nunito,sans-serif;text-align:center;animation:cash .8s forwards cubic-bezier(.3,.1,.5,1);pointer-events:none}
+@keyframes cash{from{left:290px;top:690px;opacity:0}20%{opacity:1}85%{opacity:1}to{left:434px;top:500px;opacity:0;transform:rotate(18deg) scale(.6)}}
+#say{position:absolute;left:14px;right:14px;top:12px;max-width:430px;margin:auto;z-index:3;background:#fffaf0;border:2px solid var(--line);border-radius:20px;padding:11px 16px 12px;box-shadow:0 3px 0 #dcbf96;min-height:66px}
+#say b{display:block;font:800 14px/1.3 Nunito,sans-serif;color:#8a4b22}
+#say p{margin:1px 0 0;font-size:16.5px;line-height:1.4;color:#40351f}
+#say::after{content:"";position:absolute;left:52px;bottom:-11px;width:18px;height:18px;background:#fffaf0;border:solid var(--line);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#say.pop{animation:pop .28s}@keyframes pop{from{transform:scale(.95);opacity:.4}}
+footer{background:var(--cream);border-top:1px solid #dcc3a0;padding:12px 14px max(14px,env(safe-area-inset-bottom));z-index:4}
+#pad{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:9px;min-height:112px;align-content:end}
+#pad .btn{grid-column:span 3}#pad .w{grid-column:1/-1}#pad .t,#pad .q{grid-column:span 2}.q{font-size:15px;padding:6px 8px}
+.t.tea{background:#85481a;border-color:#5f3110;color:#fff}.t.wat{background:#d8eaec;border-color:#7ea3a9;color:#24474d}.t.ice{background:#fff;border-color:#8fb0b4;color:#24474d}
+.t{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex-direction:column;gap:1px!important;min-height:58px!important}.t small{font:500 13px/1.2 'Be Vietnam Pro',sans-serif}
+.t.tea:hover{background:#74400f}.t.wat:hover{background:#c9e0e3}.t.down{filter:brightness(.88);transform:translateY(2px)}
+.btn[disabled]{opacity:.62;cursor:default}
+#hud{position:absolute;z-index:2;left:0;right:0;bottom:8px;text-align:center;font-weight:600;font-size:14px;pointer-events:none}#hud span{display:inline-block;background:#fffaf0e8;border:1.5px solid #b08a58;border-radius:99px;padding:4px 14px}
+#want{position:absolute;right:13px;top:9px}#want[hidden]{display:none}#say.has p,#say.has b{padding-right:48px}#say.has{min-height:96px;display:flex;flex-direction:column}#say.has #time{margin-top:auto}
+#time{position:relative;z-index:1;display:block;flex:none;height:7px;border-radius:9px;background:#ead9bd;margin-top:8px;overflow:hidden}#time[hidden]{display:none}#time i{display:block;height:100%;background:var(--sage);border-radius:9px;transform-origin:0 50%}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid #a98a5c;background:#fffaf0;color:var(--ink);text-align:center}
+.btn:hover{background:#fff}.btn:active{transform:translateY(1px)}
+.main{background:var(--sage);border-color:#4f5d2f;color:#fff;min-height:52px;font-size:17px}
+.main:hover{background:#5b6a37}
+dialog{border:0;padding:0;border-radius:18px;background:var(--cream);color:var(--ink);width:min(94vw,470px);max-height:94dvh;overflow:auto}
+dialog::backdrop{background:#2b2416b0}
+.dl{padding:14px 16px 18px}.dl>div:first-child{display:flex;align-items:center;justify-content:space-between}
+.dl h2{font-size:21px}.dl p{margin:4px 0 10px;color:var(--body);font-size:15px}
+#cv{display:block;width:auto;max-width:100%;height:min(54dvh,520px);margin:auto;aspect-ratio:4/5;border-radius:8px;touch-action:none;cursor:grab}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#zoomrow{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px}#zoomrow[hidden]{display:none}#zoom{flex:1;height:44px;accent-color:var(--sage)}
+#out img{display:block;max-width:100%;max-height:52dvh;margin:auto;border-radius:8px;-webkit-touch-callout:default;user-select:auto}#keep[hidden]{display:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
+#wd label{display:block;font-weight:600;font-size:15px;margin-top:8px}#wd textarea,#wnm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #a98a5c;border-radius:12px;background:#fffaf0;color:var(--ink);font:16px/1.4 'Be Vietnam Pro',sans-serif;resize:none}
+#website{position:absolute;left:-9999px}#wd .btn{width:100%;margin-top:8px}#wa[hidden]{display:none}#wd .sm{font-size:13.5px;margin:8px 0 0}#wm{font-weight:600;color:#8a3a1c!important;min-height:0}#wm:empty{display:none}
+#wd h3{font:800 17px Nunito,sans-serif;margin:18px 0 6px}#wu{list-style:none;margin:0;padding:0;display:grid;gap:8px}#wu li{background:#fffaf0;border:1.5px dashed #c9a873;border-radius:10px;padding:9px 12px;font-size:15px;overflow-wrap:anywhere}#wu small{display:block;color:var(--body);margin-top:2px}
+@media(max-height:620px){#say{padding:6px 14px 8px;min-height:0}footer{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="images/logo/gem_logo_icon_120.png" width="40" height="40" alt="Gem Chạm Sắc"><h1 data-t="title">Quán trà đá nhà Gem</h1></a>
+  <button class="ic" id="snd" aria-pressed="true"></button>
+  <button class="ic" id="lang">EN</button>
+</header>
+<main id="scene">
+  <div id="sky"></div>
+  <img id="bg" src="images/studio/bg/ngoai.webp" alt="">
+  <div id="stage">
+    <div class="sway" style="left:18px;top:128px;width:104px"><img src="images/studio/vn/vn-01.webp" alt=""></div>
+    <div class="sway" style="left:505px;top:120px;width:58px;animation-delay:-2s"><img src="images/studio/vn/vn-03.webp" alt=""></div>
+    <div style="left:0;top:452px;width:148px"><img src="images/studio/vn/vn-21.webp" alt=""></div>
+    <div style="left:474px;top:452px;width:136px"><img src="images/studio/vn/vn-19.webp" alt=""></div>
+    <div style="left:52px;top:512px;width:158px"><img src="images/studio/vn/vn-41.webp" alt=""></div>
+    <button class="hit" id="ba" style="left:34px;top:386px;width:212px"><img src="images/studio/trada/ba-vui.webp" alt=""></button>
+    <div id="note" style="left:36px;top:560px;width:196px"><img src="images/studio/ui/giay-ngang.webp" alt=""><span id="notet"></span></div>
+    <div class="guest" id="guest2" style="left:150px;top:262px;width:178px"><img src="images/studio/trada/k2a.webp" alt=""></div>
+    <div class="guest" id="guest" style="left:288px;top:268px;width:178px"><img src="images/studio/trada/k1a.webp" alt=""></div>
+    <div style="left:176px;top:520px;width:330px"><img src="images/studio/nha/nha-16.webp" alt=""></div>
+    <button class="hit" id="basket" style="left:452px;top:488px;width:60px"><img src="images/studio/vn/vn-29.webp" alt=""></button>
+    <div id="puddle" style="left:270px;top:616px;width:142px;height:22px;border-radius:50%;background:#d9a441"></div>
+    <button class="hit" id="ice" style="left:400px;top:572px;width:88px;height:56px"><svg viewBox="0 0 88 56" width="88" height="56" style="overflow:visible"><g fill="#f4fbfb" stroke="#8fb0b4" stroke-width="2" stroke-linejoin="round"><rect x="16" y="3" width="19" height="18" rx="4" transform="rotate(-10 25 12)"/><rect x="50" y="2" width="19" height="18" rx="4" transform="rotate(13 60 11)"/><rect x="33" y="-7" width="20" height="19" rx="4" transform="rotate(5 43 2)"/></g><path d="M4 15 Q44 27 84 15 L74 48 Q44 58 14 48Z" fill="#f7f0e2" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 19 Q44 31 83 19" fill="none" stroke="#3f6b94" stroke-width="3"/></svg></button>
+    <button class="hit" id="glass" style="left:298px;top:516px;width:84px;height:116px;z-index:5">
+      <svg viewBox="0 0 64 88" width="84" height="116" style="overflow:visible"><defs><clipPath id="gc"><path d="M5 6 L59 6 L52 81 Q32 87 12 81Z"/></clipPath></defs>
+        <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="#eef5ee" fill-opacity=".62"/>
+        <g clip-path="url(#gc)"><rect id="liq" x="0" width="64" height="90"/><ellipse id="top" cx="32" rx="27" ry="4"/><g id="cubes" fill="#fdfaf0" fill-opacity=".74" stroke="#fff" stroke-width="1.2"></g></g>
+        <path d="M17 14 L21 76M47 14 L43 76" stroke="#fff" stroke-width="2.6" opacity=".5"/>
+        <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="32" cy="5" rx="28" ry="4" fill="none" stroke="#7a5a3a" stroke-width="2.2"/></svg></button>
+    <div id="stream" style="left:337px;top:466px;height:130px"></div>
+    <button class="hit" id="kettle" style="left:184px;top:450px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
+    <button class="hit" id="jug" style="left:380px;top:462px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
+    <button class="hit" id="udon" data-u="ud-vay" style="left:452px;top:598px;width:138px"><img src="images/studio/udon/ud-vay.webp" alt=""></button>
+  </div>
+  <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 0 64 88" width="40" height="55" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
+  <div id="hud" hidden></div>
+</main>
+<footer><div id="pad"></div></footer>
+
+<dialog id="dlg" aria-labelledby="dh"><div class="dl">
+  <div><h2 id="dh" data-t="ph"></h2><button class="ic" id="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p id="hint"></p>
+  <canvas id="cv" width="1080" height="1350"></canvas><div id="out" hidden></div>
+  <div id="edit"><div id="zoomrow" hidden><label for="zoom" data-t="zoom"></label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
+    <div class="row"><div style="display:grid"><input type="file" id="file" accept="image/*"><label class="btn" for="file" data-t="pick"></label></div><button class="btn" id="who" data-t="who"></button></div></div>
+  <div style="margin-top:10px;display:grid;gap:9px"><button class="btn main" id="keep" hidden></button><button class="btn main" id="save"></button></div>
+</div></dialog>
+<dialog id="wd" aria-labelledby="wh"><form class="dl" novalidate>
+  <div><h2 id="wh" data-t="wh"></h2><button class="ic" id="wx" type="button"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p data-t="wp"></p>
+  <label><span data-t="wl"></span><textarea id="wb" maxlength="230" rows="3"></textarea></label>
+  <label><span data-t="wn"></span><input id="wnm" maxlength="40" autocomplete="nickname"></label>
+  <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="sm" data-t="wnote"></p>
+  <p id="wm" role="status" aria-live="polite"></p>
+  <button class="btn main" id="ws" data-t="wsend"></button><button class="btn" id="wa" type="button" data-t="wapp" hidden></button>
+  <h3 data-t="wall"></h3><ul id="wu"></ul>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='gem-lang';
+const T={vi:{
+ title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',napnote:'Bà ngủ trưa.<br>Tự rót, tự trả nhé',shutnote:'Quán nghỉ rồi.<br>Mai ghé nhé',studio:'Dạo Studio 2D của Gem',
+ nap:'12 giờ đến 1 giờ trưa bà chợp mắt. Khách tự rót, tự uống, tự trả tiền nhé.',napz:['Tiền rơi keng một tiếng. Trong nhà bà trở mình, ngủ tiếp.','Udon gật đầu cảm ơn. Bà vẫn đang ngáy.'],napmad:'Ba lần rồi đấy nhé! Bà nằm trong này nghe hết.',shut:'Quán đóng từ 10 giờ tối, 6 giờ sáng mở lại. Hẹn mai ghé uống trà nhé.',shutz:'Udon ngủ rồi. Mai nhé.',eve:'Đêm nay bà thức bán xuyên giao thừa. Ít trà hay nhiều trà nào?',
+ ny:'Sang năm mới rồi! Bà chúc mừng năm mới.',ny2:'Vào làm cốc trà lấy may. Ít trà hay nhiều trà nào?',
+ wish2:'Gửi lời chúc',wh:'Gửi lời chúc bà',wp:'Viết vài dòng chúc bà, hoặc chúc người ghé quán sau bạn.',wl:'Lời chúc của bạn',wn:'Tên (không bắt buộc)',wsend:'Gửi bà',wsending:'Đang gửi…',wnote:'Lời chúc hiện công khai ngay trên quán, nên đừng ghi số điện thoại hay địa chỉ nhé.',
+ wok:'Bà nhận rồi, cảm ơn nhé! Lời chúc đã dán lên quán.',wokp:'Gem nhận rồi. Đọc xong, nếu là hiểu lầm Gem sẽ dán lên.',wbad:'Viết vài chữ rồi gửi nhé.',wwait:'Bạn vừa gửi rồi, đợi một phút rồi viết tiếp nhé.',wbusy:'Đang nhiều người chúc quá. Bạn thử lại sau ít phút nhé.',wfail:'Chưa gửi được. Bạn thử lại sau chút nhé.',wprev:'Đây là bản chạy thử nên chưa gửi được. Lên web Gem là gửi được.',
+ wspam:'Lời chúc có đường link hoặc số điện thoại. Bạn bỏ ra rồi gửi lại nhé.',wrude:'Bà nghe có từ hơi nặng. Bạn sửa lại nhé. Nếu bị hiểu lầm thì bấm nút dưới, Gem sẽ đọc lại.',wapp:'Hiểu lầm rồi, nhờ Gem xem lại',wall:'Khách trước chúc',wnone:'Chưa có lời nào. Bạn mở hàng nhé?',wanon:'Một người ghé quán',
+ togo:'Xin ly mang về',cam:'Chụp ảnh kỷ niệm',
+ it:'Ít trà',vua:'Vừa vừa',nhieu:'Nhiều trà',tea:'Ấm trà',wat:'Ấm nước',ice:'Đá',hold:'nhấn giữ',tap:'chạm',redo:'Đổ đi, pha lại',serve:'Đưa khách',mine:'Uống thôi',
+ sip:'Uống một ngụm',pay:'Trả 3 nghìn vào giỏ',wait:'Chờ chút nhé…',shift:'Trông quán hộ bà',self:'Tự pha một cốc',again:'Trông thêm ca nữa',brag:'Chụp ảnh khoe',back2:'Ngồi uống trà',seat:'Mời ngồi lại uống',nocup:'Quán không có ly nhựa',
+ ba:'Bà bán trà',empty:'Mẩu giấy trên ghế',me:'Bạn',ud:'Udon',gem:'Quán vắng chủ',
+ hi:'Năm mới vào uống cốc trà đã. Ít trà hay nhiều trà nào?',more:'Cốc nữa nhé? Ít trà hay nhiều trà?',
+ give:'Trà đây. Uống từ từ thôi, đầu năm có ai giục đâu.',
+ leave:['Bà chạy về xem nồi bánh chưng. Trông quán hộ bà một lát nhé?','Bà sang nhà bên chúc Tết. Trông quán hộ bà một lát nhé?','Bà đi rửa mẻ ly. Ai tới thì pha trà hộ bà nhé?'],
+ how:'Rót trà, thêm nước, rồi thả đá. Nhớ chừa chỗ cho đá.',
+ own:['Nhạt thế này là nước pha trà rồi. Mà mát.','Vừa miệng. Khéo tay đấy.','Đậm đà. Tối nay khỏi ngủ.'],
+ noice:'Trà đá mà chưa có đá à?',low:'Hơi vơi, thêm chút nữa đi.',weak:'Trà hay nước lọc đấy? Cho thêm trà với.',strong:'Đậm quá, cho thêm nước nhé.',full:'Đầy cốc rồi, không thêm được nữa.',
+ spill:['Tràn rồi! Udon lùi lại một bước.','Lại tràn. Udon nhìn bạn, rồi nhìn ra cửa ngóng bà.'],waste:['Đổ đi cũng phí. Udon thở dài.','Lại đổ. Udon ngóng ra cửa xem bà về chưa.'],
+ scold:'Ba lần rồi đấy! Trà chứ có phải nước lã đâu mà đổ đi. Để đấy bà pha.',there:'Đấy, thế này này. Bà lại đi đây.',
+ sips:['Mát.','Chát nhẹ, rồi ngọt ở cổ.','Hết cốc rồi. Giờ bỏ tiền vào giỏ.'],
+ ret:['Bà về rồi đây. Ngó cái giỏ là biết khách nhà mình tử tế.','Bà về rồi. Quán vắng chủ mà đâu vẫn vào đấy, quý thật.'],
+ wish:['Chúc năm mới thong thả, đủ trà, đủ bạn.','Chúc năm mới đồ hỏng ít, đồ sửa được nhiều.','Chúc năm mới khỏe mạnh, có người ngồi uống trà cùng.','Chúc năm mới làm gì cũng vừa tay.','Chúc năm mới cửa nhà ấm, ấm trà đầy.'],
+ tip:['Ly này bà dùng mấy năm rồi. Rửa sạch là lại như mới.','Bã trà bà ủ gốc cây. Vứt đi phí.','Ra đường nhớ cầm chai nước. Hết thì ghé đây bà rót đầy cho.','Túi vải bà vắt sẵn ở xe, khỏi phải xin túi nilon.','Áo sứt chỉ thì khâu lại. Một loáng là xong.','Quần áo cũ cắt ra làm khăn lau bàn, tốt chán.','Tết mua vừa đủ ăn thôi. Đầy tủ rồi lại đổ đi.','Giấy gói quà gỡ nhẹ tay, sang năm gói tiếp.','Vỏ quýt phơi khô, để trong nhà thơm lắm.','Lạt buộc bánh chưng bà giữ lại, buộc rau tiện lắm.'],
+ no:['Bà không có ly nhựa đâu. Ngồi xuống uống đã, đi đâu mà vội.','Mang về thì mang cái bình của mình ra đây, bà rót cho.','Trà đá phải ngồi mới ngon. Mang về là mất một nửa rồi.'],noaway:'Quán chỉ có ly thủy tinh, uống tại đây. Ai mang bình thì cứ rót.',
+ udon:['Gâu. Udon trông quán hộ bà.','Udon không uống trà. Udon chỉ thích được xoa đầu.','Udon ngó cái giỏ tiền, rồi ngó bạn.'],paidno:'Chưa uống mà đã trả à? Uống đã rồi tính.',first:'Uống hết đã rồi hẵng trả.',
+ g:['Cô áo hoa','Anh đeo kính','Bác mũ nồi','Bé hai búi tóc','Chị khăn đỏ','Chú chạy xe'],
+ o0:['Cho cốc trà đá, ít trà thôi.','Pha nhạt nhạt cho dễ uống nhé.','Ít trà thôi, tối còn ngủ.'],o1:['Cho cốc trà đá, vừa vừa thôi.','Không đậm không nhạt, vừa miệng là được.','Pha vừa vừa nhé.'],o2:['Nhiều trà vào nhé, cho tỉnh.','Pha đậm vào, uống mới đã.','Cho cốc thật đậm.'],
+ flask:'Mình mang bình đây, pha xong đổ vào bình giúp nhé.',ask2go:'Đang vội, cho ly nhựa mang về được không?',sit:'Ừ thì ngồi. Cũng có vội lắm đâu.',
+ thx:['Đúng ý rồi. Tiền đây nhé.','Mát quá! Gửi tiền này.','Pha khéo thế. Mai lại ghé.'],bye:'Đợi lâu quá, thôi để khi khác nhé.',
+ chat:[
+  [[0,'COP32 năm 2027 họp ở Ethiopia đấy.'],[1,'Không, COP32 họp ở châu Phi chứ.'],[0,'Ethiopia! Báo đăng rành rành.'],[1,'Châu Phi! Tôi nhớ như in.']],
+  [[0,'Việt Nam cam kết Net Zero năm 2050.'],[1,'Sai rồi, cam kết ở Glasgow.'],[0,'Tôi hỏi năm nào cơ mà?'],[1,'Bác có hỏi đâu, bác đang cãi.']],
+  [[0,'Nhà tôi sống xanh lắm, có 27 cái túi vải.'],[1,'Thế hôm nay đi chợ xách cái nào?'],[0,'Túi nilon. Quên 27 cái kia ở nhà.']],
+  [[0,'Tôi bỏ ống hút nhựa, chuyển sang ống hút tre rồi.'],[1,'Tôi dùng ống hút inox, xịn hơn.'],[0,'Tre!'],[1,'Inox!'],[0,'Mà trà đá có ai uống bằng ống hút đâu.'],[1,'Ờ nhỉ.']],
+  [[0,'Tối qua tôi tắt đèn một tiếng vì Trái Đất.'],[1,'Quý hóa quá. Thế ngồi trong tối làm gì?'],[0,'Bật điều hòa, nằm lướt điện thoại.']],
+  [[0,'Hộp sữa giấy thì bỏ vào giấy.'],[1,'Bên trong tráng nhựa, bỏ vào nhựa.'],[0,'Có cả lớp nhôm, thế bỏ vào kim loại à?'],[1,'Rửa sạch, ép dẹp, mang ra điểm thu hộp sữa.'],[0,'Biết thế sao không nói từ đầu?']],
+  [[0,'Tôi mới mua cái áo làm từ chai nhựa tái chế.'],[1,'Áo cũ đâu?'],[0,'Bỏ rồi, để có chỗ treo áo sống xanh.']],
+  [[0,'Tôi đi xe điện cho xanh.'],[1,'Tôi đi xe buýt, xanh hơn.'],[0,'Thế hôm nay bác đi gì ra đây?'],[1,'Đi bộ. Nhà tôi ngay đây.']]],
+ nextl:'Nghe tiếp',skip:'Thôi, pha trà tiếp',
+ hud:(n,m,w)=>`Khách ${n}/6 · Giỏ ${m}.000đ · Phí ${w} lần`,
+ endb:(n,m,w)=>`Bà về rồi đây. ${n}/6 khách uống xong, giỏ có ${m}.000đ, phí ${w} lần.`,
+ e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Mai lại ra trông hộ bà nhé.',
+ ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Đã lưu. Tìm trong Ảnh hoặc mục Tải về nhé.',nosave:'Trình duyệt này không cho lưu bằng nút. Nhấn giữ vào ảnh rồi chọn Lưu ảnh, hoặc chụp màn hình.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
+ c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w)=>`Phục vụ ${n}/6 khách, phí ${w} lần`,
+ a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
+en:{
+ title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',napnote:'Napping.<br>Pour and pay yourself',shutnote:'Closed.<br>See you tomorrow',studio:"Visit Gem's Studio 2D",
+ nap:'I nap from 12 to 1. Pour your own, drink up, and pay the basket.',napz:['The coins clink. Indoors she turns over and sleeps on.','Udon nods his thanks. She is still snoring.'],napmad:'That is three times! I can hear you from in here.',shut:'We close at 10 pm and open at 6 am. Come by for tea tomorrow.',shutz:'Udon is asleep. Tomorrow.',eve:'I am up all night for New Year. Light or strong?',
+ ny:'It is the new year! Happy New Year from me.',ny2:'Have a glass for luck. Light or strong?',
+ wish2:'Send a wish',wh:'Send her a wish',wp:'A few lines for the tea lady, or for whoever stops by next.',wl:'Your wish',wn:'Name (optional)',wsend:'Send',wsending:'Sending…',wnote:'Wishes appear publicly right away, so leave out phone numbers and addresses.',
+ wok:'She got it, thank you! Your wish is up.',wokp:'Gem got it. If it was a misunderstanding, it will go up after a read.',wbad:'Write a few words first.',wwait:'You just sent one. Give it a minute.',wbusy:'So many wishes right now. Try again in a few minutes.',wfail:'Could not send. Please try again in a bit.',wprev:'This is a preview, so nothing is sent. It works on the Gem website.',
+ wspam:'There is a link or a phone number in there. Take it out and send again.',wrude:'That sounded a bit rough. Please reword it. If it was a misunderstanding, use the button below and Gem will read it.',wapp:'A misunderstanding, ask Gem to check',wall:'Wishes from earlier customers',wnone:'None yet. Will you be the first?',wanon:'A visitor',
+ togo:'A cup to go?',cam:'Take a photo',
+ it:'Light tea',vua:'Medium',nhieu:'Strong tea',tea:'Tea',wat:'Water',ice:'Ice',hold:'hold',tap:'tap',redo:'Pour away, redo',serve:'Serve',mine:'Drink it',
+ sip:'Take a sip',pay:'Put 3,000đ in the basket',wait:'One moment…',shift:'Mind the stall',self:'Mix my own',again:'Another shift',brag:'Photo to show off',back2:'Sit and have tea',seat:'Sit and drink here',nocup:'No plastic cups here',
+ ba:'The tea lady',empty:'Note on the chair',me:'You',ud:'Udon',gem:'Nobody at the stall',
+ hi:'New year, so tea first. Light or strong?',more:'Another glass? Light or strong?',give:'Here you go. Slowly now, nobody is rushing you.',
+ leave:['I must check the bánh chưng pot. Mind the stall for me?','Off next door to say happy new year. Mind the stall for me?','I am washing glasses. Will you serve whoever comes?'],
+ how:'Tea, then water, then ice. Leave room for the ice.',own:['That is water with a hint of tea. Cool, though.','Just right. You have the knack.','Strong. No sleep tonight.'],
+ noice:'Iced tea with no ice?',low:'A bit short. Top it up, please.',weak:'Is this tea or water? More tea, please.',strong:'Too strong. A little more water, please.',full:'The glass is full.',
+ spill:['It spilled! Udon steps back.','Spilled again. Udon looks at you, then at the door.'],waste:['Pouring it away is a waste too. Udon sighs.','Poured away again. Udon looks out for the tea lady.'],
+ scold:'That is three times! This is tea, not tap water. Leave it, I will do it.',there:'There, like this. Off I go again.',
+ sips:['Cool.','A little bitter, then sweet.','All gone. Now, money in the basket.'],ret:['I am back. One look at the basket and I know my customers are good people.','Back now. Nobody minding the stall and all is well. Lovely.'],
+ wish:['An unhurried new year, with enough tea and enough friends.','May less break this year, and more be mended.','Good health, and someone to drink tea with.','May everything fit your hands this year.','A warm home and a full kettle.'],
+ tip:['I have used this glass for years. Wash it and it is new again.','Tea leaves go to my plants. A waste to throw them out.','Carry a bottle. When it is empty, stop here and I will fill it.','I keep a cloth bag on the bike, so no plastic ones.','A loose seam? Sew it. It takes no time.','Old clothes make fine table cloths once you cut them up.','Buy just enough for Tết. A full fridge ends in the bin.','Unwrap gifts gently and use the paper next year.','Dry your tangerine peel. It makes the house smell lovely.','I keep the bamboo ties from bánh chưng for bundling greens.'],
+ no:['No plastic cups here. Sit and drink first, what is the hurry?','To go? Bring your own flask and I will fill it.','Iced tea is for sitting. Take it away and you lose half of it.'],noaway:'Only glasses here, to drink on the spot. Brought a flask? Fill it.',
+ udon:['Woof. Udon is minding the stall.','Udon does not drink tea. Udon likes head pats.','Udon looks at the basket, then at you.'],paidno:'Paying before drinking? Tea first.',first:'Finish your tea first.',
+ g:['Lady in florals','Man with glasses','Uncle in a beret','Girl with two buns','Lady in a red scarf','Delivery rider'],
+ o0:['One iced tea, light please.','Make it weak, easy to drink.','Not much tea, I want to sleep tonight.'],o1:['One iced tea, medium.','Not strong, not weak, just right.','Somewhere in the middle, please.'],o2:['Plenty of tea, to wake me up.','Make it strong.','A really strong one, please.'],
+ flask:'I brought my flask, pour it in when it is ready.',ask2go:'I am in a hurry. A plastic cup to go?',sit:'All right, I will sit. No real hurry.',
+ thx:['Just how I like it. Here you go.','So cool! Here is the money.','Nicely made. I will be back.'],bye:'Too long a wait. Another time.',
+ chat:[
+  [[0,'COP32 in 2027 is in Ethiopia.'],[1,'No, COP32 is in Africa.'],[0,'Ethiopia! It was in the papers.'],[1,'Africa! I remember it clearly.']],
+  [[0,'Vietnam pledged net zero by 2050.'],[1,'Wrong. It was pledged in Glasgow.'],[0,'I was talking about the year!'],[1,'You were not talking, you were arguing.']],
+  [[0,'We live green at home. We own 27 cloth bags.'],[1,'Which one did you take shopping today?'],[0,'A plastic one. I left all 27 at home.']],
+  [[0,'I gave up plastic straws for bamboo ones.'],[1,'Mine is steel. Much better.'],[0,'Bamboo!'],[1,'Steel!'],[0,'Who drinks iced tea with a straw, though?'],[1,'Fair point.']],
+  [[0,'I turned the lights off for an hour, for the Earth.'],[1,'Good for you. What did you do in the dark?'],[0,'Ran the air con and scrolled my phone.']],
+  [[0,'A milk carton goes in with paper.'],[1,'It is lined with plastic, so plastic.'],[0,'There is foil in it too. Metal, then?'],[1,'Rinse it, flatten it, take it to a carton drop-off.'],[0,'Why not say so in the first place?']],
+  [[0,'I bought a shirt made of recycled bottles.'],[1,'And the old shirt?'],[0,'Threw it out, to make room for the green one.']],
+  [[0,'I ride an electric bike. Very green.'],[1,'I take the bus. Greener.'],[0,'So how did you get here today?'],[1,'On foot. I live right there.']]],
+ nextl:'Go on',skip:'Back to the tea',
+ hud:(n,m,w)=>`Customer ${n}/6 · Basket ${m},000đ · Wasted ${w}`,endb:(n,m,w)=>`I am back. ${n} of 6 served, ${m},000đ in the basket, wasted ${w} times.`,
+ e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'Come and help me again tomorrow.',
+ ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Saved. Look in Photos or Downloads.',nosave:'This browser will not save from a button. Press and hold the photo and choose Save, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
+ c1:'I sat for sidewalk iced tea',c2:"New Year 2027 · Gem's iced tea stall",c3:'Drunk on the spot, no plastic cups',c4:'I minded the tea stall',c5:(n,w)=>`${n} of 6 customers served, wasted ${w} times`,
+ a:{glass:'Glass of tea',kettle:'Tea kettle',jug:'Water jug',ice:'Ice',basket:'Money basket',udon:'Pat Udon',ba:'Talk to the tea lady',x:'Close',wx:'Close',snd:'Sound',lang:'Chuyển sang tiếng Việt',cv:'Photo preview',out:'Your souvenir photo',want:'The tea colour they want'}}};
+let L='vi';try{if(localStorage.getItem(KEY)==='en')L='en'}catch(e){}
+const t=k=>T[L][k],bags={};
+const pick=k=>{const a=t(k);let b=bags[k];if(!b||!b.length){b=a.map((_,i)=>i).sort(()=>Math.random()-.5);bags[k]=b}return[k,b.pop()]};
+const IMG='images/studio/trada/',W8=ms=>new Promise(r=>setTimeout(r,ms));
+/* the glass: a = tea, w = water, n = ice cubes; a full glass is 1 */
+let a=0,w=0,n=0,mode='ask',here=true,cups=0,owe=false,full=0,cut=0,pourer='',bad=0,shift=null,run=0,score=null,last=['ba',[['hi']]];
+const ICE=.085,CUT=[.27,.5,.74],TOL=.125;
+const level=()=>a+w+n*ICE,str=()=>a+w?a/(a+w):0;
+const COL=[[0,[222,234,228]],[.12,[240,224,160]],[.27,[236,200,104]],[.5,[205,139,48]],[.74,[142,78,28]],[1,[92,44,16]]];
+function col(v){for(let i=1;i<COL.length;i++)if(v<=COL[i][0]){const[p,c]=COL[i-1],[q,d]=COL[i],k=(v-p)/(q-p);return'rgb('+c.map((x,m)=>Math.round(x+(d[m]-x)*k)).join()+')'}return'rgb(92,44,16)'}
+const read=p=>{const v=t(p[0]);return Array.isArray(v)?v[p[1]]:v};
+function say(who,...parts){babble(who);last=[who,parts.map(p=>typeof p==='string'?[p]:p)];show();const e=$('say');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');const f=who==='ba'?$('ba'):Array.isArray(who)?$(who[1]?'guest2':'guest'):null;if(f){f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk')}}
+function show(){$('say').querySelector('b').textContent=Array.isArray(last[0])?t('g')[last[0][0]]:t(last[0]);$('say').querySelector('p').textContent=last[1].map(p=>typeof p==='function'?p():read(p)).join(' ')}
+const voice=()=>here?'ba':'empty';
+function face(m){$('ba').firstElementChild.src=IMG+(m?'ba-mang':'ba-vui')+'.webp'}
+
+/* sound, all made here in code: no files to load */
+let ac,out,on=true,ns,mt=0;try{on=localStorage.getItem('gem-trada-am')!=='0'}catch(e){}
+function audio(){if(!on)return null;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.9;const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch(e){return null}return ac}
+function tone(f,d=.3,v=.08,type='sine',at=0,f2=0){const x=audio();if(!x)return;const T0=x.currentTime+at,o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.setValueAtTime(f,T0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T0+d);g.gain.setValueAtTime(.0001,T0);g.gain.exponentialRampToValueAtTime(v,T0+.008);g.gain.exponentialRampToValueAtTime(.0001,T0+d);o.connect(g).connect(out);o.start(T0);o.stop(T0+d+.02)}
+let nb;function hiss(d,v,f,q=1,at=0,f2=0){const x=audio();if(!x)return;if(!nb){nb=x.createBuffer(1,x.sampleRate*2,x.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const T0=x.currentTime+at,b=x.createBufferSource(),l=x.createBiquadFilter(),g=x.createGain();b.buffer=nb;b.loop=true;l.type='bandpass';l.frequency.setValueAtTime(f,T0);if(f2)l.frequency.exponentialRampToValueAtTime(f2,T0+(d||2));l.Q.value=q;g.gain.setValueAtTime(.0001,T0);g.gain.linearRampToValueAtTime(v,T0+.04);if(d)g.gain.linearRampToValueAtTime(.0001,T0+d);b.connect(l).connect(g).connect(out);b.start(T0,Math.random());if(d)b.stop(T0+d+.03);return{b,g,l}}
+const clink=(f=1900)=>{tone(f,.45,.1);tone(f*2.7,.3,.045)};
+function water(go){if(!go){if(ns){const n=ns;ns=null;n.g.gain.cancelScheduledValues(0);n.g.gain.setTargetAtTime(.0001,ac.currentTime,.04);n.b.stop(ac.currentTime+.25)}return}if(!ns){ns=hiss(0,.2,900,1.6);if(ns)ns.l.frequency.linearRampToValueAtTime(2300,ac.currentTime+3)}}
+const S={slurp(){hiss(.42,.22,700,3,0,2600);tone(240,.16,.07,'sine',.46,150)},splash(){hiss(.5,.3,1500,.7,0,500);tone(500,.2,.06,'sine',0,140)},
+  coin(){[2093,2637,3136].forEach((f,i)=>tone(f,.35,.07,'triangle',i*.07))},step(){[0,.16,.32].forEach(d=>tone(150,.09,.13,'sine',d,80))},
+  bark(){[0,.2].forEach(d=>{tone(430,.12,.13,'square',d,210);hiss(.09,.12,900,1,d)})},huh(){tone(330,.18,.07,'triangle',0,250);tone(250,.25,.07,'triangle',.18,180)},
+  win(){[523,587,659,784,880].forEach((f,i)=>pluck(f,i*.12,.16))},mad(){[0,.13,.26].forEach((d,i)=>tone(420-i*20,.12,.1,'sawtooth',d,300))}};
+/* each speaker babbles at their own pitch */
+function babble(who){const p=who==='ba'?300:who==='me'?380:Array.isArray(who)?[430,210,170,560,400,190][who[0]]:0;if(!p)return;for(let i=0;i<5;i++)tone(p*(1+Math.random()*.28),.07,.05,'triangle',.04+i*.085,p*.92)}
+/* a slow zither, five notes, wandering */
+function pluck(f,at=0,v=.07){const x=audio();if(!x)return;[1,2,3,4].forEach((m,i)=>tone(f*m*(1+i*.0012),1.7/m,v/(m*m*.8),i?'sine':'triangle',at))}
+const ZT=[196,220,261.6,293.7,329.6,392,440,523.3,587.3];let zi=4;
+function music(){if(!on||document.hidden||!ac||ac.state!=='running')return;const nn=[0,0,1][Math.floor(Math.random()*3)]?3:2;for(let i=0;i<nn;i++){zi=Math.max(0,Math.min(8,zi+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));pluck(ZT[zi],i*.42+Math.random()*.03,.055)}if(Math.random()<.35)pluck(ZT[zi>4?zi-5:0]/2,0,.05)}
+setInterval(music,2100);
+for(const e of['pointerdown','keydown'])addEventListener(e,audio,{capture:true});
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():on&&ac.resume()});
+
+function paint(){
+  const v=Math.min(1,level()),y=82-v*72,c=col(str());$('liq').setAttribute('y',v?y:99);$('liq').setAttribute('fill',c);$('top').setAttribute('cy',v?y:99);$('top').setAttribute('fill',c);$('top').style.filter='brightness(1.14)';
+  $('cubes').innerHTML=Array.from({length:n},(_,i)=>{const x=[13,34,23,40,10,30][i%6],q=Math.min(66,y-5+(i>1?13+(i>>1)*4:0));return`<rect x="${x}" y="${v?q:66}" width="14" height="13" rx="3" transform="rotate(${[-12,14,6,-9,16,-5][i%6]} ${x+7} ${q+6})"/>`}).join('');
+  $('stream').style.height=Math.max(16,516+y*1.318-466)+'px'}
+/* Hanoi time, wherever the visitor is: nap 12:00-13:00, shut 22:00-06:00.
+   EVE = nights the stall stays open. To try one: #trua, #dem, #mo in the address. */
+const EVE=[['2026-12-31T22:00+07:00','2027-01-01T06:00+07:00']];
+function hour(){const h={'#trua':'nap','#dem':'shut','#mo':'open','#tet':'open'}[location.hash];if(h)return h;const d=Date.now();if(EVE.some(([a,b])=>d>=Date.parse(a)&&d<Date.parse(b)))return'eve';const H=new Date(d+7*36e5).getUTCHours();return H>=22||H<6?'shut':H===12?'nap':'open'}
+/* the new year days she greets with a wish (also #tet) */
+const NY=[['2027-01-01T00:00+07:00','2027-01-04T00:00+07:00'],['2027-02-06T00:00+07:00','2027-02-13T00:00+07:00']];let greeted=0;
+const isNY=()=>location.hash==='#tet'||NY.some(([a,b])=>Date.now()>=Date.parse(a)&&Date.now()<Date.parse(b));
+function greet(){greeted=1;S.win();say('ba','ny',pick('wish'),'ny2')}
+/* where a round starts, by the clock; keep = leave what was just said */
+function begin(keep){const h=hour();shift=null;clear();here=h==='open'||h==='eve';set(h==='nap'?'nap':h==='shut'?'shut':'ask');
+  if(h==='shut')say('empty','shut');else if(here&&isNY()&&!greeted)greet();else if(!keep)say(h==='nap'?'empty':'ba',h==='nap'?'nap':h==='eve'?'eve':cups?'more':'hi')}
+/* the buttons under the scene */
+function btn(k,f,c='',sub){const b=document.createElement('button');b.className='btn '+c;b.dataset.k=k;b.textContent=t(k);if(sub){const m=document.createElement('small');m.textContent=t(sub);b.append(m)}if(f)b.onclick=f;return b}
+function holder(b,src){
+  b.addEventListener('pointerdown',e=>{if(mode!=='mix')return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('down');start(src)});
+  for(const v of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(v,()=>{b.classList.remove('down');stop(src)});
+  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&mode==='mix'){e.preventDefault();if(!e.repeat)start(src)}});
+  b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop(src)}});b.addEventListener('contextmenu',e=>e.preventDefault());return b}
+function set(m){mode=m;const P=$('pad'),cam=btn('cam',photoOpen),trio=[btn('togo',askTogo,'q'),btn('wish2',wishOpen,'q'),btn('cam',photoOpen,'q')];let l;
+  if(m==='ask')l=[...['it','vua','nhieu'].map((k,i)=>btn(k,()=>baMix(i),'t main')),...trio];
+  else if(m==='mix')l=[holder(btn('tea',0,'t tea','hold'),'tea'),holder(btn('wat',0,'t wat','hold'),'wat'),btn('ice',drop,'t ice','tap'),btn('redo',redo),btn(shift?'serve':'mine',shift?serve:drinkOwn,'main')];
+  else if(m==='drink')l=[btn('sip',sip,'main w'),...trio];
+  else if(m==='owe')l=[btn('pay',pay,'main w'),...trio];
+  else if(m==='away')l=[btn('shift',startShift,'main w'),btn('self',selfMix),cam];
+  else if(m==='nap')l=[btn('self',selfMix,'main w'),...trio];
+  else if(m==='shut')l=[btn('studio',()=>location.href='studio.html?src=trada','main w'),btn('cam',photoOpen,'w')];
+  else if(m==='togoq')l=[btn('seat',seat,'main'),btn('nocup',seat,'main')];
+  else if(m==='chat')l=[btn('nextl',()=>chatLine(),'main w'),btn('skip',chatEnd,'w')];
+  else if(m==='end')l=[btn('brag',photoOpen,'main w'),btn('again',startShift),btn('back2',()=>begin())];
+  else{const b=btn('wait',0,'main w');b.disabled=true;l=[b]}
+  P.replaceChildren(...l);document.body.classList.toggle('away',!here);document.body.classList.toggle('night',m==='shut');$('notet').innerHTML=t(m==='shut'?'shutnote':!here&&!shift&&hour()==='nap'?'napnote':'note');const u=m==='shut'?'ud-ngu':'ud-vay';if($('udon').dataset.u!==u){$('udon').dataset.u=u;$('udon').firstElementChild.src='images/studio/udon/'+u+'.webp'}hud()}
+function hud(){const h=$('hud'),o=shift&&!shift.over;h.hidden=!o;if(o){const e=document.createElement('span');e.textContent=t('hud')(Math.min(6,shift.i+1),shift.ok*3,shift.waste);h.replaceChildren(e)}
+  const q=o&&shift.g&&mode==='mix';$('say').classList.toggle('has',!!q&&mode!=='togoq');$('want').toggleAttribute('hidden',!q||mode==='togoq');$('time').hidden=!q;
+  if(q)$('want').innerHTML=`<path d="M8 20 L56 20 L52 81 Q32 87 12 81Z" fill="${col(CUT[shift.g.cut])}"/><path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="4"/>`}
+function clear(){a=w=n=full=0;paint();$('puddle').style.opacity=0}
+/* pouring */
+let raf=0,wt=0;
+function start(src){if(pourer)return;pourer=src;$('puddle').style.opacity=0;$(src==='tea'?'kettle':'jug').classList.add('pour');$('stream').style.background=src==='tea'?'#7a3f16':'#bcdfe4';
+  wt=setTimeout(()=>{$('stream').classList.add('on');water(true);let p=performance.now();const f=now=>{const d=.36*Math.min(60,now-p)/1000;p=now;if(pourer==='tea')a+=d;else w+=d;paint();if(level()>1.01){stop(pourer);spill();return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)},330)}
+function stop(src){if(!pourer||pourer!==src)return;pourer='';clearTimeout(wt);cancelAnimationFrame(raf);$('kettle').classList.remove('pour');$('jug').classList.remove('pour');$('stream').classList.remove('on');water(false)}
+function drop(){if(mode!=='mix'||pourer)return;if(n>=6)return;n++;clink(2100+n*90);paint();if(level()>1.01)spill()}
+function spill(){const k=1-n*ICE,q=a+w;if(q>k){a*=k/q;w*=k/q}paint();const u=$('puddle');u.style.background=col(str());u.style.opacity=.75;S.splash();loss('spill');if(bad){set('busy');const id=run;setTimeout(()=>{if(id===run){a=w=n=0;paint();set('mix')}},1100)}}
+function redo(){if(mode!=='mix'||pourer||!level())return;clear();S.splash();loss('waste')}
+function loss(k){bad++;if(shift)shift.waste++;hop();hud();if(bad>=3){scold();return}say('ud',[k,bad-1])}
+async function pourTo(src,amt){start(src);const to=src==='tea'?()=>a>=amt:()=>w>=amt;while(!to())await W8(16);stop(src)}
+async function mixFor(i){const T=.72;await pourTo('tea',T*CUT[i]);await W8(350);await pourTo('wat',T*(1-CUT[i]));for(let k=0;k<3;k++){await W8(260);n++;clink(2200+k*90);paint()}await W8(300)}
+async function scold(){bad=0;const id=run;if(!shift&&hour()==='nap'){set('busy');await W8(500);say('gem','napmad');await W8(1800);clear();set('mix');return}set('busy');await W8(650);face(1);S.mad();here=true;set('busy');say('ba','scold');clear();await W8(2300);const i=shift?shift.g.cut:1;await mixFor(i);if(id!==run)return;face(0);say('ba','there');await W8(1900);here=false;
+  if(shift){shift.help++;clear();next(id)}else{full=level();owe=true;cups++;set('drink');say('empty','how')}}
+/* sitting down for tea */
+async function baMix(i){set('busy');clear();await mixFor(i);full=level();owe=true;cups++;say('ba',cups%2?'give':pick('tip'));set('drink')}
+function selfMix(){clear();say('gem','how');set('mix')}
+function drinkOwn(){if(pourer)return;if(level()<.35){say('ud','low');return}if(!n){say('ud','noice');return}full=level();owe=true;cups++;bad=0;clink();say('ud',['own',str()<.38?0:str()>.62?2:1]);set('drink')}
+let sp=0;function sip(){if(mode!=='drink')return;sp++;const k=(3-sp)/(4-sp);a*=k;w*=k;n=sp>=3?0:Math.max(1,n-1);if(sp>=3)clear();else paint();S.slurp();say('me',['sips',sp-1]);if(sp>=3){sp=0;set('owe')}}
+async function pay(){if(!owe||mode!=='owe'){if(mode==='ask'||mode==='away'||mode==='nap')say(voice(),'paidno');else if(mode==='drink')say(voice(),'first');return}
+  owe=false;set('busy');cash();await W8(800);S.coin();
+  const h=hour();
+  if(h==='shut'){begin();return}if(h==='nap'){here=false;say('ud',pick('napz'));begin(1);return}
+  if(!here){say('ba',pick('ret'),pick('wish'));begin(1)}else{here=false;say('ba',pick('wish'),pick('leave'));set('away')}}
+function cash(){const c=document.createElement('div');c.className='cash';c.textContent='3.000đ';$('stage').append(c);setTimeout(()=>c.remove(),850)}
+function askTogo(){here?say('ba',pick('no')):say('empty','noaway')}
+function hop(q){if(!q)S.bark();const u=$('udon');u.classList.remove('hop');void u.offsetWidth;u.classList.add('hop')}
+/* minding the stall: six customers, each with their own patience */
+function startShift(){const id=++run;score=null;bad=0;here=false;ch2=null;$('guest2').classList.remove('in');const c=[0,1,2,0,1,2].sort(()=>Math.random()-.5),who=[0,1,2,3].sort(()=>Math.random()-.5);who.splice(2,0,5);who.splice(4,0,4);
+  const at=[1,2,3,4].sort(()=>Math.random()-.5).slice(0,2);if(Math.abs(at[0]-at[1])<2)at[1]=at[0]>2?1:4;
+  shift={talk:at,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i]})),g:null};clear();next(id)}
+function guest(m){$('guest').firstElementChild.src=IMG+'k'+(shift.g.k+1)+(m?'b':'a')+'.webp'}
+async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in');await W8(450);if(id!==run)return;clear();shift.i++;if(shift.i>=6){finish();return}
+  const g=shift.g=shift.list[shift.i];guest(0);$('guest').classList.toggle('kid',g.k===3);await W8(60);$('guest').classList.add('in');S.step();await W8(420);if(id!==run)return;
+  g.max=g.left=44-shift.i*3;g.o=pick('o'+g.cut);
+  if(g.k===5){say([5],'ask2go');set('togoq')}else order()}
+function order(x){const g=shift.g,p=g.k===4?[g.o,'flask']:x?[x,g.o]:shift.i?[g.o]:[g.o,'how'];say([g.k],...p);set('mix');tick(run)}
+function seat(){order('sit')}
+function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open)g.left-=Math.min(100,now-p)/1000;p=now;
+  $('time').firstElementChild.style.transform=`scaleX(${Math.max(0,g.left/g.max)})`;$('time').firstElementChild.style.background=g.left<g.max*.3?'#b4342c':'';
+  if(g.left<=0&&mode==='mix'){g.done=1;if(pourer)stop(pourer);guest(1);say([g.k],'bye');set('busy');setTimeout(()=>id===run&&next(id),1500);return}requestAnimationFrame(f)};requestAnimationFrame(f)}
+function serve(){if(mode!=='mix'||pourer)return;const g=shift.g,v=str(),d=v-CUT[g.cut];
+  const no=k=>{guest(1);say([g.k],k);S.huh()};
+  if(!a&&!w)return no('low');if(Math.abs(d)>TOL)return no(d<0?'weak':'strong');if(!n)return no('noice');if(level()<.7)return no('low');
+  g.done=1;shift.ok++;bad=0;guest(0);say([g.k],pick('thx'));set('busy');cash();const id=run;setTimeout(S.coin,750);setTimeout(()=>{if(id===run)shift.talk.includes(shift.i)?chat(id):next(id)},1500)}
+/* two customers argue about green living while the player listens */
+let ch2=null;
+async function chat(id){const k=shift.g.k,o=[0,1,2,3,4,5].filter(x=>x!==k),b=o[Math.floor(Math.random()*o.length)];ch2={c:pick('chat')[1],n:-1,k,b,id};
+  $('guest2').firstElementChild.src=IMG+'k'+(b+1)+'a.webp';$('guest2').classList.toggle('kid',b===3);$('guest2').classList.add('in');S.step();await W8(500);if(id===run)chatLine()}
+function chatLine(){const c=ch2;if(!c)return;c.n++;const L0=t('chat')[c.c];if(c.n>=L0.length){chatEnd();return}
+  const n=c.n,i=c.c,w=L0[n][0];{const g=w?'guest2':'guest';$(g).firstElementChild.src=IMG+'k'+((w?c.b:c.k)+1)+(n>1?'b':'a')+'.webp'}
+  say(w?[c.b,1]:[c.k],()=>t('chat')[i][n][1]);if(mode!=='chat')set('chat')}
+function chatEnd(){const c=ch2;ch2=null;$('guest2').classList.remove('in');if(c&&c.id===run)next(c.id)}
+function finish(){const q=shift,r=q.ok===6&&q.waste===0?'e2':q.ok>=4?'e1':'e0';q.over=true;here=true;score=[q.ok,q.waste];say('ba',()=>t('endb')(q.ok,q.ok*3,q.waste),r);clear();set('end');S.win()}
+
+holder($('kettle'),'tea');holder($('jug'),'wat');$('ice').onclick=drop;
+$('glass').onclick=()=>{if(mode==='drink')sip()};$('basket').onclick=pay;
+$('udon').onclick=()=>{hop();if(mode==='shut')say('ud','shutz');else if(!shift||shift.over)say('ud',pick('udon'))};
+$('ba').onclick=()=>{if(mode!=='busy')say('ba',pick('tip'))};
+
+/* wishes: post_wish() in the database does the real filtering. A plain wish goes up at once; a link or phone
+   number is turned back; a rough word too, with a way to ask Gem to check. The short list here only answers faster. */
+const RUDE=new Set('địt đjt đụ lồn loz cặc buồi đĩ đéo đm đmm đcm đkm đcmm dcm vcl vkl vl clgt cmm cmn cứt fuck fucking shit bitch'.split(' '));
+const rude=x=>x.normalize('NFC').toLowerCase().split(/[^\p{L}]+/u).some(w=>RUDE.has(w)),spam=x=>/https?:|www\.|\b[\w-]+\.(com|net|org|vn|xyz|top|shop|info|me|ly)\b/i.test(x)||/(\d[\s.\-]?){9,}/.test(x)||/(.)\1{9,}/u.test(x);
+let db=null;const wmsg=k=>$('wm').textContent=k?t(k):'';
+const loadDB=()=>db=db||new Promise((ok,no)=>{if(window.claude)return no();const e=document.createElement('script');e.src='js/gem-db.js?v=20261231';e.onload=()=>window.GemDB?ok(window.GemDB):no();e.onerror=no;document.head.append(e)});
+function wishList(){const u=$('wu'),li=(b,n)=>{const e=document.createElement('li');e.textContent=b;if(n!==undefined){const w=document.createElement('small');w.textContent=n||t('wanon');e.append(w)}return e};
+  if(!u.children.length)u.replaceChildren(li(t('wnone')));
+  loadDB().then(d=>d.wishes()).then(m=>{if(m&&m.length)u.replaceChildren(...m.map(x=>li(x.body,x.name)))}).catch(()=>{})}
+function wishOpen(){wmsg('');$('wa').hidden=true;$('wd').showModal();wishList()}
+async function wishSend(appeal){const x=$('wb').value.trim(),nm=$('wnm').value.trim();$('wa').hidden=true;
+  if(!x)return wmsg('wbad');if($('website').value)return wmsg('wok');if(spam(x+' '+nm))return wmsg('wspam');
+  if(!appeal&&rude(x+' '+nm)){wmsg('wrude');$('wa').hidden=false;return}
+  let at=0;try{at=+localStorage.getItem('gem-note-at')||0}catch(e){}if(Date.now()-at<60000)return wmsg('wwait');
+  if(window.claude)return wmsg('wprev');
+  $('ws').disabled=true;wmsg('wsending');
+  try{const d=await loadDB(),q=await d.postWish(x,nm,appeal);if(q&&q.ok){try{localStorage.setItem('gem-note-at',Date.now())}catch(e){}$('wb').value='';wmsg(q.live?'wok':'wokp');S.coin();wishList()}else{const k=q&&q.error;wmsg(k==='busy'?'wbusy':k==='spam'?'wspam':k==='rude'?'wrude':k==='bad_input'?'wbad':'wfail');$('wa').hidden=k!=='rude'}}catch(e){db=null;wmsg('wfail')}
+  $('ws').disabled=false}
+$('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa').onclick=()=>wishSend(true);$('wx').onclick=()=>$('wd').close();
+
+/* souvenir photo: drawn on this device only */
+const cv=$('cv'),cx=cv.getContext('2d'),I={},PH=[90,232,900,760];let photo=null,z=1,ox=0,oy=0,ch=1,url='';
+const src={nen:'ui/giay-nen',pho:'bg/ngoai',lan:'vn/vn-01',den:'vn/vn-03',dao:'vn/vn-21',quat:'vn/vn-19',ban:'nha/nha-16',am:'vn/vn-30',ud:'udon/ud-vay',ba:'trada/ba-vui',p1:'trada/k1a',p2:'trada/k2a',p3:'trada/k3a',p4:'trada/k4a',p5:'trada/k5a',p6:'trada/k6a',ghe:'vn/vn-41'};
+let ready;const load=()=>ready=ready||Promise.all([...Object.entries(src).map(([k,s])=>[k,'images/studio/'+s+'.webp']),['logo','images/logo/gem_logo_full.png']].map(([k,s])=>new Promise(r=>{const i=new Image();i.onload=()=>{I[k]=i;r()};i.onerror=r;i.src=s})).concat(document.fonts?document.fonts.load('800 60px Nunito'):[]));
+const put=(k,x,y,w,flip)=>{const i=I[k];if(!i)return;const h=w*i.height/i.width;cx.save();cx.translate(x,y-h);if(flip){cx.translate(w,0);cx.scale(-1,1)}cx.drawImage(i,0,0,w,h);cx.restore()};
+function glass(x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);const p=new Path2D('M4 5 L60 5 L53 82 Q32 89 11 82Z');cx.fillStyle='rgba(238,245,238,.8)';cx.fill(p);cx.save();cx.clip(p);const g=cx.createLinearGradient(0,0,64,0);g.addColorStop(0,'#c98a22');g.addColorStop(.45,'#eebc55');g.addColorStop(1,'#c58322');cx.fillStyle=g;cx.fillRect(0,24,64,70);cx.fillStyle='#f6d483';cx.beginPath();cx.ellipse(32,24,27,4,0,0,7);cx.fill();cx.fillStyle='rgba(253,248,234,.75)';cx.fillRect(14,20,14,13);cx.fillRect(34,22,14,13);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=2.4;cx.stroke(new Path2D('M17 14 L21 76M26 13 L27 80M37 13 L36 80M47 14 L43 76'));cx.restore();cx.strokeStyle='#7a5a3a';cx.lineWidth=2.4;cx.stroke(p);cx.beginPath();cx.ellipse(32,5,28,4,0,0,7);cx.stroke();cx.restore()}
+function draw(){
+  cx.imageSmoothingQuality='high';cx.fillStyle='#f6e6cf';cx.fillRect(0,0,1080,1350);
+  if(I.nen)cx.drawImage(I.nen,0,0,1080,1350);
+  const[x,y,w,h]=PH;cx.fillStyle='#fffaf0';cx.shadowColor='rgba(90,60,20,.3)';cx.shadowBlur=26;cx.shadowOffsetY=10;cx.fillRect(x-22,y-22,w+44,h+44);cx.shadowColor='transparent';
+  cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();
+  if(photo){const s=Math.max(w/photo.width,h/photo.height)*z,W=photo.width*s,H=photo.height*s,mx=(W-w)/2,my=(H-h)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));cx.drawImage(photo,x+w/2-W/2+ox,y+h/2-H/2+oy,W,H)}
+  else{if(I.pho){const s=.93;cx.drawImage(I.pho,1050-w/s/2,1010-h/s,w/s,h/s,x,y,w,h)}put('p'+ch,x+w/2-20,y+h-40,250)}
+  cx.restore();
+  cx.strokeStyle='#b4342c';cx.lineWidth=5;cx.setLineDash([20,13]);cx.strokeRect(x-11,y-11,w+22,h+22);cx.setLineDash([]);
+  put('lan',22,322,176);put('den',940,330,100);
+  put('dao',-30,1150,230);put('ghe',60,1236,214);put('ba',34,1240,290);put('ban',290,1240,360);put('am',330,1070,132,true);glass(486,986,1.2);put('ud',786,1236,270);
+  const H=score?'c4':'c1';cx.textAlign='center';cx.fillStyle='#3D4A2E';let f=68;do{cx.font=`800 ${f}px Nunito, sans-serif`;f-=2}while(cx.measureText(t(H)).width>740);cx.fillText(t(H),540,126);
+  cx.font='600 29px "Be Vietnam Pro", sans-serif';cx.fillStyle='#8a4b22';cx.fillText(t('c2'),540,176);
+  if(I.logo)cx.drawImage(I.logo,64,1240,82,82*I.logo.height/I.logo.width);
+  cx.textAlign='left';cx.font='600 28px "Be Vietnam Pro", sans-serif';cx.fillStyle='#3D4A2E';cx.fillText(score?t('c5')(...score):t('c3'),172,1287);cx.fillStyle='#5C5A4A';cx.font='500 26px "Be Vietnam Pro", sans-serif';cx.fillText('gemchamsac.com',172,1322)}
+function view(done){cv.hidden=done;cv.style.display=done?'none':'';$('out').hidden=!done;$('edit').hidden=done;$('save').textContent=t(done?'edit':'save');$('save').classList.toggle('main',!done);$('keep').hidden=!done;$('keep').textContent=t('keep');$('hint').textContent=t(done?'done':photo?'hint2':'hint');$('zoomrow').hidden=!photo;$('dlg').dataset.done=done?1:''}
+async function photoOpen(){if(window.claude&&claude.use)dl=dl||claude.use('downloads').catch(()=>null);view(false);$('dlg').showModal();draw();await load();draw()}
+$('x').onclick=()=>$('dlg').close();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{photo=i;z=1;ox=oy=0;$('zoom').value=1;view(false);draw()};i.onerror=()=>{$('hint').textContent=t('bad')};i.src=u;e.target.value=''};
+$('who').onclick=()=>{if(photo)photo=null;else ch=ch%6+1;view(false);draw()};
+$('zoom').oninput=e=>{z=+e.target.value;draw()};
+let dr=null;cv.onpointerdown=e=>{if(photo){dr=[e.clientX,e.clientY,ox,oy];cv.setPointerCapture(e.pointerId)}};cv.onpointermove=e=>{if(!dr)return;const r=1080/cv.getBoundingClientRect().width;ox=dr[2]+(e.clientX-dr[0])*r;oy=dr[3]+(e.clientY-dr[1])*r;draw()};cv.onpointerup=cv.onpointercancel=()=>dr=null;
+let blob=null,dl;
+$('save').onclick=()=>{if($('dlg').dataset.done){view(false);return}
+  cv.toBlob(b=>{if(!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=new Image();i.src=url;i.alt=t('a').out;$('out').replaceChildren(i);tone(1800,.05,.12,'square');view(true)},'image/jpeg',.92)};
+/* phone: the share sheet has "Save image"; computer: a plain download; in Claude's viewer: its own save */
+$('keep').onclick=async()=>{const name='tra-da-nha-gem.jpg',msg=k=>$('hint').textContent=t(k);
+  try{
+    if(window.claude&&claude.use){const d=await dl;if(!d)return msg('nosave');await d.save({filename:name,data:blob});return msg('saved')}
+    const f=new File([blob],name,{type:'image/jpeg'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+    if(/FBAN|FBAV|Instagram|Zalo|Messenger/i.test(navigator.userAgent))return msg('nosave');
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();msg('saved')
+  }catch(e){if(e&&e.name!=='AbortError')msg('nosave')}};
+
+const SP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/>';
+function lang(){document.documentElement.lang=L;document.title=t('title');document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));for(const[k,v]of Object.entries(t('a')))$(k)&&$(k).setAttribute('aria-label',v);$('lang').textContent=L==='vi'?'EN':'VI';show();if(!pourer)set(mode);snd()}
+function snd(){$('snd').innerHTML=SP+(on?'<path d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';$('snd').setAttribute('aria-pressed',on)}
+$('lang').onclick=()=>{L=L==='vi'?'en':'vi';try{localStorage.setItem(KEY,L)}catch(e){}lang()};
+$('snd').onclick=()=>{on=!on;try{localStorage.setItem('gem-trada-am',on?1:0)}catch(e){}if(on){audio();pluck(392);pluck(523,.12)}else{water(false);ac&&ac.suspend()}snd()};
+function fit(){const r=$('scene').getBoundingClientRect(),k=Math.min(r.width/600,r.height/640,1.35);$('stage').style.transform=`scale(${k})`;
+  const b=$('bg'),s=740/1024*k;b.style.width=2686*s+'px';b.style.marginLeft=-1190*s+'px';b.style.height=740*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();lang();begin();
+setInterval(()=>{if(mode==='ask'&&here&&isNY()&&!greeted){greet();return}const h=hour(),w=h==='nap'||h==='shut'?h:'ask';if(['ask','nap','shut','away'].includes(mode)&&w!==mode&&!(mode==='away'&&w==='ask'))begin()},5000);addEventListener('hashchange',()=>{run++;greeted=0;$('guest').classList.remove('in');$('guest2').classList.remove('in');begin()});
+
+for(let i=1;i<7;i++)for(const m of'ab')new Image().src=IMG+'k'+i+m+'.webp';new Image().src=IMG+'ba-mang.webp';
+}
+</script>
+</body>
+</html>

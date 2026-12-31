@@ -133,7 +133,20 @@ window.GemDB = (function () {
 
     // Tường lời nhắn: chỉ lời đã duyệt (RLS lọc), mới nhất trước.
     notes: function () {
-      return req('/rest/v1/notes?select=id,body,name,created_at&status=eq.approved&order=created_at.desc&limit=60');
+      return req('/rest/v1/notes?select=id,body,name,created_at&status=eq.approved&place=eq.studio&order=created_at.desc&limit=60');
+    },
+
+    // Quán trà đá (tra-da.html): lời chúc bình thường lên thẳng, lọc trong
+    // post_wish(). Trả { ok, live } hoặc { ok:false, error: spam | rude | busy | bad_input }.
+    wishes: function () {
+      return req('/rest/v1/notes?select=id,body,name,created_at&status=eq.approved&place=eq.tra-da&order=created_at.desc&limit=30');
+    },
+    postWish: function (body, name, appeal) {
+      return req('/rest/v1/rpc/post_wish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_body: body, p_name: name || null, p_appeal: !!appeal })
+      });
     },
 
     // Gửi lời nhắn. Trả { ok } hoặc { ok:false, error: bad_input | busy }.

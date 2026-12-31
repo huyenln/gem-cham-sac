@@ -2604,7 +2604,7 @@
       return '<div class="ad-post ad-note" data-id="' + esc(x.id) + '">' +
         '<div class="ad-post-body">' +
           '<p class="ad-note-text">' + esc(x.body) + '</p>' +
-          '<p class="ad-post-meta">' + esc(x.name || 'Không ghi tên') + ' · ' +
+          '<p class="ad-post-meta">' + (x.place === 'tra-da' ? 'Quán trà đá' : 'Studio') + ' · ' + esc(x.name || 'Không ghi tên') + ' · ' +
             esc(new Date(x.created_at).toLocaleString('vi-VN', { timeZone: VN_TZ })) +
             ' · <span class="ad-chip ' + st.cls + '">' + st.label + '</span></p>' +
         '</div>' +
