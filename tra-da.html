@@ -40,7 +40,7 @@ header a img{flex:none;width:40px;height:40px;object-fit:contain}header h1{font-
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 #kettle{transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 60%}
 #kettle.pour{transform:translate(50px,-104px) rotate(34deg)}
-#kettle{z-index:3}#jug{z-index:2;transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 50%}#jug.pour{z-index:4;transform:translate(-28px,-86px) rotate(-52deg)}
+#kettle{z-index:3}#jug{z-index:2;transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 50%}#jug.pour{z-index:5;transform:translate(-32px,-66px) rotate(-52deg)}
 #stream{z-index:6;width:6px;background:#8a4a1a;border-radius:3px;opacity:0;transition:opacity .12s}
 #stream.on{opacity:.92}
 #ba{transition:opacity .45s,transform .45s;transform-origin:50% 100%}.away #ba{opacity:0;transform:translateX(-170px);pointer-events:none}
@@ -68,6 +68,8 @@ footer{background:var(--cream);border-top:1px solid #dcc3a0;padding:12px 14px ma
 .t{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex-direction:column;gap:1px!important;min-height:58px!important}.t small{font:500 13px/1.2 'Be Vietnam Pro',sans-serif}
 .t.tea:hover{background:#74400f}.t.wat:hover{background:#c9e0e3}.t.down{filter:brightness(.88);transform:translateY(2px)}
 .btn[disabled]{opacity:.62;cursor:default}
+.cr{margin:16px 0 0;font-size:13px;color:#5C5A4A}.cr a{color:inherit}
+#hint.hi{background:#fff3c4;border-radius:12px;padding:10px 12px;font-weight:600;color:#3D4A2E}
 #hud{position:absolute;z-index:2;left:0;right:0;bottom:8px;text-align:center;font-weight:600;font-size:14px;pointer-events:none}#hud span{display:inline-block;background:#fffaf0e8;border:1.5px solid #b08a58;border-radius:99px;padding:4px 14px}
 #want{position:absolute;right:13px;top:9px}#want[hidden]{display:none}#say.has p,#say.has b{padding-right:48px}#say.has{min-height:96px;display:flex;flex-direction:column}#say.has #time{margin-top:auto}
 #time{position:relative;z-index:1;display:block;flex:none;height:7px;border-radius:9px;background:#ead9bd;margin-top:8px;overflow:hidden}#time[hidden]{display:none}#time i{display:block;height:100%;background:var(--sage);border-radius:9px;transform-origin:0 50%}
@@ -116,7 +118,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
     <div style="left:158px;top:512px;width:372px"><img src="images/studio/nha/nha-16.webp" alt=""></div>
     <button class="hit" id="basket" style="left:460px;top:497px;width:60px"><img src="images/studio/vn/vn-29.webp" alt=""></button>
     <div id="puddle" style="left:276px;top:590px;width:134px;height:20px;border-radius:50%;background:#d9a441"></div>
-    <button class="hit" id="ice" style="left:392px;top:544px;width:76px;height:48px"><svg viewBox="0 0 88 56" width="76" height="48" style="overflow:visible"><g fill="#f4fbfb" stroke="#8fb0b4" stroke-width="2" stroke-linejoin="round"><rect x="16" y="3" width="19" height="18" rx="4" transform="rotate(-10 25 12)"/><rect x="50" y="2" width="19" height="18" rx="4" transform="rotate(13 60 11)"/><rect x="33" y="-7" width="20" height="19" rx="4" transform="rotate(5 43 2)"/></g><path d="M4 15 Q44 27 84 15 L74 48 Q44 58 14 48Z" fill="#f7f0e2" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 19 Q44 31 83 19" fill="none" stroke="#3f6b94" stroke-width="3"/></svg></button>
+    <button class="hit" id="ice" style="left:396px;top:560px;z-index:4;width:76px;height:48px"><svg viewBox="0 0 88 56" width="76" height="48" style="overflow:visible"><g fill="#f4fbfb" stroke="#8fb0b4" stroke-width="2" stroke-linejoin="round"><rect x="16" y="3" width="19" height="18" rx="4" transform="rotate(-10 25 12)"/><rect x="50" y="2" width="19" height="18" rx="4" transform="rotate(13 60 11)"/><rect x="33" y="-7" width="20" height="19" rx="4" transform="rotate(5 43 2)"/></g><path d="M4 15 Q44 27 84 15 L74 48 Q44 58 14 48Z" fill="#f7f0e2" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 19 Q44 31 83 19" fill="none" stroke="#3f6b94" stroke-width="3"/></svg></button>
     <button class="hit" id="glass" style="left:300px;top:488px;width:84px;height:116px;z-index:5">
       <svg viewBox="0 0 64 88" width="84" height="116" style="overflow:visible"><defs><clipPath id="gc"><path d="M5 6 L59 6 L52 81 Q32 87 12 81Z"/></clipPath></defs>
         <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="#eef5ee" fill-opacity=".62"/>
@@ -125,7 +127,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
         <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="32" cy="5" rx="28" ry="4" fill="none" stroke="#7a5a3a" stroke-width="2.2"/><g id="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M20 -4c-6-8 6-12 0-21"/><path d="M33 -6c-6-9 6-14 0-24"/><path d="M46 -4c-6-8 6-12 0-21"/></g></svg></button>
     <div id="stream" style="left:339px;top:440px;height:130px"></div>
     <button class="hit" id="kettle" style="left:184px;top:462px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
-    <button class="hit" id="jug" style="left:380px;top:466px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
+    <button class="hit" id="jug" style="left:384px;top:446px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
     <button class="hit" id="udon" data-u="ud-vay" style="left:452px;top:598px;width:138px"><img src="images/studio/udon/ud-vay.webp" alt=""></button>
   </div>
   <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 -22 64 110" width="37" height="64" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
@@ -150,6 +152,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
             <a href="https://www.threads.com/@gemchamsac_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.166 1.43 1.781 3.631 2.695 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.74-1.755-.503-.582-1.279-.878-2.309-.88h-.029c-.826 0-1.951.227-2.674 1.302L9.587 7.45c.97-1.435 2.547-2.225 4.476-2.225h.039c3.227.02 5.149 2.007 5.34 5.484.11.046.217.094.322.144 1.484.7 2.572 1.756 3.144 3.055.797 1.81.871 4.756-1.527 7.11-1.835 1.8-4.064 2.612-7.208 2.634Z"/></svg>Threads</a>
             <a href="https://www.youtube.com/channel/UCupMv7SO3-XLMTfST1RufHw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>YouTube</a>
           <a href="https://zalo.me/84824964996" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>Zalo</a></nav>
+  <p class="cr"><span data-t="cr"></span> <a href="https://incompetech.com" target="_blank" rel="noopener">"Carefree"</a>, Kevin MacLeod, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> <span data-t="cr2"></span>. "Auld Lang Syne", U.S. Navy Band.</p>
 </div></dialog>
 <dialog id="wd" aria-labelledby="wh"><form class="dl" novalidate>
   <div><h2 id="wh" data-t="wh"></h2><button class="ic" id="wx" type="button"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -167,7 +170,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
 {
 const $=i=>document.getElementById(i),KEY='gem-lang';
 const T={vi:{
- title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',mh:'Ghé thăm Gem',ms:'Theo dõi Gem',l1:'Trang chủ',l2:'Sản phẩm',l3:'Studio 2D',l4:'Workshop',l5:'Câu chuyện Gem',l6:'Địa chỉ, giờ mở cửa',
+ title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',mh:'Ghé thăm Gem',ms:'Theo dõi Gem',cr:'Nhạc:',cr2:'(chỉnh nhỏ tiếng)',l1:'Trang chủ',l2:'Sản phẩm',l3:'Studio 2D',l4:'Workshop',l5:'Câu chuyện Gem',l6:'Địa chỉ, giờ mở cửa',
  napnote:'Bà ngủ trưa.<br>Tự rót, tự trả nhé',shutnote:'Quán nghỉ rồi.<br>Mai ghé nhé',studio:'Dạo Studio 2D của Gem',
  nap:'12 giờ đến 1 giờ trưa bà chợp mắt. Khách tự rót, tự uống, tự trả tiền nhé.',napz:['Tiền rơi keng một tiếng. Trong nhà bà trở mình, ngủ tiếp.','Udon gật đầu cảm ơn. Bà vẫn đang ngáy.'],napmad:'Ba lần rồi đấy nhé! Bà nằm trong này nghe hết.',shut:'Quán đóng từ 10 giờ tối, 6 giờ sáng mở lại. Hẹn mai ghé uống trà nhé.',shutz:'Udon ngủ rồi. Mai nhé.',eve:'Đêm nay bà thức bán xuyên giao thừa. Ít trà hay nhiều trà nào?',
  ny:'Sang năm mới rồi! Bà chúc mừng năm mới.',ny2:'Vào làm cốc trà lấy may. Ít trà hay nhiều trà nào?',
@@ -224,11 +227,11 @@ const T={vi:{
  hud:(n,m,w)=>`Khách ${n}/6 · Giỏ ${m?m+'.000đ':'0đ'} · Phí ${w} lần`,
  endb:(n,m,w)=>`Bà về rồi đây. ${n}/6 khách uống xong, giỏ có ${m?m+'.000đ':'0đ'}, phí ${w} lần.`,
  e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Mai lại ra trông hộ bà nhé.',
- ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Đã lưu. Tìm trong Ảnh hoặc mục Tải về nhé.',nosave:'Trình duyệt này không cho lưu bằng nút. Nhấn giữ vào ảnh rồi chọn Lưu ảnh, hoặc chụp màn hình.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
+ ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Ảnh đang tải về máy. Tìm trong Thư viện ảnh hoặc mục Tải về nhé.',ios:'Trong bảng vừa mở, chọn Lưu hình ảnh.',nosave:'Ứng dụng này chặn nút lưu. Nhấn giữ vào ảnh rồi chọn Lưu ảnh. Nếu không thấy, mở trang bằng Chrome hoặc Safari, hoặc chụp màn hình nhé.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
  c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w)=>`Phục vụ ${n}/6 khách, phí ${w} lần`,
  a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',mx:'Đóng',menu:'Trang khác và mạng xã hội của Gem',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
 en:{
- title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ms:'Follow Gem',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
+ title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ms:'Follow Gem',cr:'Music:',cr2:'(volume lowered)',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
  napnote:'Napping.<br>Pour and pay yourself',shutnote:'Closed.<br>See you tomorrow',studio:"Visit Gem's Studio 2D",
  nap:'I nap from 12 to 1. Pour your own, drink up, and pay the basket.',napz:['The coins clink. Indoors she turns over and sleeps on.','Udon nods his thanks. She is still snoring.'],napmad:'That is three times! I can hear you from in here.',shut:'We close at 10 pm and open at 6 am. Come by for tea tomorrow.',shutz:'Udon is asleep. Tomorrow.',eve:'I am up all night for New Year. Light or strong?',
  ny:'It is the new year! Happy New Year from me.',ny2:'Have a glass for luck. Light or strong?',
@@ -281,7 +284,7 @@ en:{
  nextl:'Go on',skip:'Back to the tea',
  hud:(n,m,w)=>`Customer ${n}/6 · Basket ${m?m+',000đ':'0đ'} · Wasted ${w}`,endb:(n,m,w)=>`I am back. ${n} of 6 served, ${m?m+',000đ':'0đ'} in the basket, wasted ${w} times.`,
  e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'Come and help me again tomorrow.',
- ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Saved. Look in Photos or Downloads.',nosave:'This browser will not save from a button. Press and hold the photo and choose Save, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
+ ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Your photo is downloading. Look in your gallery or Downloads.',ios:'In the sheet that opened, choose Save Image.',nosave:'This app blocks the save button. Press and hold the photo and choose Save. If that is not there, open the page in Chrome or Safari, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
  c1:'I sat for sidewalk iced tea',c2:"New Year 2027 · Gem's iced tea stall",c3:'Drunk on the spot, no plastic cups',c4:'I minded the tea stall',c5:(n,w)=>`${n} of 6 customers served, wasted ${w} times`,
  a:{glass:'Glass of tea',kettle:'Tea kettle',jug:'Water jug',ice:'Ice',basket:'Money basket',udon:'Pat Udon',ba:'Talk to the tea lady',x:'Close',wx:'Close',mx:'Close',menu:'Other pages and social media',snd:'Sound',lang:'Chuyển sang tiếng Việt',cv:'Photo preview',out:'Your souvenir photo',want:'The tea colour they want'}}};
 let L='vi';try{if(localStorage.getItem(KEY)==='en')L='en'}catch(e){}
@@ -300,7 +303,7 @@ function show(){$('say').querySelector('b').textContent=Array.isArray(last[0])?t
 const voice=()=>here?'ba':'empty';
 function face(m){$('ba').firstElementChild.src=IMG+(m?'ba-mang':'ba-vui')+'.webp'}
 
-/* sound, all made here in code: no files to load */
+/* sound effects, made here in code; the music is two files in audio/ */
 let ac,out,on=true,ns,mt=0;try{on=localStorage.getItem('gem-trada-am')!=='0'}catch(e){}
 function audio(){if(!on)return null;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.9;const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch(e){return null}return ac}
 function tone(f,d=.3,v=.08,type='sine',at=0,f2=0){const x=audio();if(!x)return;const T0=x.currentTime+at,o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.setValueAtTime(f,T0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T0+d);g.gain.setValueAtTime(.0001,T0);g.gain.exponentialRampToValueAtTime(v,T0+.008);g.gain.exponentialRampToValueAtTime(.0001,T0+d);o.connect(g).connect(out);o.start(T0);o.stop(T0+d+.02)}
@@ -313,13 +316,15 @@ const S={slurp(){hiss(.42,.22,700,3,0,2600);tone(240,.16,.07,'sine',.46,150)},sp
   win(){[523,587,659,784,880].forEach((f,i)=>pluck(f,i*.12,.16))},mad(){[0,.13,.26].forEach((d,i)=>tone(420-i*20,.12,.1,'sawtooth',d,300))}};
 /* each speaker babbles at their own pitch */
 function babble(who){const p=who==='ba'?300:who==='me'?380:Array.isArray(who)?[430,210,170,560,400,190][who[0]]:0;if(!p)return;for(let i=0;i<5;i++)tone(p*(1+Math.random()*.28),.07,.05,'triangle',.04+i*.085,p*.92)}
-/* a slow zither, five notes, wandering */
+/* a plucked string, for the end of a shift */
 function pluck(f,at=0,v=.07){const x=audio();if(!x)return;[1,2,3,4].forEach((m,i)=>tone(f*m*(1+i*.0012),1.7/m,v/(m*m*.8),i?'sine':'triangle',at))}
-const ZT=[196,220,261.6,293.7,329.6,392,440,523.3,587.3];let zi=4;
-function music(){if(!on||document.hidden||!ac||ac.state!=='running')return;const nn=[0,0,1][Math.floor(Math.random()*3)]?3:2;for(let i=0;i<nn;i++){zi=Math.max(0,Math.min(8,zi+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));pluck(ZT[zi],i*.42+Math.random()*.03,.055)}if(Math.random()<.35)pluck(ZT[zi>4?zi-5:0]/2,0,.05)}
-setInterval(music,2100);
-for(const e of['pointerdown','keydown'])addEventListener(e,audio,{capture:true});
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():on&&ac.resume()});
+/* music: real recordings, kept quiet in the file because iPhones ignore volume.
+   Until 06:00 on 1 January: Auld Lang Syne, U.S. Navy Band (public domain).
+   After that: Carefree, Kevin MacLeod (CC BY 4.0, the credit is in the menu and must stay). To try: #tet, #mai */
+let mu;const song=()=>'audio/'+(location.hash==='#tet'||location.hash!=='#mai'&&Date.now()<Date.parse('2027-01-01T06:00+07:00')?'trada-nam-moi':'trada-carefree')+'.mp3';
+function music(){if(!on||document.hidden)return;if(!mu){mu=new Audio();mu.onended=()=>{mu.src='';mu.removeAttribute('src');setTimeout(music,2500)}}if(!mu.getAttribute('src'))mu.src=song();if(mu.paused)mu.play().catch(()=>{})}
+for(const e of['pointerup','keydown'])addEventListener(e,ev=>{if(ev.target.closest&&ev.target.closest('#snd'))return;audio();music()},{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){mu&&mu.pause();ac&&ac.suspend()}else if(on&&ac){ac.resume();music()}});
 
 function paint(){
   const v=Math.min(1,level()),y=82-v*72,c=col(str());$('liq').setAttribute('y',v?y:99);$('liq').setAttribute('fill',c);$('top').setAttribute('cy',v?y:99);$('top').setAttribute('fill',c);$('top').style.filter='brightness(1.14)';
@@ -463,7 +468,7 @@ function draw(){
   cx.font='600 29px "Be Vietnam Pro", sans-serif';cx.fillStyle='#8a4b22';cx.fillText(t('c2'),540,176);
   if(I.logo)cx.drawImage(I.logo,64,1240,82,82*I.logo.height/I.logo.width);
   cx.textAlign='left';cx.font='600 28px "Be Vietnam Pro", sans-serif';cx.fillStyle='#3D4A2E';cx.fillText(score?t('c5')(...score):t('c3'),172,1287);cx.fillStyle='#5C5A4A';cx.font='500 26px "Be Vietnam Pro", sans-serif';cx.fillText('gemchamsac.com',172,1322)}
-function view(done){cv.hidden=done;cv.style.display=done?'none':'';$('out').hidden=!done;$('edit').hidden=done;$('save').textContent=t(done?'edit':'save');$('save').classList.toggle('main',!done);$('keep').hidden=!done;$('keep').textContent=t('keep');$('hint').textContent=t(done?'done':photo?'hint2':'hint');$('zoomrow').hidden=!photo;$('dlg').dataset.done=done?1:''}
+function view(done){$('hint').classList.remove('hi');cv.hidden=done;cv.style.display=done?'none':'';$('out').hidden=!done;$('edit').hidden=done;$('save').textContent=t(done?'edit':'save');$('save').classList.toggle('main',!done);$('keep').hidden=!done;$('keep').textContent=t('keep');$('hint').textContent=t(done?'done':photo?'hint2':'hint');$('zoomrow').hidden=!photo;$('dlg').dataset.done=done?1:''}
 async function photoOpen(){if(window.claude&&claude.use)dl=dl||claude.use('downloads').catch(()=>null);view(false);$('dlg').showModal();draw();await load();draw()}
 $('x').onclick=()=>$('dlg').close();
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{photo=i;z=1;ox=oy=0;$('zoom').value=1;view(false);draw()};i.onerror=()=>{$('hint').textContent=t('bad')};i.src=u;e.target.value=''};
@@ -472,14 +477,16 @@ $('zoom').oninput=e=>{z=+e.target.value;draw()};
 let dr=null;cv.onpointerdown=e=>{if(photo){dr=[e.clientX,e.clientY,ox,oy];cv.setPointerCapture(e.pointerId)}};cv.onpointermove=e=>{if(!dr)return;const r=1080/cv.getBoundingClientRect().width;ox=dr[2]+(e.clientX-dr[0])*r;oy=dr[3]+(e.clientY-dr[1])*r;draw()};cv.onpointerup=cv.onpointercancel=()=>dr=null;
 let blob=null,dl;
 $('save').onclick=()=>{if($('dlg').dataset.done){view(false);return}
-  cv.toBlob(b=>{if(!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=new Image();i.src=url;i.alt=t('a').out;$('out').replaceChildren(i);tone(1800,.05,.12,'square');view(true)},'image/jpeg',.92)};
-/* phone: the share sheet has "Save image"; computer: a plain download; in Claude's viewer: its own save */
-$('keep').onclick=async()=>{const name='tra-da-nha-gem.jpg',msg=k=>$('hint').textContent=t(k);
+  cv.toBlob(b=>{if(!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=new Image();i.src=url;i.alt=t('a').out;$('out').replaceChildren(i);tone(1800,.05,.12,'square');view(true);const fr=new FileReader();fr.onload=()=>i.src=fr.result;fr.readAsDataURL(b)},'image/jpeg',.92)};
+/* iPhone: the share sheet has "Save Image". Android: its share sheet has no save, so download. Browsers inside
+   Facebook, Instagram, Threads, Zalo... drop downloads without a word: ask for press and hold */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,INAPP=/FBAN|FBAV|FB_IAB|Instagram|Barcelona|Zalo|Messenger|TikTok|musical_ly|Line\/|; wv\)/i.test(UA)||IOS&&!/Safari\//.test(UA);
+$('keep').onclick=async()=>{const name='tra-da-nha-gem.jpg',msg=k=>{const h=$('hint');h.textContent=t(k);h.classList.remove('hi');void h.offsetWidth;h.classList.add('hi');h.scrollIntoView({block:'nearest'})};
   try{
     if(window.claude&&claude.use){const d=await dl;if(!d)return msg('nosave');await d.save({filename:name,data:blob});return msg('saved')}
     const f=new File([blob],name,{type:'image/jpeg'});
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
-    if(/FBAN|FBAV|Instagram|Zalo|Messenger/i.test(navigator.userAgent))return msg('nosave');
+    if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){msg('ios');await navigator.share({files:[f]});return}
+    if(INAPP||IOS)return msg('nosave');
     const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();msg('saved')
   }catch(e){if(e&&e.name!=='AbortError')msg('nosave')}};
 
@@ -487,7 +494,7 @@ const SP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 function lang(){document.documentElement.lang=L;document.title=t('title');document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));for(const[k,v]of Object.entries(t('a')))$(k)&&$(k).setAttribute('aria-label',v);$('lang').textContent=L==='vi'?'EN':'VI';show();if(!pourer)set(mode);snd()}
 function snd(){$('snd').innerHTML=SP+(on?'<path d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';$('snd').setAttribute('aria-pressed',on)}
 $('lang').onclick=()=>{L=L==='vi'?'en':'vi';try{localStorage.setItem(KEY,L)}catch(e){}lang()};
-$('snd').onclick=()=>{on=!on;try{localStorage.setItem('gem-trada-am',on?1:0)}catch(e){}if(on){audio();pluck(392);pluck(523,.12)}else{water(false);ac&&ac.suspend()}snd()};
+$('snd').onclick=()=>{on=!on;try{localStorage.setItem('gem-trada-am',on?1:0)}catch(e){}if(on){audio();music()}else{water(false);mu&&mu.pause();ac&&ac.suspend()}snd()};
 function fit(){const r=$('scene').getBoundingClientRect(),k=Math.min(r.width/600,r.height/640,1.35);$('stage').style.transform=`scale(${k})`;
   const b=$('bg'),s=740/1024*k;b.style.width=2686*s+'px';b.style.marginLeft=-1190*s+'px';b.style.height=740*k+'px'}
 const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();lang();begin();
