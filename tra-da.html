@@ -110,7 +110,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
     <div class="sway" style="left:505px;top:120px;width:58px;animation-delay:-2s"><img src="images/studio/vn/vn-03.webp" alt=""></div>
     <div style="left:0;top:452px;width:148px"><img src="images/studio/vn/vn-21.webp" alt=""></div>
     <div style="left:474px;top:452px;width:136px"><img src="images/studio/vn/vn-19.webp" alt=""></div>
-    <div style="left:46px;top:566px;width:176px"><img src="images/studio/trada/ghe-vai.webp" alt=""></div>
+    <div style="left:52px;top:512px;width:158px"><img src="images/studio/vn/vn-41.webp" alt=""></div>
     <button class="hit" id="ba" style="left:34px;top:386px;width:212px"><img src="images/studio/trada/ba-vui.webp" alt=""></button>
     <div id="note" style="left:36px;top:560px;width:196px"><img src="images/studio/ui/giay-ngang.webp" alt=""><span id="notet"></span></div>
     <div class="guest" id="guest2" style="left:150px;top:262px;width:178px"><img src="images/studio/trada/k2a.webp" alt=""></div>
@@ -128,7 +128,6 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
     <div id="stream" style="left:339px;top:440px;height:130px"></div>
     <button class="hit" id="kettle" style="left:184px;top:462px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
     <button class="hit" id="jug" style="left:384px;top:446px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
-    <div style="left:246px;top:606px;width:146px;pointer-events:none"><img src="images/studio/trada/ghe-vai.webp" alt=""></div>
     <button class="hit" id="udon" data-u="ud-vay" style="left:452px;top:598px;width:138px"><img src="images/studio/udon/ud-vay.webp" alt=""></button>
   </div>
   <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 -22 64 110" width="37" height="64" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
@@ -515,7 +514,7 @@ $('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa
 
 /* souvenir photo: drawn on this device only */
 const cv=$('cv'),cx=cv.getContext('2d'),I={},PH=[90,232,900,760];let photo=null,z=1,ox=0,oy=0,ch=1,url='';
-const src={nen:'ui/giay-nen',pho:'bg/ngoai',lan:'vn/vn-01',den:'vn/vn-03',dao:'vn/vn-21',quat:'vn/vn-19',ban:'nha/nha-16',am:'vn/vn-30',ud:'udon/ud-vay',ba:'trada/ba-vui',p1:'trada/k1a',p2:'trada/k2a',p3:'trada/k3a',p4:'trada/k4a',p5:'trada/k5a',p6:'trada/k6a',ghe:'trada/ghe-vai'};
+const src={nen:'ui/giay-nen',pho:'bg/ngoai',lan:'vn/vn-01',den:'vn/vn-03',dao:'vn/vn-21',quat:'vn/vn-19',ban:'nha/nha-16',am:'vn/vn-30',ud:'udon/ud-vay',ba:'trada/ba-vui',p1:'trada/k1a',p2:'trada/k2a',p3:'trada/k3a',p4:'trada/k4a',p5:'trada/k5a',p6:'trada/k6a',ghe:'vn/vn-41'};
 let ready;const load=()=>ready=ready||Promise.all([...Object.entries(src).map(([k,s])=>[k,'images/studio/'+s+'.webp']),['logo','images/logo/gem_logo_full.png']].map(([k,s])=>new Promise(r=>{const i=new Image();i.onload=()=>{I[k]=i;r()};i.onerror=r;i.src=s})).concat(document.fonts?document.fonts.load('800 60px Nunito'):[]));
 const put=(k,x,y,w,flip)=>{const i=I[k];if(!i)return;const h=w*i.height/i.width;cx.save();cx.translate(x,y-h);if(flip){cx.translate(w,0);cx.scale(-1,1)}cx.drawImage(i,0,0,w,h);cx.restore()};
 function glass(x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);const p=new Path2D('M4 5 L60 5 L53 82 Q32 89 11 82Z');cx.fillStyle='rgba(238,245,238,.8)';cx.fill(p);cx.save();cx.clip(p);const g=cx.createLinearGradient(0,0,64,0);g.addColorStop(0,'#c98a22');g.addColorStop(.45,'#eebc55');g.addColorStop(1,'#c58322');cx.fillStyle=g;cx.fillRect(0,24,64,70);cx.fillStyle='#f6d483';cx.beginPath();cx.ellipse(32,24,27,4,0,0,7);cx.fill();cx.fillStyle='rgba(253,248,234,.75)';cx.fillRect(14,20,14,13);cx.fillRect(34,22,14,13);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=2.4;cx.stroke(new Path2D('M17 14 L21 76M26 13 L27 80M37 13 L36 80M47 14 L43 76'));cx.restore();cx.strokeStyle='#7a5a3a';cx.lineWidth=2.4;cx.stroke(p);cx.beginPath();cx.ellipse(32,5,28,4,0,0,7);cx.stroke();cx.restore()}
@@ -529,7 +528,7 @@ function draw(){
   cx.restore();
   cx.strokeStyle='#b4342c';cx.lineWidth=5;cx.setLineDash([20,13]);cx.strokeRect(x-11,y-11,w+22,h+22);cx.setLineDash([]);
   put('lan',22,322,176);put('den',940,330,100);
-  put('dao',-30,1150,230);put('ghe',52,1240,236);put('ba',34,1240,290);put('ban',290,1240,360);put('am',330,1070,132,true);glass(486,986,1.2);put('ud',786,1236,270);
+  put('dao',-30,1150,230);put('ghe',60,1236,214);put('ba',34,1240,290);put('ban',290,1240,360);put('am',330,1070,132,true);glass(486,986,1.2);put('ud',786,1236,270);
   const H=score?'c4':'c1';cx.textAlign='center';cx.fillStyle='#3D4A2E';let f=68;do{cx.font=`800 ${f}px Nunito, sans-serif`;f-=2}while(cx.measureText(t(H)).width>740);cx.fillText(t(H),540,126);
   cx.font='600 29px "Be Vietnam Pro", sans-serif';cx.fillStyle='#8a4b22';cx.fillText(t('c2'),540,176);
   if(I.logo)cx.drawImage(I.logo,64,1240,82,82*I.logo.height/I.logo.width);
