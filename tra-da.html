@@ -39,8 +39,8 @@ header h1{font-size:18px;line-height:1.15}
 .sway{transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 #kettle{transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 60%}
-#kettle.pour{transform:translate(48px,-64px) rotate(34deg)}
-#kettle{z-index:3}#jug{z-index:2;transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 50%}#jug.pour{z-index:4;transform:translate(-32px,-40px) rotate(-52deg)}
+#kettle.pour{transform:translate(50px,-104px) rotate(34deg)}
+#kettle{z-index:3}#jug{z-index:2;transition:transform .45s cubic-bezier(.4,.1,.3,1);transform-origin:50% 50%}#jug.pour{z-index:4;transform:translate(-28px,-86px) rotate(-52deg)}
 #stream{z-index:6;width:6px;background:#8a4a1a;border-radius:3px;opacity:0;transition:opacity .12s}
 #stream.on{opacity:.92}
 #ba{transition:opacity .45s,transform .45s;transform-origin:50% 100%}.away #ba{opacity:0;transform:translateX(-170px);pointer-events:none}
@@ -84,6 +84,7 @@ dialog::backdrop{background:#2b2416b0}
 #out img{display:block;max-width:100%;max-height:52dvh;margin:auto;border-radius:8px;-webkit-touch-callout:default;user-select:auto}#keep[hidden]{display:none}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}.lk a{text-decoration:none}#md h3{font:800 17px Nunito,sans-serif;margin:18px 0 8px}.so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.so a{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:#fffaf0;color:var(--ink);font-size:14px;text-decoration:none}.so a:hover{background:#fff}.so svg{width:24px;height:24px}
 #wd label{display:block;font-weight:600;font-size:15px;margin-top:8px}#wd textarea,#wnm{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #a98a5c;border-radius:12px;background:#fffaf0;color:var(--ink);font:16px/1.4 'Be Vietnam Pro',sans-serif;resize:none}
 #website{position:absolute;left:-9999px}#wd .btn{width:100%;margin-top:8px}#wa[hidden]{display:none}#wd .sm{font-size:13.5px;margin:8px 0 0}#wm{font-weight:600;color:#8a3a1c!important;min-height:0}#wm:empty{display:none}
 #wd h3{font:800 17px Nunito,sans-serif;margin:18px 0 6px}#wu{list-style:none;margin:0;padding:0;display:grid;gap:8px}#wu li{background:#fffaf0;border:1.5px dashed #c9a873;border-radius:10px;padding:9px 12px;font-size:15px;overflow-wrap:anywhere}#wu small{display:block;color:var(--body);margin-top:2px}
@@ -94,6 +95,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
 <body>
 <header>
   <a href="index.html"><img src="images/logo/gem_logo_icon_120.png" width="40" height="40" alt="Gem Chạm Sắc"><h1 data-t="title">Quán trà đá nhà Gem</h1></a>
+  <button class="ic" id="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="ic" id="snd" aria-pressed="true"></button>
   <button class="ic" id="lang">EN</button>
 </header>
@@ -110,19 +112,19 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
     <div id="note" style="left:36px;top:560px;width:196px"><img src="images/studio/ui/giay-ngang.webp" alt=""><span id="notet"></span></div>
     <div class="guest" id="guest2" style="left:150px;top:262px;width:178px"><img src="images/studio/trada/k2a.webp" alt=""></div>
     <div class="guest" id="guest" style="left:288px;top:268px;width:178px"><img src="images/studio/trada/k1a.webp" alt=""></div>
-    <div style="left:176px;top:520px;width:330px"><img src="images/studio/nha/nha-16.webp" alt=""></div>
-    <button class="hit" id="basket" style="left:452px;top:488px;width:60px"><img src="images/studio/vn/vn-29.webp" alt=""></button>
-    <div id="puddle" style="left:270px;top:616px;width:142px;height:22px;border-radius:50%;background:#d9a441"></div>
-    <button class="hit" id="ice" style="left:400px;top:572px;width:88px;height:56px"><svg viewBox="0 0 88 56" width="88" height="56" style="overflow:visible"><g fill="#f4fbfb" stroke="#8fb0b4" stroke-width="2" stroke-linejoin="round"><rect x="16" y="3" width="19" height="18" rx="4" transform="rotate(-10 25 12)"/><rect x="50" y="2" width="19" height="18" rx="4" transform="rotate(13 60 11)"/><rect x="33" y="-7" width="20" height="19" rx="4" transform="rotate(5 43 2)"/></g><path d="M4 15 Q44 27 84 15 L74 48 Q44 58 14 48Z" fill="#f7f0e2" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 19 Q44 31 83 19" fill="none" stroke="#3f6b94" stroke-width="3"/></svg></button>
-    <button class="hit" id="glass" style="left:298px;top:516px;width:84px;height:116px;z-index:5">
+    <div style="left:158px;top:512px;width:372px"><img src="images/studio/nha/nha-16.webp" alt=""></div>
+    <button class="hit" id="basket" style="left:460px;top:497px;width:60px"><img src="images/studio/vn/vn-29.webp" alt=""></button>
+    <div id="puddle" style="left:276px;top:590px;width:134px;height:20px;border-radius:50%;background:#d9a441"></div>
+    <button class="hit" id="ice" style="left:392px;top:544px;width:76px;height:48px"><svg viewBox="0 0 88 56" width="76" height="48" style="overflow:visible"><g fill="#f4fbfb" stroke="#8fb0b4" stroke-width="2" stroke-linejoin="round"><rect x="16" y="3" width="19" height="18" rx="4" transform="rotate(-10 25 12)"/><rect x="50" y="2" width="19" height="18" rx="4" transform="rotate(13 60 11)"/><rect x="33" y="-7" width="20" height="19" rx="4" transform="rotate(5 43 2)"/></g><path d="M4 15 Q44 27 84 15 L74 48 Q44 58 14 48Z" fill="#f7f0e2" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 19 Q44 31 83 19" fill="none" stroke="#3f6b94" stroke-width="3"/></svg></button>
+    <button class="hit" id="glass" style="left:300px;top:488px;width:84px;height:116px;z-index:5">
       <svg viewBox="0 0 64 88" width="84" height="116" style="overflow:visible"><defs><clipPath id="gc"><path d="M5 6 L59 6 L52 81 Q32 87 12 81Z"/></clipPath></defs>
         <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="#eef5ee" fill-opacity=".62"/>
         <g clip-path="url(#gc)"><rect id="liq" x="0" width="64" height="90"/><ellipse id="top" cx="32" rx="27" ry="4"/><g id="cubes" fill="#fdfaf0" fill-opacity=".74" stroke="#fff" stroke-width="1.2"></g></g>
         <path d="M17 14 L21 76M47 14 L43 76" stroke="#fff" stroke-width="2.6" opacity=".5"/>
         <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="32" cy="5" rx="28" ry="4" fill="none" stroke="#7a5a3a" stroke-width="2.2"/></svg></button>
-    <div id="stream" style="left:337px;top:466px;height:130px"></div>
-    <button class="hit" id="kettle" style="left:184px;top:450px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
-    <button class="hit" id="jug" style="left:380px;top:462px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
+    <div id="stream" style="left:339px;top:440px;height:130px"></div>
+    <button class="hit" id="kettle" style="left:184px;top:462px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
+    <button class="hit" id="jug" style="left:380px;top:466px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
     <button class="hit" id="udon" data-u="ud-vay" style="left:452px;top:598px;width:138px"><img src="images/studio/udon/ud-vay.webp" alt=""></button>
   </div>
   <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 0 64 88" width="40" height="55" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
@@ -137,6 +139,16 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
   <div id="edit"><div id="zoomrow" hidden><label for="zoom" data-t="zoom"></label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
     <div class="row"><div style="display:grid"><input type="file" id="file" accept="image/*"><label class="btn" for="file" data-t="pick"></label></div><button class="btn" id="who" data-t="who"></button></div></div>
   <div style="margin-top:10px;display:grid;gap:9px"><button class="btn main" id="keep" hidden></button><button class="btn main" id="save"></button></div>
+</div></dialog>
+<dialog id="md" aria-labelledby="mh"><div class="dl">
+  <div><h2 id="mh" data-t="mh"></h2><button class="ic" id="mx"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <nav class="lk"><a class="btn" href="index.html" data-t="l1"></a><a class="btn" href="san-pham.html?src=trada" data-t="l2"></a><a class="btn" href="studio.html?src=trada" data-t="l3"></a><a class="btn" href="workshop.html" data-t="l4"></a><a class="btn" href="cau-chuyen.html" data-t="l5"></a><a class="btn" href="ghe-tham.html" data-t="l6"></a></nav>
+  <h3 data-t="ms"></h3><nav class="so">
+            <a href="https://web.facebook.com/gemchamsac" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>Facebook</a>
+            <a href="https://www.instagram.com/gemchamsac_studio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4a4 4 0 11-8 0 4 4 0 018 0zM17.5 6.5h.01"/></svg>Instagram</a>
+            <a href="https://www.threads.com/@gemchamsac_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.166 1.43 1.781 3.631 2.695 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.74-1.755-.503-.582-1.279-.878-2.309-.88h-.029c-.826 0-1.951.227-2.674 1.302L9.587 7.45c.97-1.435 2.547-2.225 4.476-2.225h.039c3.227.02 5.149 2.007 5.34 5.484.11.046.217.094.322.144 1.484.7 2.572 1.756 3.144 3.055.797 1.81.871 4.756-1.527 7.11-1.835 1.8-4.064 2.612-7.208 2.634Z"/></svg>Threads</a>
+            <a href="https://www.youtube.com/channel/UCupMv7SO3-XLMTfST1RufHw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>YouTube</a>
+          <a href="https://zalo.me/84824964996" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>Zalo</a></nav>
 </div></dialog>
 <dialog id="wd" aria-labelledby="wh"><form class="dl" novalidate>
   <div><h2 id="wh" data-t="wh"></h2><button class="ic" id="wx" type="button"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -154,7 +166,8 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
 {
 const $=i=>document.getElementById(i),KEY='gem-lang';
 const T={vi:{
- title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',napnote:'Bà ngủ trưa.<br>Tự rót, tự trả nhé',shutnote:'Quán nghỉ rồi.<br>Mai ghé nhé',studio:'Dạo Studio 2D của Gem',
+ title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',mh:'Ghé thăm Gem',ms:'Theo dõi Gem',l1:'Trang chủ',l2:'Sản phẩm',l3:'Studio 2D',l4:'Workshop',l5:'Câu chuyện Gem',l6:'Địa chỉ, giờ mở cửa',
+ napnote:'Bà ngủ trưa.<br>Tự rót, tự trả nhé',shutnote:'Quán nghỉ rồi.<br>Mai ghé nhé',studio:'Dạo Studio 2D của Gem',
  nap:'12 giờ đến 1 giờ trưa bà chợp mắt. Khách tự rót, tự uống, tự trả tiền nhé.',napz:['Tiền rơi keng một tiếng. Trong nhà bà trở mình, ngủ tiếp.','Udon gật đầu cảm ơn. Bà vẫn đang ngáy.'],napmad:'Ba lần rồi đấy nhé! Bà nằm trong này nghe hết.',shut:'Quán đóng từ 10 giờ tối, 6 giờ sáng mở lại. Hẹn mai ghé uống trà nhé.',shutz:'Udon ngủ rồi. Mai nhé.',eve:'Đêm nay bà thức bán xuyên giao thừa. Ít trà hay nhiều trà nào?',
  ny:'Sang năm mới rồi! Bà chúc mừng năm mới.',ny2:'Vào làm cốc trà lấy may. Ít trà hay nhiều trà nào?',
  wish2:'Gửi lời chúc',wh:'Gửi lời chúc bà',wp:'Viết vài dòng chúc bà, hoặc chúc người ghé quán sau bạn.',wl:'Lời chúc của bạn',wn:'Tên (không bắt buộc)',wsend:'Gửi bà',wsending:'Đang gửi…',wnote:'Lời chúc hiện công khai ngay trên quán, nên đừng ghi số điện thoại hay địa chỉ nhé.',
@@ -172,7 +185,9 @@ const T={vi:{
  noice:'Trà đá mà chưa có đá à?',low:'Hơi vơi, thêm chút nữa đi.',weak:'Trà hay nước lọc đấy? Cho thêm trà với.',strong:'Đậm quá, cho thêm nước nhé.',full:'Đầy cốc rồi, không thêm được nữa.',
  spill:['Tràn rồi! Udon lùi lại một bước.','Lại tràn. Udon nhìn bạn, rồi nhìn ra cửa ngóng bà.'],waste:['Đổ đi cũng phí. Udon thở dài.','Lại đổ. Udon ngóng ra cửa xem bà về chưa.'],
  scold:'Ba lần rồi đấy! Trà chứ có phải nước lã đâu mà đổ đi. Để đấy bà pha.',there:'Đấy, thế này này. Bà lại đi đây.',
- sips:['Mát.','Chát nhẹ, rồi ngọt ở cổ.','Hết cốc rồi. Giờ bỏ tiền vào giỏ.'],
+ s0:['Mát lịm. Nhạt mà dễ uống.','Thoang thoảng mùi trà thôi, uống như uống nước.','Hết cốc rồi. Giờ bỏ tiền vào giỏ.'],
+ s1:['Mát.','Chát nhẹ, rồi ngọt ở cổ.','Hết cốc rồi. Giờ bỏ tiền vào giỏ.'],
+ s2:['Úi, chát! Tỉnh cả người.','Đậm thật. Chát xong mới thấy ngọt.','Hết cốc rồi, tim đập hơi nhanh. Giờ bỏ tiền vào giỏ.'],
  ret:['Bà về rồi đây. Ngó cái giỏ là biết khách nhà mình tử tế.','Bà về rồi. Quán vắng chủ mà đâu vẫn vào đấy, quý thật.'],
  wish:['Chúc năm mới thong thả, đủ trà, đủ bạn.','Chúc năm mới đồ hỏng ít, đồ sửa được nhiều.','Chúc năm mới khỏe mạnh, có người ngồi uống trà cùng.','Chúc năm mới làm gì cũng vừa tay.','Chúc năm mới cửa nhà ấm, ấm trà đầy.'],
  tip:['Ly này bà dùng mấy năm rồi. Rửa sạch là lại như mới.','Bã trà bà ủ gốc cây. Vứt đi phí.','Ra đường nhớ cầm chai nước. Hết thì ghé đây bà rót đầy cho.','Túi vải bà vắt sẵn ở xe, khỏi phải xin túi nilon.','Áo sứt chỉ thì khâu lại. Một loáng là xong.','Quần áo cũ cắt ra làm khăn lau bàn, tốt chán.','Tết mua vừa đủ ăn thôi. Đầy tủ rồi lại đổ đi.','Giấy gói quà gỡ nhẹ tay, sang năm gói tiếp.','Vỏ quýt phơi khô, để trong nhà thơm lắm.','Lạt buộc bánh chưng bà giữ lại, buộc rau tiện lắm.'],
@@ -181,7 +196,9 @@ const T={vi:{
  g:['Cô áo hoa','Anh đeo kính','Bác mũ nồi','Bé hai búi tóc','Chị khăn đỏ','Chú chạy xe'],
  o0:['Cho cốc trà đá, ít trà thôi.','Pha nhạt nhạt cho dễ uống nhé.','Ít trà thôi, tối còn ngủ.'],o1:['Cho cốc trà đá, vừa vừa thôi.','Không đậm không nhạt, vừa miệng là được.','Pha vừa vừa nhé.'],o2:['Nhiều trà vào nhé, cho tỉnh.','Pha đậm vào, uống mới đã.','Cho cốc thật đậm.'],
  flask:'Mình mang bình đây, pha xong đổ vào bình giúp nhé.',ask2go:'Đang vội, cho ly nhựa mang về được không?',sit:'Ừ thì ngồi. Cũng có vội lắm đâu.',
- thx:['Đúng ý rồi. Tiền đây nhé.','Mát quá! Gửi tiền này.','Pha khéo thế. Mai lại ghé.'],bye:'Đợi lâu quá, thôi để khi khác nhé.',
+ t0:['Nhạt đúng ý rồi. Tiền đây nhé.','Thanh thanh, dễ uống. Gửi tiền này.','Thế này tối mới ngủ được. Mai lại ghé.'],
+ t1:['Vừa miệng quá. Tiền đây nhé.','Chát một tí, ngọt một tí. Gửi tiền này.','Không đậm không nhạt, khéo thế. Mai lại ghé.'],
+ t2:['Khà! Đậm thế mới đã. Tiền đây nhé.','Chát tê đầu lưỡi, tỉnh hẳn. Gửi tiền này.','Cốc này thức xuyên giao thừa được. Mai lại ghé.'],bye:'Đợi lâu quá, thôi để khi khác nhé.',
  chat:[
   [[0,'COP32 năm 2027 họp ở Ethiopia đấy.'],[1,'Không, COP32 họp ở châu Phi chứ.'],[0,'Ethiopia! Báo đăng rành rành.'],[1,'Châu Phi! Tôi nhớ như in.']],
   [[0,'Việt Nam cam kết Net Zero năm 2050.'],[1,'Sai rồi, cam kết ở Glasgow.'],[0,'Tôi hỏi năm nào cơ mà?'],[1,'Bác có hỏi đâu, bác đang cãi.']],
@@ -197,9 +214,10 @@ const T={vi:{
  e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Mai lại ra trông hộ bà nhé.',
  ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Đã lưu. Tìm trong Ảnh hoặc mục Tải về nhé.',nosave:'Trình duyệt này không cho lưu bằng nút. Nhấn giữ vào ảnh rồi chọn Lưu ảnh, hoặc chụp màn hình.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
  c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w)=>`Phục vụ ${n}/6 khách, phí ${w} lần`,
- a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
+ a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',mx:'Đóng',menu:'Trang khác và mạng xã hội của Gem',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
 en:{
- title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',napnote:'Napping.<br>Pour and pay yourself',shutnote:'Closed.<br>See you tomorrow',studio:"Visit Gem's Studio 2D",
+ title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ms:'Follow Gem',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
+ napnote:'Napping.<br>Pour and pay yourself',shutnote:'Closed.<br>See you tomorrow',studio:"Visit Gem's Studio 2D",
  nap:'I nap from 12 to 1. Pour your own, drink up, and pay the basket.',napz:['The coins clink. Indoors she turns over and sleeps on.','Udon nods his thanks. She is still snoring.'],napmad:'That is three times! I can hear you from in here.',shut:'We close at 10 pm and open at 6 am. Come by for tea tomorrow.',shutz:'Udon is asleep. Tomorrow.',eve:'I am up all night for New Year. Light or strong?',
  ny:'It is the new year! Happy New Year from me.',ny2:'Have a glass for luck. Light or strong?',
  wish2:'Send a wish',wh:'Send her a wish',wp:'A few lines for the tea lady, or for whoever stops by next.',wl:'Your wish',wn:'Name (optional)',wsend:'Send',wsending:'Sending…',wnote:'Wishes appear publicly right away, so leave out phone numbers and addresses.',
@@ -215,7 +233,9 @@ en:{
  noice:'Iced tea with no ice?',low:'A bit short. Top it up, please.',weak:'Is this tea or water? More tea, please.',strong:'Too strong. A little more water, please.',full:'The glass is full.',
  spill:['It spilled! Udon steps back.','Spilled again. Udon looks at you, then at the door.'],waste:['Pouring it away is a waste too. Udon sighs.','Poured away again. Udon looks out for the tea lady.'],
  scold:'That is three times! This is tea, not tap water. Leave it, I will do it.',there:'There, like this. Off I go again.',
- sips:['Cool.','A little bitter, then sweet.','All gone. Now, money in the basket.'],ret:['I am back. One look at the basket and I know my customers are good people.','Back now. Nobody minding the stall and all is well. Lovely.'],
+ s0:['Cool and light. Easy to drink.','Just a hint of tea. Goes down like water.','All gone. Now, money in the basket.'],
+ s1:['Cool.','A little bitter, then sweet.','All gone. Now, money in the basket.'],
+ s2:['Whoa, bitter! I am wide awake.','Strong stuff. The sweetness comes after.','All gone, and my heart is racing. Now, money in the basket.'],ret:['I am back. One look at the basket and I know my customers are good people.','Back now. Nobody minding the stall and all is well. Lovely.'],
  wish:['An unhurried new year, with enough tea and enough friends.','May less break this year, and more be mended.','Good health, and someone to drink tea with.','May everything fit your hands this year.','A warm home and a full kettle.'],
  tip:['I have used this glass for years. Wash it and it is new again.','Tea leaves go to my plants. A waste to throw them out.','Carry a bottle. When it is empty, stop here and I will fill it.','I keep a cloth bag on the bike, so no plastic ones.','A loose seam? Sew it. It takes no time.','Old clothes make fine table cloths once you cut them up.','Buy just enough for Tết. A full fridge ends in the bin.','Unwrap gifts gently and use the paper next year.','Dry your tangerine peel. It makes the house smell lovely.','I keep the bamboo ties from bánh chưng for bundling greens.'],
  no:['No plastic cups here. Sit and drink first, what is the hurry?','To go? Bring your own flask and I will fill it.','Iced tea is for sitting. Take it away and you lose half of it.'],noaway:'Only glasses here, to drink on the spot. Brought a flask? Fill it.',
@@ -223,7 +243,9 @@ en:{
  g:['Lady in florals','Man with glasses','Uncle in a beret','Girl with two buns','Lady in a red scarf','Delivery rider'],
  o0:['One iced tea, light please.','Make it weak, easy to drink.','Not much tea, I want to sleep tonight.'],o1:['One iced tea, medium.','Not strong, not weak, just right.','Somewhere in the middle, please.'],o2:['Plenty of tea, to wake me up.','Make it strong.','A really strong one, please.'],
  flask:'I brought my flask, pour it in when it is ready.',ask2go:'I am in a hurry. A plastic cup to go?',sit:'All right, I will sit. No real hurry.',
- thx:['Just how I like it. Here you go.','So cool! Here is the money.','Nicely made. I will be back.'],bye:'Too long a wait. Another time.',
+ t0:['Nice and light. Here you go.','Gentle, easy to drink. Here is the money.','I will sleep well after this one. See you tomorrow.'],
+ t1:['Just right. Here you go.','A bit bitter, a bit sweet. Here is the money.','Neither strong nor weak. Nicely made, I will be back.'],
+ t2:['Ahh! Now that is tea. Here you go.','My tongue is tingling and I am awake. Here is the money.','This will keep me up all night. See you tomorrow.'],bye:'Too long a wait. Another time.',
  chat:[
   [[0,'COP32 in 2027 is in Ethiopia.'],[1,'No, COP32 is in Africa.'],[0,'Ethiopia! It was in the papers.'],[1,'Africa! I remember it clearly.']],
   [[0,'Vietnam pledged net zero by 2050.'],[1,'Wrong. It was pledged in Glasgow.'],[0,'I was talking about the year!'],[1,'You were not talking, you were arguing.']],
@@ -238,7 +260,7 @@ en:{
  e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'Come and help me again tomorrow.',
  ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Saved. Look in Photos or Downloads.',nosave:'This browser will not save from a button. Press and hold the photo and choose Save, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
  c1:'I sat for sidewalk iced tea',c2:"New Year 2027 · Gem's iced tea stall",c3:'Drunk on the spot, no plastic cups',c4:'I minded the tea stall',c5:(n,w)=>`${n} of 6 customers served, wasted ${w} times`,
- a:{glass:'Glass of tea',kettle:'Tea kettle',jug:'Water jug',ice:'Ice',basket:'Money basket',udon:'Pat Udon',ba:'Talk to the tea lady',x:'Close',wx:'Close',snd:'Sound',lang:'Chuyển sang tiếng Việt',cv:'Photo preview',out:'Your souvenir photo',want:'The tea colour they want'}}};
+ a:{glass:'Glass of tea',kettle:'Tea kettle',jug:'Water jug',ice:'Ice',basket:'Money basket',udon:'Pat Udon',ba:'Talk to the tea lady',x:'Close',wx:'Close',mx:'Close',menu:'Other pages and social media',snd:'Sound',lang:'Chuyển sang tiếng Việt',cv:'Photo preview',out:'Your souvenir photo',want:'The tea colour they want'}}};
 let L='vi';try{if(localStorage.getItem(KEY)==='en')L='en'}catch(e){}
 const t=k=>T[L][k],bags={};
 const pick=k=>{const a=t(k);let b=bags[k];if(!b||!b.length){b=a.map((_,i)=>i).sort(()=>Math.random()-.5);bags[k]=b}return[k,b.pop()]};
@@ -279,7 +301,7 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 function paint(){
   const v=Math.min(1,level()),y=82-v*72,c=col(str());$('liq').setAttribute('y',v?y:99);$('liq').setAttribute('fill',c);$('top').setAttribute('cy',v?y:99);$('top').setAttribute('fill',c);$('top').style.filter='brightness(1.14)';
   $('cubes').innerHTML=Array.from({length:n},(_,i)=>{const x=[13,34,23,40,10,30][i%6],q=Math.min(66,y-5+(i>1?13+(i>>1)*4:0));return`<rect x="${x}" y="${v?q:66}" width="14" height="13" rx="3" transform="rotate(${[-12,14,6,-9,16,-5][i%6]} ${x+7} ${q+6})"/>`}).join('');
-  $('stream').style.height=Math.max(16,516+y*1.318-466)+'px'}
+  $('stream').style.height=Math.max(16,488+y*1.318-440)+'px'}
 /* Hanoi time, wherever the visitor is: nap 12:00-13:00, shut 22:00-06:00.
    EVE = nights the stall stays open. To try one: #trua, #dem, #mo in the address. */
 const EVE=[['2026-12-31T22:00+07:00','2027-01-01T06:00+07:00']];
@@ -332,7 +354,7 @@ async function scold(){bad=0;const id=run;if(!shift&&hour()==='nap'){set('busy')
 async function baMix(i){set('busy');clear();await mixFor(i);full=level();owe=true;cups++;say('ba',cups%2?'give':pick('tip'));set('drink')}
 function selfMix(){clear();say('gem','how');set('mix')}
 function drinkOwn(){if(pourer)return;if(level()<.35){say('ud','low');return}if(!n){say('ud','noice');return}full=level();owe=true;cups++;bad=0;clink();say('ud',['own',str()<.38?0:str()>.62?2:1]);set('drink')}
-let sp=0;function sip(){if(mode!=='drink')return;sp++;const k=(3-sp)/(4-sp);a*=k;w*=k;n=sp>=3?0:Math.max(1,n-1);if(sp>=3)clear();else paint();S.slurp();say('me',['sips',sp-1]);if(sp>=3){sp=0;set('owe')}}
+let sp=0;function sip(){if(mode!=='drink')return;const v=str(),kind=v<.38?'s0':v>.62?'s2':'s1';sp++;const k=(3-sp)/(4-sp);a*=k;w*=k;n=sp>=3?0:Math.max(1,n-1);if(sp>=3)clear();else paint();S.slurp();say('me',[kind,sp-1]);if(sp>=3){sp=0;set('owe')}}
 async function pay(){if(!owe||mode!=='owe'){if(mode==='ask'||mode==='away'||mode==='nap')say(voice(),'paidno');else if(mode==='drink')say(voice(),'first');return}
   owe=false;set('busy');cash();await W8(800);S.coin();
   const h=hour();
@@ -352,13 +374,13 @@ async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in
   if(g.k===5){say([5],'ask2go');set('togoq')}else order()}
 function order(x){const g=shift.g,p=g.k===4?[g.o,'flask']:x?[x,g.o]:shift.i?[g.o]:[g.o,'how'];say([g.k],...p);set('mix');tick(run)}
 function seat(){order('sit')}
-function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open)g.left-=Math.min(100,now-p)/1000;p=now;
+function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open&&!$('md').open)g.left-=Math.min(100,now-p)/1000;p=now;
   $('time').firstElementChild.style.transform=`scaleX(${Math.max(0,g.left/g.max)})`;$('time').firstElementChild.style.background=g.left<g.max*.3?'#b4342c':'';
   if(g.left<=0&&mode==='mix'){g.done=1;if(pourer)stop(pourer);guest(1);say([g.k],'bye');set('busy');setTimeout(()=>id===run&&next(id),1500);return}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function serve(){if(mode!=='mix'||pourer)return;const g=shift.g,v=str(),d=v-CUT[g.cut];
   const no=k=>{guest(1);say([g.k],k);S.huh()};
   if(!a&&!w)return no('low');if(Math.abs(d)>TOL)return no(d<0?'weak':'strong');if(!n)return no('noice');if(level()<.7)return no('low');
-  g.done=1;shift.ok++;bad=0;guest(0);say([g.k],pick('thx'));set('busy');cash();const id=run;setTimeout(S.coin,750);setTimeout(()=>{if(id===run)shift.talk.includes(shift.i)?chat(id):next(id)},1500)}
+  g.done=1;shift.ok++;bad=0;guest(0);say([g.k],pick('t'+g.cut));set('busy');cash();const id=run;setTimeout(S.coin,750);setTimeout(()=>{if(id===run)shift.talk.includes(shift.i)?chat(id):next(id)},1500)}
 /* two customers argue about green living while the player listens */
 let ch2=null;
 async function chat(id){const k=shift.g.k,o=[0,1,2,3,4,5].filter(x=>x!==k),b=o[Math.floor(Math.random()*o.length)];ch2={c:pick('chat')[1],n:-1,k,b,id};
@@ -392,7 +414,7 @@ async function wishSend(appeal){const x=$('wb').value.trim(),nm=$('wnm').value.t
   $('ws').disabled=true;wmsg('wsending');
   try{const d=await loadDB(),q=await d.postWish(x,nm,appeal);if(q&&q.ok){try{localStorage.setItem('gem-note-at',Date.now())}catch(e){}$('wb').value='';wmsg(q.live?'wok':'wokp');S.coin();wishList()}else{const k=q&&q.error;wmsg(k==='busy'?'wbusy':k==='spam'?'wspam':k==='rude'?'wrude':k==='bad_input'?'wbad':'wfail');$('wa').hidden=k!=='rude'}}catch(e){db=null;wmsg('wfail')}
   $('ws').disabled=false}
-$('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa').onclick=()=>wishSend(true);$('wx').onclick=()=>$('wd').close();
+$('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa').onclick=()=>wishSend(true);$('menu').onclick=()=>$('md').showModal();$('mx').onclick=()=>$('md').close();$('wx').onclick=()=>$('wd').close();
 
 /* souvenir photo: drawn on this device only */
 const cv=$('cv'),cx=cv.getContext('2d'),I={},PH=[90,232,900,760];let photo=null,z=1,ox=0,oy=0,ch=1,url='';
