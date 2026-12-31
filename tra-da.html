@@ -110,7 +110,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
     <div class="sway" style="left:505px;top:120px;width:58px;animation-delay:-2s"><img src="images/studio/vn/vn-03.webp" alt=""></div>
     <div style="left:0;top:452px;width:148px"><img src="images/studio/vn/vn-21.webp" alt=""></div>
     <div style="left:474px;top:452px;width:136px"><img src="images/studio/vn/vn-19.webp" alt=""></div>
-    <div style="left:52px;top:512px;width:158px"><img src="images/studio/vn/vn-41.webp" alt=""></div>
+    <div style="left:46px;top:566px;width:176px"><img src="images/studio/trada/ghe-vai.webp" alt=""></div>
     <button class="hit" id="ba" style="left:34px;top:386px;width:212px"><img src="images/studio/trada/ba-vui.webp" alt=""></button>
     <div id="note" style="left:36px;top:560px;width:196px"><img src="images/studio/ui/giay-ngang.webp" alt=""><span id="notet"></span></div>
     <div class="guest" id="guest2" style="left:150px;top:262px;width:178px"><img src="images/studio/trada/k2a.webp" alt=""></div>
@@ -128,6 +128,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
     <div id="stream" style="left:339px;top:440px;height:130px"></div>
     <button class="hit" id="kettle" style="left:184px;top:462px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
     <button class="hit" id="jug" style="left:384px;top:446px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
+    <div style="left:246px;top:606px;width:146px;pointer-events:none"><img src="images/studio/trada/ghe-vai.webp" alt=""></div>
     <button class="hit" id="udon" data-u="ud-vay" style="left:452px;top:598px;width:138px"><img src="images/studio/udon/ud-vay.webp" alt=""></button>
   </div>
   <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 -22 64 110" width="37" height="64" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
@@ -235,9 +236,9 @@ const T={vi:{
   [[0,'Đố bác, cái gì đi khắp nhà rồi lại về đứng góc?'],[1,'Tôi, hôm nào về muộn.'],[0,'Cái chổi!'],[1,'Ừ, cũng gần đúng.']],
   [[0,'Đố bác, cái gì có răng mà không cắn?'],[1,'Cái lược.'],[0,'Còn cái gì nữa?'],[1,'Khóa kéo. Mà khóa áo tôi cắn suốt.']],
   [[0,'Khóa kéo bị rít thì làm thế nào bác nhỉ?'],[1,'Xoa ruột bút chì hoặc mẩu nến vào răng khóa.'],[0,'Được thật à?'],[1,'Cái áo này tôi mặc mười năm rồi đấy.']],
-  [[0,'Tôi xỏ kim mãi không được.'],[1,'Cắt chéo đầu chỉ, vuốt qua mẩu sáp nến.'],[0,'Vào rồi! Giờ khâu gì?'],[1,'Khâu cúc áo kia kìa, sắp rơi vào cốc trà.']],
+  [[0,'Tôi xỏ kim mãi không được.'],[1,'Cắt chéo đầu chỉ là dễ vào. Vuốt qua sáp nến nữa thì đỡ rối.'],[0,'Vào rồi! Giờ khâu gì?'],[1,'Khâu cúc áo kia kìa, sắp rơi vào cốc trà.']],
   [[0,'Giày ẩm mà mai phải đi rồi.'],[1,'Vo giấy báo cũ nhét vào, để qua đêm.'],[0,'Thế báo hôm nay đọc chưa?'],[1,'Đọc rồi hẵng vo.']],
-  [[0,'Bã trà bà không vứt, phơi khô để tủ giày.'],[1,'Để làm gì?'],[0,'Đỡ mùi.'],[1,'Bảo sao giày nhà bà thơm mùi vỉa hè.']],
+  [[0,'Bã trà bà phơi thật khô, bọc vải, để trong tủ giày.'],[1,'Để làm gì?'],[0,'Hút ẩm, đỡ mùi được chút.'],[1,'Bảo sao giày nhà bà thơm mùi vỉa hè.']],
   [[0,'Áo cũ trước khi làm giẻ lau nhớ cắt cúc ra.'],[1,'Tôi cắt rồi, được cả lọ cúc.'],[0,'Thế có dùng không?'],[1,'Không, nhưng ngắm thích lắm.']]],
  gos:'Thôi trà, ngồi nghe buôn chuyện',gosx:'Chuyện khác',gosb:'Thôi, nghe đủ rồi',gosi:'Bạn kéo ghế ngồi lùi lại, ôm cốc trà, hóng chuyện bàn bên.',goso:['Nghe chuyện no cả bụng.','Ngồi thêm tí nữa là biết chuyện cả phố.','Chẳng làm gì mà hết cả buổi. Thích thật.'],
  nextl:'Nghe tiếp',skip:'Thôi, pha trà tiếp',
@@ -310,9 +311,9 @@ en:{
   [[0,'Riddle: what goes all over the house, then stands in the corner?'],[1,'Me, when I get home late.'],[0,'A broom!'],[1,'Close enough.']],
   [[0,'Riddle: what has teeth but does not bite?'],[1,'A comb.'],[0,'What else?'],[1,'A zip. Although mine bites all the time.']],
   [[0,'What do you do with a sticky zip?'],[1,'Rub pencil lead or a bit of candle on the teeth.'],[0,'Does that work?'],[1,'I have worn this jacket for ten years.']],
-  [[0,'I cannot get this needle threaded.'],[1,'Cut the thread at a slant and run it over some candle wax.'],[0,'It is in! Now what do I sew?'],[1,'That button of yours, before it lands in your tea.']],
+  [[0,'I cannot get this needle threaded.'],[1,'Cut the end at a slant and it goes in. Run it over some wax and it tangles less.'],[0,'It is in! Now what do I sew?'],[1,'That button of yours, before it lands in your tea.']],
   [[0,'My shoes are damp and I need them tomorrow.'],[1,'Stuff them with old newspaper overnight.'],[0,'Have you read the paper yet?'],[1,'Read first, then stuff.']],
-  [[0,'The tea lady dries her tea leaves for the shoe cupboard.'],[1,'What for?'],[0,'It helps with the smell.'],[1,'So that is why her shoes smell like a tea stall.']],
+  [[0,'The tea lady dries her tea leaves right through and keeps a pouch in the shoe cupboard.'],[1,'What for?'],[0,'It takes up some damp, and a little of the smell.'],[1,'So that is why her shoes smell like a tea stall.']],
   [[0,'Cut the buttons off before an old shirt becomes a rag.'],[1,'I did. I have a whole jar.'],[0,'Do you use them?'],[1,'No, but they are lovely to look at.']]],
  gos:'No more tea, just listen to the gossip',gosx:'Another story',gosb:'Heard enough',gosi:'You pull your stool back, hold your glass and listen in on the next table.',goso:['Full on stories alone.','A little longer and I would know the whole street.','An afternoon of doing nothing. Lovely.'],
  nextl:'Go on',skip:'Back to the tea',
@@ -516,7 +517,7 @@ $('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa
 
 /* souvenir photo: drawn on this device only */
 const cv=$('cv'),cx=cv.getContext('2d'),I={},PH=[90,232,900,760];let photo=null,z=1,ox=0,oy=0,ch=1,url='';
-const src={nen:'ui/giay-nen',pho:'bg/ngoai',lan:'vn/vn-01',den:'vn/vn-03',dao:'vn/vn-21',quat:'vn/vn-19',ban:'nha/nha-16',am:'vn/vn-30',ud:'udon/ud-vay',ba:'trada/ba-vui',p1:'trada/k1a',p2:'trada/k2a',p3:'trada/k3a',p4:'trada/k4a',p5:'trada/k5a',p6:'trada/k6a',ghe:'vn/vn-41'};
+const src={nen:'ui/giay-nen',pho:'bg/ngoai',lan:'vn/vn-01',den:'vn/vn-03',dao:'vn/vn-21',quat:'vn/vn-19',ban:'nha/nha-16',am:'vn/vn-30',ud:'udon/ud-vay',ba:'trada/ba-vui',p1:'trada/k1a',p2:'trada/k2a',p3:'trada/k3a',p4:'trada/k4a',p5:'trada/k5a',p6:'trada/k6a',ghe:'trada/ghe-vai'};
 let ready;const load=()=>ready=ready||Promise.all([...Object.entries(src).map(([k,s])=>[k,'images/studio/'+s+'.webp']),['logo','images/logo/gem_logo_full.png']].map(([k,s])=>new Promise(r=>{const i=new Image();i.onload=()=>{I[k]=i;r()};i.onerror=r;i.src=s})).concat(document.fonts?document.fonts.load('800 60px Nunito'):[]));
 const put=(k,x,y,w,flip)=>{const i=I[k];if(!i)return;const h=w*i.height/i.width;cx.save();cx.translate(x,y-h);if(flip){cx.translate(w,0);cx.scale(-1,1)}cx.drawImage(i,0,0,w,h);cx.restore()};
 function glass(x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);const p=new Path2D('M4 5 L60 5 L53 82 Q32 89 11 82Z');cx.fillStyle='rgba(238,245,238,.8)';cx.fill(p);cx.save();cx.clip(p);const g=cx.createLinearGradient(0,0,64,0);g.addColorStop(0,'#c98a22');g.addColorStop(.45,'#eebc55');g.addColorStop(1,'#c58322');cx.fillStyle=g;cx.fillRect(0,24,64,70);cx.fillStyle='#f6d483';cx.beginPath();cx.ellipse(32,24,27,4,0,0,7);cx.fill();cx.fillStyle='rgba(253,248,234,.75)';cx.fillRect(14,20,14,13);cx.fillRect(34,22,14,13);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=2.4;cx.stroke(new Path2D('M17 14 L21 76M26 13 L27 80M37 13 L36 80M47 14 L43 76'));cx.restore();cx.strokeStyle='#7a5a3a';cx.lineWidth=2.4;cx.stroke(p);cx.beginPath();cx.ellipse(32,5,28,4,0,0,7);cx.stroke();cx.restore()}
@@ -530,7 +531,7 @@ function draw(){
   cx.restore();
   cx.strokeStyle='#b4342c';cx.lineWidth=5;cx.setLineDash([20,13]);cx.strokeRect(x-11,y-11,w+22,h+22);cx.setLineDash([]);
   put('lan',22,322,176);put('den',940,330,100);
-  put('dao',-30,1150,230);put('ghe',60,1236,214);put('ba',34,1240,290);put('ban',290,1240,360);put('am',330,1070,132,true);glass(486,986,1.2);put('ud',786,1236,270);
+  put('dao',-30,1150,230);put('ghe',52,1240,236);put('ba',34,1240,290);put('ban',290,1240,360);put('am',330,1070,132,true);glass(486,986,1.2);put('ud',786,1236,270);
   const H=score?'c4':'c1';cx.textAlign='center';cx.fillStyle='#3D4A2E';let f=68;do{cx.font=`800 ${f}px Nunito, sans-serif`;f-=2}while(cx.measureText(t(H)).width>740);cx.fillText(t(H),540,126);
   cx.font='600 29px "Be Vietnam Pro", sans-serif';cx.fillStyle='#8a4b22';cx.fillText(t('c2'),540,176);
   if(I.logo)cx.drawImage(I.logo,64,1240,82,82*I.logo.height/I.logo.width);
