@@ -49,7 +49,7 @@ header a img{flex:none;width:40px;height:40px;object-fit:contain}header h1{font-
 #note{opacity:0;transform:scale(.7) rotate(-5deg);transition:.4s;pointer-events:none}
 .away #note{opacity:1;transform:rotate(-5deg)}
 #note span{position:absolute;inset:26% 23% 10% 6%;display:grid;place-items:center;text-align:center;font:700 16px/1.22 Nunito,sans-serif;color:#5b3b1e}
-#udon.hop img{animation:hop .5s}
+#udon.hop img{animation:hop .5s}#udon{transition:transform .5s}#udon.tug{transform:translate(70px,-26px)}
 @keyframes hop{40%{transform:translateY(-22px) rotate(-3deg)}}
 #scene::after{content:"";position:absolute;inset:0;z-index:1;background:#26305a;mix-blend-mode:multiply;opacity:0;transition:opacity .8s;pointer-events:none}.night #scene::after{opacity:.72}.night #glass,.night #ice{visibility:hidden}
 #steam{opacity:0;transition:opacity .6s;filter:drop-shadow(0 0 1.5px #8a6238aa)}#steam.on{opacity:.9}#steam path{animation:steam 2.4s ease-in-out infinite}#steam path:nth-child(2){animation-delay:-.8s}#steam path:nth-child(3){animation-delay:-1.6s}@keyframes steam{0%{transform:translateY(5px);opacity:0}45%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
@@ -84,7 +84,7 @@ dialog::backdrop{background:#2b2416b0}
 #cv{display:block;width:auto;max-width:100%;height:min(54dvh,520px);margin:auto;aspect-ratio:4/5;border-radius:8px;touch-action:none;cursor:grab}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 #zoomrow{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px}#zoomrow[hidden]{display:none}#zoom{flex:1;height:44px;accent-color:var(--sage)}
-#out img{display:block;max-width:100%;max-height:52dvh;margin:auto;border-radius:8px;-webkit-touch-callout:default;user-select:auto}#keep[hidden]{display:none}
+#out img{display:block;max-width:100%;max-height:52dvh;margin:auto;border-radius:8px;-webkit-touch-callout:default;user-select:auto}#web{text-decoration:none;font-weight:inherit}#web[hidden],#keep[hidden]{display:none}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
 .lk{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}.lk a{text-decoration:none}#md h3{font:800 17px Nunito,sans-serif;margin:18px 0 8px}.so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.so a{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:#fffaf0;color:var(--ink);font-size:14px;text-decoration:none}.so a:hover{background:#fff}.so svg{width:24px;height:24px}
@@ -141,7 +141,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
   <canvas id="cv" width="1080" height="1350"></canvas><div id="out" hidden></div>
   <div id="edit"><div id="zoomrow" hidden><label for="zoom" data-t="zoom"></label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
     <div class="row"><div style="display:grid"><input type="file" id="file" accept="image/*"><label class="btn" for="file" data-t="pick"></label></div><button class="btn" id="who" data-t="who"></button></div></div>
-  <div style="margin-top:10px;display:grid;gap:9px"><button class="btn main" id="keep" hidden></button><button class="btn main" id="save"></button></div>
+  <div style="margin-top:10px;display:grid;gap:9px"><button class="btn main" id="keep" hidden></button><a class="btn main" id="web" data-t="web" hidden></a><button class="btn main" id="save"></button></div>
 </div></dialog>
 <dialog id="md" aria-labelledby="mh"><div class="dl">
   <div><h2 id="mh" data-t="mh"></h2><button class="ic" id="mx"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -213,7 +213,7 @@ const T={vi:{
  flask:'Mình mang bình đây, pha xong đổ vào bình giúp nhé.',ask2go:'Đang vội, cho ly nhựa mang về được không?',sit:'Ừ thì ngồi. Cũng có vội lắm đâu.',
  t0:['Nhạt đúng ý rồi. Tiền đây nhé.','Thanh thanh, dễ uống. Gửi tiền này.','Thế này tối mới ngủ được. Mai lại ghé.'],
  t1:['Vừa miệng quá. Tiền đây nhé.','Chát một tí, ngọt một tí. Gửi tiền này.','Không đậm không nhạt, khéo thế. Mai lại ghé.'],
- t2:['Khà! Đậm thế mới đã. Tiền đây nhé.','Chát tê đầu lưỡi, tỉnh hẳn. Gửi tiền này.','Cốc này thức xuyên giao thừa được. Mai lại ghé.'],bye:'Đợi lâu quá, thôi để khi khác nhé.',
+ t2:['Khà! Đậm thế mới đã. Tiền đây nhé.','Chát tê đầu lưỡi, tỉnh hẳn. Gửi tiền này.','Cốc này thức xuyên giao thừa được. Mai lại ghé.'],idle:'Bận thì để tôi tự pha cũng được.',tk0:'Thôi để tôi tự pha nhé.',tk1:'Đưa đây, tôi pha nốt cho.',tk2:'Thôi, để tôi tự pha cho vừa miệng.',tkd:['Tự tay pha, vừa miệng ngay. Tiền đây nhé.','Đấy, ngồi quán quen thì tự pha cũng vui. Gửi tiền này.','Pha xong thấy mình cũng khéo. Tiền đây nhé.'],fg:'Ngon quá! Ấy, muộn rồi, tôi đi nhé!',fgu:'Udon vểnh tai: khách quên trả tiền! Chạm vào Udon nhanh nào.',tug:'Gọi Udon',sorry:'Ấy chết, quên mất! Udon kéo ống quần mới nhớ. Gửi quán 3 nghìn.',carry:'Người lúc nãy quên trả tiền, nhờ tôi gửi hộ đây.',
  chat:[
   [[0,'COP32 năm 2027 họp ở Ethiopia đấy.'],[1,'Không, COP32 họp ở châu Phi chứ.'],[0,'Ethiopia! Báo đăng rành rành.'],[1,'Châu Phi! Tôi nhớ như in.']],
   [[0,'Việt Nam cam kết Net Zero năm 2050.'],[1,'Sai rồi, cam kết ở Glasgow.'],[0,'Tôi hỏi năm nào cơ mà?'],[1,'Bác có hỏi đâu, bác đang cãi.']],
@@ -225,10 +225,10 @@ const T={vi:{
   [[0,'Tôi đi xe điện cho xanh.'],[1,'Tôi đi xe buýt, xanh hơn.'],[0,'Thế hôm nay bác đi gì ra đây?'],[1,'Đi bộ. Nhà tôi ngay đây.']]],
  nextl:'Nghe tiếp',skip:'Thôi, pha trà tiếp',
  hud:(n,m,w)=>`Khách ${n}/6 · Giỏ ${m?m+'.000đ':'0đ'} · Phí ${w} lần`,
- endb:(n,m,w)=>`Bà về rồi đây. ${n}/6 khách uống xong, giỏ có ${m?m+'.000đ':'0đ'}, phí ${w} lần.`,
- e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Mai lại ra trông hộ bà nhé.',
- ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Ảnh đang tải về máy. Tìm trong Thư viện ảnh hoặc mục Tải về nhé.',ios:'Trong bảng vừa mở, chọn Lưu hình ảnh.',nosave:'Ứng dụng này chặn nút lưu. Nhấn giữ vào ảnh rồi chọn Lưu ảnh. Nếu không thấy, mở trang bằng Chrome hoặc Safari, hoặc chụp màn hình nhé.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
- c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w)=>`Phục vụ ${n}/6 khách, phí ${w} lần`,
+ endb:(n,m,w,f)=>`Bà về rồi đây. ${n?`Cháu pha cho ${n} khách${f?`, ${f} khách tự pha`:''}`:'Khách tự pha hết à? Quán quen có khác'}, giỏ có ${m?m+'.000đ':'0đ'}, phí ${w} lần.`,
+ e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Khách quen cả, tự pha được. Có người ngồi trông là bà yên tâm rồi.',e6:'Quán có người trông, khách có người tiếp chuyện. Cảm ơn nhé.',
+ ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Ảnh đang tải về máy. Tìm trong Thư viện ảnh hoặc mục Tải về nhé.',ios:'Trong bảng vừa mở, chọn Lưu hình ảnh.',web:'Mở trình duyệt để lưu ảnh',webh:'Ứng dụng này không cho lưu ảnh. Bấm nút dưới để mở bằng trình duyệt, ảnh có sẵn ở đó để lưu. Nếu không tự mở, bấm dấu ⋯ ở góc màn hình rồi chọn Mở bằng trình duyệt.',webp:'Ứng dụng này không cho lưu ảnh. Bấm nút dưới để mở bằng trình duyệt rồi chọn lại ảnh của bạn ở đó. Nếu không tự mở, bấm dấu ⋯ ở góc màn hình.',nosave:'Ứng dụng này chặn nút lưu. Nhấn giữ vào ảnh rồi chọn Lưu ảnh. Nếu không thấy, mở trang bằng Chrome hoặc Safari, hoặc chụp màn hình nhé.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
+ c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w,f)=>`Pha cho ${n}/6 khách${f?`, ${f} khách tự pha`:''}, phí ${w} lần`,
  a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',mx:'Đóng',menu:'Trang khác và mạng xã hội của Gem',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
 en:{
  title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ms:'Follow Gem',cr:'Music:',cr2:'(volume lowered)',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
@@ -271,7 +271,7 @@ en:{
  flask:'I brought my flask, pour it in when it is ready.',ask2go:'I am in a hurry. A plastic cup to go?',sit:'All right, I will sit. No real hurry.',
  t0:['Nice and light. Here you go.','Gentle, easy to drink. Here is the money.','I will sleep well after this one. See you tomorrow.'],
  t1:['Just right. Here you go.','A bit bitter, a bit sweet. Here is the money.','Neither strong nor weak. Nicely made, I will be back.'],
- t2:['Ahh! Now that is tea. Here you go.','My tongue is tingling and I am awake. Here is the money.','This will keep me up all night. See you tomorrow.'],bye:'Too long a wait. Another time.',
+ t2:['Ahh! Now that is tea. Here you go.','My tongue is tingling and I am awake. Here is the money.','This will keep me up all night. See you tomorrow.'],idle:'If you are busy, I can make it myself.',tk0:'Never mind, I will make it myself.',tk1:'Here, let me finish it.',tk2:'Let me fix it to my own taste.',tkd:['Made it myself, just how I like it. Here you go.','That is the fun of a stall you know well. Here is the money.','I am rather good at this. Here you go.'],fg:'So good! Oh, look at the time, I must run!',fgu:'Udon pricks up his ears: they forgot to pay! Quick, tap Udon.',tug:'Call Udon',sorry:'Oh no, I forgot! Udon tugged my trousers. Here is 3,000đ.',carry:'The one before me forgot to pay and asked me to pass this on.',
  chat:[
   [[0,'COP32 in 2027 is in Ethiopia.'],[1,'No, COP32 is in Africa.'],[0,'Ethiopia! It was in the papers.'],[1,'Africa! I remember it clearly.']],
   [[0,'Vietnam pledged net zero by 2050.'],[1,'Wrong. It was pledged in Glasgow.'],[0,'I was talking about the year!'],[1,'You were not talking, you were arguing.']],
@@ -282,10 +282,10 @@ en:{
   [[0,'I bought a shirt made of recycled bottles.'],[1,'And the old shirt?'],[0,'Threw it out, to make room for the green one.']],
   [[0,'I ride an electric bike. Very green.'],[1,'I take the bus. Greener.'],[0,'So how did you get here today?'],[1,'On foot. I live right there.']]],
  nextl:'Go on',skip:'Back to the tea',
- hud:(n,m,w)=>`Customer ${n}/6 · Basket ${m?m+',000đ':'0đ'} · Wasted ${w}`,endb:(n,m,w)=>`I am back. ${n} of 6 served, ${m?m+',000đ':'0đ'} in the basket, wasted ${w} times.`,
- e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'Come and help me again tomorrow.',
- ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Your photo is downloading. Look in your gallery or Downloads.',ios:'In the sheet that opened, choose Save Image.',nosave:'This app blocks the save button. Press and hold the photo and choose Save. If that is not there, open the page in Chrome or Safari, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
- c1:'I sat for sidewalk iced tea',c2:"New Year 2027 · Gem's iced tea stall",c3:'Drunk on the spot, no plastic cups',c4:'I minded the tea stall',c5:(n,w)=>`${n} of 6 customers served, wasted ${w} times`,
+ hud:(n,m,w)=>`Customer ${n}/6 · Basket ${m?m+',000đ':'0đ'} · Wasted ${w}`,endb:(n,m,w,f)=>`I am back. ${n?`You served ${n} of 6${f?`, ${f} made their own`:''}`:'So they all made their own'}, ${m?m+',000đ':'0đ'} in the basket, wasted ${w} times.`,
+ e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'They are regulars, they know how. With someone minding the stall, I had no worries.',e6:'The stall had a keeper and the customers had company. Thank you.',
+ ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Your photo is downloading. Look in your gallery or Downloads.',ios:'In the sheet that opened, choose Save Image.',web:'Open the browser to save',webh:'This app does not allow saving photos. The button below opens your browser with the photo ready to save. If nothing opens, tap ⋯ in the corner and choose Open in browser.',webp:'This app does not allow saving photos. The button below opens your browser, where you can pick your photo again. If nothing opens, tap ⋯ in the corner.',nosave:'This app blocks the save button. Press and hold the photo and choose Save. If that is not there, open the page in Chrome or Safari, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
+ c1:'I sat for sidewalk iced tea',c2:"New Year 2027 · Gem's iced tea stall",c3:'Drunk on the spot, no plastic cups',c4:'I minded the tea stall',c5:(n,w,f)=>`${n} of 6 served${f?`, ${f} made their own`:''}, wasted ${w} times`,
  a:{glass:'Glass of tea',kettle:'Tea kettle',jug:'Water jug',ice:'Ice',basket:'Money basket',udon:'Pat Udon',ba:'Talk to the tea lady',x:'Close',wx:'Close',mx:'Close',menu:'Other pages and social media',snd:'Sound',lang:'Chuyển sang tiếng Việt',cv:'Photo preview',out:'Your souvenir photo',want:'The tea colour they want'}}};
 let L='vi';try{if(localStorage.getItem(KEY)==='en')L='en'}catch(e){}
 const t=k=>T[L][k],bags={};
@@ -359,10 +359,11 @@ function set(m){mode=m;const P=$('pad'),cam=btn('cam',photoOpen),trio=[btn('togo
   else if(m==='shut')l=[btn('studio',()=>location.href='studio.html?src=trada','main w'),btn('cam',photoOpen,'w')];
   else if(m==='togoq')l=[btn('seat',seat,'main'),btn('nocup',seat,'main')];
   else if(m==='chat')l=[btn('nextl',()=>chatLine(),'main w'),btn('skip',chatEnd,'w')];
+  else if(m==='forgot')l=[btn('tug',tug,'main w')];
   else if(m==='end')l=[btn('brag',photoOpen,'main w'),btn('again',startShift),btn('back2',()=>begin())];
   else{const b=btn('wait',0,'main w');b.disabled=true;l=[b]}
   P.replaceChildren(...l);document.body.classList.toggle('away',!here);document.body.classList.toggle('night',m==='shut');$('notet').innerHTML=t(m==='shut'?'shutnote':!here&&!shift&&hour()==='nap'?'napnote':'note');const u=m==='shut'?'ud-ngu':'ud-vay';if($('udon').dataset.u!==u){$('udon').dataset.u=u;$('udon').firstElementChild.src='images/studio/udon/'+u+'.webp'}hud()}
-function hud(){const h=$('hud'),o=shift&&!shift.over;h.hidden=!o;if(o){const e=document.createElement('span');e.textContent=t('hud')(Math.min(6,shift.i+1),shift.ok*3,shift.waste);h.replaceChildren(e)}
+function hud(){const h=$('hud'),o=shift&&!shift.over;h.hidden=!o;if(o){const e=document.createElement('span');e.textContent=t('hud')(Math.min(6,shift.i+1),shift.paid*3,shift.waste);h.replaceChildren(e)}
   const q=o&&shift.g&&mode==='mix';$('say').classList.toggle('has',!!q&&mode!=='togoq');$('want').toggleAttribute('hidden',!q||mode==='togoq');$('time').hidden=!q;
   if(q)$('want').innerHTML=`<path d="M8 20 L56 20 L52 81 Q32 87 12 81Z" fill="${col(CUT[shift.g.cut])}"/><path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="4"/>${shift.g.hot?'<path d="M22 -2c-5-7 5-11 0-18M42 -2c-5-7 5-11 0-18" fill="none" stroke="#b4562c" stroke-width="5" stroke-linecap="round"/>':'<g fill="#fff" stroke="#7fa3a8" stroke-width="2.5"><rect x="13" y="13" width="17" height="16" rx="3" transform="rotate(-10 21 21)"/><rect x="34" y="14" width="17" height="16" rx="3" transform="rotate(12 42 22)"/></g>'}`}
 function clear(){a=w=n=full=0;paint();$('puddle').style.opacity=0}
@@ -396,10 +397,11 @@ function hop(q){if(!q)S.bark();const u=$('udon');u.classList.remove('hop');void 
 function startShift(){const id=++run;score=null;bad=0;here=false;ch2=null;$('guest2').classList.remove('in');const c=[0,1,2,0,1,2].sort(()=>Math.random()-.5),who=[0,1,2,3].sort(()=>Math.random()-.5);who.splice(2,0,5);who.splice(4,0,4);
   const at=[1,2,3,4].sort(()=>Math.random()-.5).slice(0,2);if(Math.abs(at[0]-at[1])<2)at[1]=at[0]>2?1:4;
   const hots=[1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,2);
-  shift={talk:at,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i],hot:hots.includes(i)})),g:null};clear();next(id)}
+  const left=[1,2,3,4].filter(x=>!at.includes(x));shift={talk:at,forget:left[Math.floor(Math.random()*left.length)],owed:0,self:0,paid:0,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i],hot:hots.includes(i)})),g:null};clear();next(id)}
 function guest(m){$('guest').firstElementChild.src=IMG+'k'+(shift.g.k+1)+(m?'b':'a')+'.webp'}
 async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in');await W8(450);if(id!==run)return;clear();shift.i++;if(shift.i>=6){finish();return}
   const g=shift.g=shift.list[shift.i];guest(0);$('guest').classList.toggle('kid',g.k===3);await W8(60);$('guest').classList.add('in');S.step();await W8(420);if(id!==run)return;
+  if(shift.owed){shift.owed=0;say([g.k],'carry');paid();await W8(2600);if(id!==run)return}
   g.max=g.left=44-shift.i*3;g.said=Math.random()<.2;g.when=5+Math.random()*3;g.o=pick((g.hot?'h':'o')+g.cut);
   if(g.k===5){say([5],'ask2go');set('togoq')}else order()}
 function order(x){const g=shift.g,p=g.k===4?[g.o,'flask']:x?[x,g.o]:shift.i?[g.o]:[g.o,'how'];say([g.k],...p);set('mix');tick(run)}
@@ -407,11 +409,25 @@ function seat(){order('sit')}
 function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open&&!$('md').open)g.left-=Math.min(100,now-p)/1000;p=now;
   $('time').firstElementChild.style.transform=`scaleX(${Math.max(0,g.left/g.max)})`;$('time').firstElementChild.style.background=g.left<g.max*.3?'#b4342c':'';
   if(!g.said&&mode==='mix'&&!pourer&&g.max-g.left>g.when){g.said=1;say([g.k],pick(Math.random()<.65?'n'+g.k:'nx'))}
-  if(g.left<=0&&mode==='mix'){g.done=1;if(pourer)stop(pourer);guest(1);say([g.k],'bye');set('busy');setTimeout(()=>id===run&&next(id),1500);return}requestAnimationFrame(f)};requestAnimationFrame(f)}
+  if(!g.nag&&g.left<g.max/3&&mode==='mix'&&!pourer&&!level()){g.nag=1;say([g.k],'idle')}
+  if(g.left<=0&&mode==='mix'){if(pourer)stop(pourer);takeOver(level()?'tk1':'tk0');return}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function serve(){if(mode!=='mix'||pourer)return;const g=shift.g,v=str(),d=v-CUT[g.cut];
-  const no=k=>{guest(1);say([g.k],k);S.huh()};
+  const no=k=>{if((a||w)&&(g.tries=(g.tries||0)+1)>1)return takeOver('tk2');guest(1);say([g.k],k);S.huh()};
   if(!a&&!w)return no('low');if(Math.abs(d)>TOL)return no(d<0?'weak':'strong');if(g.hot&&n)return no('iced');if(!g.hot&&!n)return no('noice');if(level()<.7)return no('low');
-  g.done=1;shift.ok++;bad=0;guest(0);say([g.k],g.hot?'u'+g.cut:pick('t'+g.cut));set('busy');cash();const id=run;setTimeout(S.coin,750);setTimeout(()=>{if(id===run)shift.talk.includes(shift.i)?chat(id):next(id)},1500)}
+  g.done=1;shift.ok++;bad=0;guest(0);settle(run,g.hot?'u'+g.cut:pick('t'+g.cut))}
+/* not made, half made, or wrong twice: the customer finishes the glass that is there, nothing is poured away */
+async function takeOver(line){const g=shift.g,id=run;g.done=1;shift.self++;bad=0;guest(1);set('busy');say([g.k],line);await W8(1500);if(id!==run)return;
+  if(g.hot)n=0;paint();const c=CUT[g.cut],ic=g.hot?0:Math.max(n,2),cap=.97-ic*ICE,T=Math.min(cap,Math.max(g.hot?.86:.72,a/c,w/(1-c))),room=()=>Math.max(0,cap-a-w);
+  const ta=a+Math.min(room(),Math.max(0,T*c-a));if(ta>a+.02)await pourTo('tea',ta);const tw=w+Math.min(room(),Math.max(0,T*(1-c)-w));if(tw>w+.02)await pourTo('wat',tw);
+  while(n<ic){await W8(260);n++;clink(2200+n*90);paint()}await W8(400);if(id!==run)return;guest(0);settle(id,pick('tkd'))}
+function paid(){shift.paid++;cash();hud();setTimeout(S.coin,750)}
+/* one customer a shift walks off without paying: an honest slip. Udon fetches them, or the next customer brings the money */
+async function settle(id,line){set('busy');const f=shift.i===shift.forget;say([shift.g.k],f?'fg':line);if(!f)paid();await W8(f?1300:1500);if(id!==run)return;
+  if(!f){shift.talk.includes(shift.i)?chat(id):next(id);return}
+  $('guest').classList.remove('in');S.step();await W8(450);if(id!==run)return;say('ud','fgu');set('forgot');
+  setTimeout(()=>{if(id===run&&mode==='forgot'){shift.owed=1;next(id)}},6000)}
+async function tug(){if(mode!=='forgot')return;const id=run;set('busy');S.bark();const u=$('udon');u.classList.add('tug');await W8(650);$('guest').classList.add('in');S.step();await W8(600);u.classList.remove('tug');if(id!==run)return;
+  say([shift.g.k],'sorry');paid();await W8(2300);if(id===run)next(id)}
 /* two customers argue about green living while the player listens */
 let ch2=null;
 async function chat(id){const k=shift.g.k,o=[0,1,2,3,4,5].filter(x=>x!==k),b=o[Math.floor(Math.random()*o.length)];ch2={c:pick('chat')[1],n:-1,k,b,id};
@@ -420,11 +436,11 @@ function chatLine(){const c=ch2;if(!c)return;c.n++;const L0=t('chat')[c.c];if(c.
   const n=c.n,i=c.c,w=L0[n][0];{const g=w?'guest2':'guest';$(g).firstElementChild.src=IMG+'k'+((w?c.b:c.k)+1)+(n>1?'b':'a')+'.webp'}
   say(w?[c.b,1]:[c.k],()=>t('chat')[i][n][1]);if(mode!=='chat')set('chat')}
 function chatEnd(){const c=ch2;ch2=null;$('guest2').classList.remove('in');if(c&&c.id===run)next(c.id)}
-function finish(){const q=shift,r=q.ok===6&&q.waste===0?'e2':q.ok>=4?'e1':'e0';q.over=true;here=true;score=[q.ok,q.waste];say('ba',()=>t('endb')(q.ok,q.ok*3,q.waste),r);clear();set('end');S.win()}
+function finish(){const q=shift,r=q.self===6?'e6':q.self?'e0':q.waste?'e1':'e2';q.over=true;here=true;score=[q.ok,q.waste,q.self];say('ba',()=>t('endb')(q.ok,q.paid*3,q.waste,q.self),r);clear();set('end');S.win()}
 
 holder($('kettle'),'tea');holder($('jug'),'wat');$('ice').onclick=drop;
 $('glass').onclick=()=>{if(mode==='drink')sip()};$('basket').onclick=pay;
-$('udon').onclick=()=>{hop();if(mode==='shut')say('ud','shutz');else if(!shift||shift.over)say('ud',pick('udon'))};
+$('udon').onclick=()=>{if(mode==='forgot')return tug();hop();if(mode==='shut')say('ud','shutz');else if(!shift||shift.over)say('ud',pick('udon'))};
 $('ba').onclick=()=>{if(mode!=='busy')say('ba',pick('tip'))};
 
 /* wishes: post_wish() in the database does the real filtering. A plain wish goes up at once; a link or phone
@@ -468,7 +484,12 @@ function draw(){
   cx.font='600 29px "Be Vietnam Pro", sans-serif';cx.fillStyle='#8a4b22';cx.fillText(t('c2'),540,176);
   if(I.logo)cx.drawImage(I.logo,64,1240,82,82*I.logo.height/I.logo.width);
   cx.textAlign='left';cx.font='600 28px "Be Vietnam Pro", sans-serif';cx.fillStyle='#3D4A2E';cx.fillText(score?t('c5')(...score):t('c3'),172,1287);cx.fillStyle='#5C5A4A';cx.font='500 26px "Be Vietnam Pro", sans-serif';cx.fillText('gemchamsac.com',172,1322)}
-function view(done){$('hint').classList.remove('hi');cv.hidden=done;cv.style.display=done?'none':'';$('out').hidden=!done;$('edit').hidden=done;$('save').textContent=t(done?'edit':'save');$('save').classList.toggle('main',!done);$('keep').hidden=!done;$('keep').textContent=t('keep');$('hint').textContent=t(done?'done':photo?'hint2':'hint');$('zoomrow').hidden=!photo;$('dlg').dataset.done=done?1:''}
+/* inside Facebook, Zalo...: hand over to the real browser. The address carries only the character and the score, so the
+   photo is put together again there; the visitor's own photo never leaves the phone and has to be picked again */
+function webLink(){const u='gemchamsac.com/tra-da.html?anh='+[photo?0:ch,...(score||[])].join('-')+'&l='+L;$('web').href=IOS?'x-safari-https://'+u:'intent://'+u+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end'}
+async function fromApp(){const m=/[?&]anh=([\d-]{1,12})/.exec(location.search);if(!m)return;const v=m[1].split('-').map(Number),ok=v.length===4&&v.slice(1).every(x=>x>=0&&x<100);history.replaceState(null,'',location.pathname);
+  if(ok)score=[Math.min(6,v[1]),v[2],Math.min(6,v[3])];if(v[0]>=1&&v[0]<=6)ch=v[0];await photoOpen();if(v[0])$('save').click()}
+function view(done){$('hint').classList.remove('hi');cv.hidden=done;cv.style.display=done?'none':'';$('out').hidden=!done;$('edit').hidden=done;$('save').textContent=t(done?'edit':'save');$('save').classList.toggle('main',!done);$('keep').hidden=!done||INAPP;$('web').hidden=!(done&&INAPP);if(done&&INAPP)webLink();$('keep').textContent=t('keep');$('hint').textContent=t(done?INAPP?photo?'webp':'webh':'done':photo?'hint2':'hint');$('zoomrow').hidden=!photo;$('dlg').dataset.done=done?1:''}
 async function photoOpen(){if(window.claude&&claude.use)dl=dl||claude.use('downloads').catch(()=>null);view(false);$('dlg').showModal();draw();await load();draw()}
 $('x').onclick=()=>$('dlg').close();
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{photo=i;z=1;ox=oy=0;$('zoom').value=1;view(false);draw()};i.onerror=()=>{$('hint').textContent=t('bad')};i.src=u;e.target.value=''};
@@ -497,7 +518,7 @@ $('lang').onclick=()=>{L=L==='vi'?'en':'vi';try{localStorage.setItem(KEY,L)}catc
 $('snd').onclick=()=>{on=!on;try{localStorage.setItem('gem-trada-am',on?1:0)}catch(e){}if(on){audio();music()}else{water(false);mu&&mu.pause();ac&&ac.suspend()}snd()};
 function fit(){const r=$('scene').getBoundingClientRect(),k=Math.min(r.width/600,r.height/640,1.35);$('stage').style.transform=`scale(${k})`;
   const b=$('bg'),s=740/1024*k;b.style.width=2686*s+'px';b.style.marginLeft=-1190*s+'px';b.style.height=740*k+'px'}
-const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();lang();begin();
+const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();{const l=/[?&]l=(vi|en)/.exec(location.search);if(l&&/[?&]anh=/.test(location.search))L=l[1]}lang();begin();fromApp();
 setInterval(()=>{if(mode==='ask'&&here&&isNY()&&!greeted){greet();return}const h=hour(),w=h==='nap'||h==='shut'?h:'ask';if(['ask','nap','shut','away'].includes(mode)&&w!==mode&&!(mode==='away'&&w==='ask'))begin()},5000);addEventListener('hashchange',()=>{run++;greeted=0;$('guest').classList.remove('in');$('guest2').classList.remove('in');begin()});
 
 for(let i=1;i<7;i++)for(const m of'ab')new Image().src=IMG+'k'+i+m+'.webp';new Image().src=IMG+'ba-mang.webp';
