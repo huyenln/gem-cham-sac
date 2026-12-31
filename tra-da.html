@@ -195,6 +195,13 @@ const T={vi:{
  udon:['Gâu. Udon trông quán hộ bà.','Udon không uống trà. Udon chỉ thích được xoa đầu.','Udon ngó cái giỏ tiền, rồi ngó bạn.'],paidno:'Chưa uống mà đã trả à? Uống đã rồi tính.',first:'Uống hết đã rồi hẵng trả.',
  g:['Cô áo hoa','Anh đeo kính','Bác mũ nồi','Bé hai búi tóc','Chị khăn đỏ','Chú chạy xe'],
  o0:['Cho cốc trà đá, ít trà thôi.','Pha nhạt nhạt cho dễ uống nhé.','Ít trà thôi, tối còn ngủ.'],o1:['Cho cốc trà đá, vừa vừa thôi.','Không đậm không nhạt, vừa miệng là được.','Pha vừa vừa nhé.'],o2:['Nhiều trà vào nhé, cho tỉnh.','Pha đậm vào, uống mới đã.','Cho cốc thật đậm.'],
+ n0:['Áo tôi có trong kho vải vụn của Gem đấy. Hoa đỏ nền trắng, tìm là thấy.','Váy tôi cắt xong còn thừa một mẩu, đủ may cái lót cốc.'],
+ n1:['Áo kẻ này cũng ở kho vải vụn của Gem. Tôi đứng cạnh kệ vải là không ai thấy tôi.','Kính tôi vẽ bằng bút, nên nhìn gì cũng hơi run.'],
+ n2:['Áo với mũ tôi đều ở kho vải vụn của Gem. Râu thì tự mọc.','Tôi khâu tay đấy, nên hôm nay hơi lệch vai.'],
+ n3:['Áo cháu màu vàng mơ, kho vải của Gem có cả tấm.','Cháu có hai búi tóc vì vải thừa đúng hai miếng.'],
+ n4:['Khăn đỏ này là dải vải thừa của Gem. Quàng vào thành mốt.','Váy chị in lá phong. Hà Nội không có lá phong nên chị mặc bù.'],
+ n5:['Áo xanh này không phải đồng phục đâu, vải vụn của Gem đấy.','Mũ này bằng vải, đội cho vui. Ra đường tôi đội mũ thật nhé.'],
+ nx:['Trời này mà có đĩa hướng dương thì hết ý.','Udon nhìn tôi từ nãy. Chắc nhận ra vải áo.','Tay tôi là nét bút, cầm cốc cũng run.','Hôm qua tôi bị gió thổi, bay sang tận quán bên.','Đừng để tôi dính nước trà nhé, tôi phai màu đấy.'],
  flask:'Mình mang bình đây, pha xong đổ vào bình giúp nhé.',ask2go:'Đang vội, cho ly nhựa mang về được không?',sit:'Ừ thì ngồi. Cũng có vội lắm đâu.',
  t0:['Nhạt đúng ý rồi. Tiền đây nhé.','Thanh thanh, dễ uống. Gửi tiền này.','Thế này tối mới ngủ được. Mai lại ghé.'],
  t1:['Vừa miệng quá. Tiền đây nhé.','Chát một tí, ngọt một tí. Gửi tiền này.','Không đậm không nhạt, khéo thế. Mai lại ghé.'],
@@ -242,6 +249,13 @@ en:{
  udon:['Woof. Udon is minding the stall.','Udon does not drink tea. Udon likes head pats.','Udon looks at the basket, then at you.'],paidno:'Paying before drinking? Tea first.',first:'Finish your tea first.',
  g:['Lady in florals','Man with glasses','Uncle in a beret','Girl with two buns','Lady in a red scarf','Delivery rider'],
  o0:['One iced tea, light please.','Make it weak, easy to drink.','Not much tea, I want to sleep tonight.'],o1:['One iced tea, medium.','Not strong, not weak, just right.','Somewhere in the middle, please.'],o2:['Plenty of tea, to wake me up.','Make it strong.','A really strong one, please.'],
+ n0:['My blouse is from the Gem scrap store. Red flowers on white, go and find it.','They cut my skirt and had just enough left for a coaster.'],
+ n1:['These checks are in the Gem scrap store too. Next to the shelf, nobody can see me.','My glasses are drawn in pen, so everything looks a bit shaky.'],
+ n2:['Shirt and beret, both from the Gem scrap store. The moustache I grew myself.','I am hand-stitched, so one shoulder is a bit off today.'],
+ n3:['My top is apricot yellow. Gem has a whole piece of it.','I have two buns because there were exactly two scraps left.'],
+ n4:['This scarf is a leftover strip from Gem. Put it on and it is fashion.','My skirt has maple leaves. Hanoi has none, so I wear them.'],
+ n5:['This blue is not a uniform. It is a Gem scrap.','This helmet is cloth, just for fun. On the road I wear a real one.'],
+ nx:['Some sunflower seeds would make this perfect.','Udon keeps looking at me. He must know the fabric.','My arms are pen strokes, so I shake when I hold a glass.','The wind blew me over to the next stall yesterday.','Careful with the tea. I might run in the wash.'],
  flask:'I brought my flask, pour it in when it is ready.',ask2go:'I am in a hurry. A plastic cup to go?',sit:'All right, I will sit. No real hurry.',
  t0:['Nice and light. Here you go.','Gentle, easy to drink. Here is the money.','I will sleep well after this one. See you tomorrow.'],
  t1:['Just right. Here you go.','A bit bitter, a bit sweet. Here is the money.','Neither strong nor weak. Nicely made, I will be back.'],
@@ -370,12 +384,13 @@ function startShift(){const id=++run;score=null;bad=0;here=false;ch2=null;$('gue
 function guest(m){$('guest').firstElementChild.src=IMG+'k'+(shift.g.k+1)+(m?'b':'a')+'.webp'}
 async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in');await W8(450);if(id!==run)return;clear();shift.i++;if(shift.i>=6){finish();return}
   const g=shift.g=shift.list[shift.i];guest(0);$('guest').classList.toggle('kid',g.k===3);await W8(60);$('guest').classList.add('in');S.step();await W8(420);if(id!==run)return;
-  g.max=g.left=44-shift.i*3;g.o=pick('o'+g.cut);
+  g.max=g.left=44-shift.i*3;g.said=Math.random()<.2;g.when=5+Math.random()*3;g.o=pick('o'+g.cut);
   if(g.k===5){say([5],'ask2go');set('togoq')}else order()}
 function order(x){const g=shift.g,p=g.k===4?[g.o,'flask']:x?[x,g.o]:shift.i?[g.o]:[g.o,'how'];say([g.k],...p);set('mix');tick(run)}
 function seat(){order('sit')}
 function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open&&!$('md').open)g.left-=Math.min(100,now-p)/1000;p=now;
   $('time').firstElementChild.style.transform=`scaleX(${Math.max(0,g.left/g.max)})`;$('time').firstElementChild.style.background=g.left<g.max*.3?'#b4342c':'';
+  if(!g.said&&mode==='mix'&&!pourer&&g.max-g.left>g.when){g.said=1;say([g.k],pick(Math.random()<.65?'n'+g.k:'nx'))}
   if(g.left<=0&&mode==='mix'){g.done=1;if(pourer)stop(pourer);guest(1);say([g.k],'bye');set('busy');setTimeout(()=>id===run&&next(id),1500);return}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function serve(){if(mode!=='mix'||pourer)return;const g=shift.g,v=str(),d=v-CUT[g.cut];
   const no=k=>{guest(1);say([g.k],k);S.huh()};
