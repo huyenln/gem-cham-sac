@@ -52,6 +52,7 @@ header h1{font-size:18px;line-height:1.15}
 #udon.hop img{animation:hop .5s}
 @keyframes hop{40%{transform:translateY(-22px) rotate(-3deg)}}
 #scene::after{content:"";position:absolute;inset:0;z-index:1;background:#26305a;mix-blend-mode:multiply;opacity:0;transition:opacity .8s;pointer-events:none}.night #scene::after{opacity:.72}.night #glass,.night #ice{visibility:hidden}
+#steam{opacity:0;transition:opacity .6s;filter:drop-shadow(0 0 1.5px #8a6238aa)}#steam.on{opacity:.9}#steam path{animation:steam 2.4s ease-in-out infinite}#steam path:nth-child(2){animation-delay:-.8s}#steam path:nth-child(3){animation-delay:-1.6s}@keyframes steam{0%{transform:translateY(5px);opacity:0}45%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
 #puddle{opacity:0;transition:opacity .4s}#puddle.on{opacity:.75}
 .cash{width:62px;height:30px;border-radius:4px;background:#e7b7a0;border:2px solid #a65c45;color:#7c3524;font:800 13px/26px Nunito,sans-serif;text-align:center;animation:cash .8s forwards cubic-bezier(.3,.1,.5,1);pointer-events:none}
 @keyframes cash{from{left:290px;top:690px;opacity:0}20%{opacity:1}85%{opacity:1}to{left:434px;top:500px;opacity:0;transform:rotate(18deg) scale(.6)}}
@@ -121,13 +122,13 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
         <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="#eef5ee" fill-opacity=".62"/>
         <g clip-path="url(#gc)"><rect id="liq" x="0" width="64" height="90"/><ellipse id="top" cx="32" rx="27" ry="4"/><g id="cubes" fill="#fdfaf0" fill-opacity=".74" stroke="#fff" stroke-width="1.2"></g></g>
         <path d="M17 14 L21 76M47 14 L43 76" stroke="#fff" stroke-width="2.6" opacity=".5"/>
-        <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="32" cy="5" rx="28" ry="4" fill="none" stroke="#7a5a3a" stroke-width="2.2"/></svg></button>
+        <path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="32" cy="5" rx="28" ry="4" fill="none" stroke="#7a5a3a" stroke-width="2.2"/><g id="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M20 -4c-6-8 6-12 0-21"/><path d="M33 -6c-6-9 6-14 0-24"/><path d="M46 -4c-6-8 6-12 0-21"/></g></svg></button>
     <div id="stream" style="left:339px;top:440px;height:130px"></div>
     <button class="hit" id="kettle" style="left:184px;top:462px;width:108px"><img src="images/studio/vn/vn-30.webp" alt="" style="transform:scaleX(-1)"></button>
     <button class="hit" id="jug" style="left:380px;top:466px;width:78px"><img src="images/studio/deco/deco-31.webp" alt=""></button>
     <button class="hit" id="udon" data-u="ud-vay" style="left:452px;top:598px;width:138px"><img src="images/studio/udon/ud-vay.webp" alt=""></button>
   </div>
-  <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 0 64 88" width="40" height="55" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
+  <div id="say" aria-live="polite"><b></b><p></p><svg id="want" viewBox="0 -22 64 110" width="37" height="64" hidden role="img"></svg><i id="time" hidden><i></i></i></div>
   <div id="hud" hidden></div>
 </main>
 <footer><div id="pad"></div></footer>
@@ -180,9 +181,9 @@ const T={vi:{
  hi:'Năm mới vào uống cốc trà đã. Ít trà hay nhiều trà nào?',more:'Cốc nữa nhé? Ít trà hay nhiều trà?',
  give:'Trà đây. Uống từ từ thôi, đầu năm có ai giục đâu.',
  leave:['Bà chạy về xem nồi bánh chưng. Trông quán hộ bà một lát nhé?','Bà sang nhà bên chúc Tết. Trông quán hộ bà một lát nhé?','Bà đi rửa mẻ ly. Ai tới thì pha trà hộ bà nhé?'],
- how:'Rót trà, thêm nước, rồi thả đá. Nhớ chừa chỗ cho đá.',
+ how:'Rót trà, thêm nước, rồi thả đá. Nhớ chừa chỗ cho đá. Không thả đá thì là trà nóng.',
  own:['Nhạt thế này là nước pha trà rồi. Mà mát.','Vừa miệng. Khéo tay đấy.','Đậm đà. Tối nay khỏi ngủ.'],
- noice:'Trà đá mà chưa có đá à?',low:'Hơi vơi, thêm chút nữa đi.',weak:'Trà hay nước lọc đấy? Cho thêm trà với.',strong:'Đậm quá, cho thêm nước nhé.',full:'Đầy cốc rồi, không thêm được nữa.',
+ noice:'Tôi gọi trà đá mà, chưa có đá.',low:'Hơi vơi, thêm chút nữa đi.',weak:'Trà hay nước lọc đấy? Cho thêm trà với.',strong:'Đậm quá, cho thêm nước nhé.',full:'Đầy cốc rồi, không thêm được nữa.',
  spill:['Tràn rồi! Udon lùi lại một bước.','Lại tràn. Udon nhìn bạn, rồi nhìn ra cửa ngóng bà.'],waste:['Đổ đi cũng phí. Udon thở dài.','Lại đổ. Udon ngóng ra cửa xem bà về chưa.'],
  scold:'Ba lần rồi đấy! Trà chứ có phải nước lã đâu mà đổ đi. Để đấy bà pha.',there:'Đấy, thế này này. Bà lại đi đây.',
  s0:['Mát lịm. Nhạt mà dễ uống.','Thoang thoảng mùi trà thôi, uống như uống nước.','Hết cốc rồi. Giờ bỏ tiền vào giỏ.'],
@@ -202,6 +203,10 @@ const T={vi:{
  n4:['Khăn đỏ này là dải vải thừa của Gem. Quàng vào thành mốt.','Váy chị in lá phong. Hà Nội không có lá phong nên chị mặc bù.'],
  n5:['Áo xanh này không phải đồng phục đâu, vải vụn của Gem đấy.','Mũ này bằng vải, đội cho vui. Ra đường tôi đội mũ thật nhé.'],
  nx:['Trời này mà có đĩa hướng dương thì hết ý.','Udon nhìn tôi từ nãy. Chắc nhận ra vải áo.','Tay tôi là nét bút, cầm cốc cũng run.','Hôm qua tôi bị gió thổi, bay sang tận quán bên.','Đừng để tôi dính nước trà nhé, tôi phai màu đấy.'],
+ cold:'Trà đá',hot:'Trà nóng',ask2:'Đá hay nóng nào?',
+ h0:['Cho cốc trà nóng, ít trà thôi, không đá nhé.','Trà nóng nhạt nhạt thôi nhé.'],h1:['Cho cốc trà nóng, vừa vừa thôi.','Trời này làm cốc trà nóng. Vừa vừa nhé.'],h2:['Trà nóng, đậm vào nhé.','Cho cốc trà nóng thật đậm, không đá.'],
+ iced:'Tôi gọi trà nóng mà, sao lại có đá?',u0:'Ấm bụng, êm cả người. Tiền đây nhé.',u1:'Nóng hổi, vừa miệng. Gửi tiền này.',u2:'Nóng mà đậm, tỉnh cả ngày. Tiền đây nhé.',
+ sh:['Phù, phù. Nóng!','Ấm từ cổ xuống bụng.','Hết cốc rồi, ấm hẳn. Giờ bỏ tiền vào giỏ.'],ownh:'Không đá thì là trà nóng. Thổi đã rồi hẵng uống.',
  flask:'Mình mang bình đây, pha xong đổ vào bình giúp nhé.',ask2go:'Đang vội, cho ly nhựa mang về được không?',sit:'Ừ thì ngồi. Cũng có vội lắm đâu.',
  t0:['Nhạt đúng ý rồi. Tiền đây nhé.','Thanh thanh, dễ uống. Gửi tiền này.','Thế này tối mới ngủ được. Mai lại ghé.'],
  t1:['Vừa miệng quá. Tiền đây nhé.','Chát một tí, ngọt một tí. Gửi tiền này.','Không đậm không nhạt, khéo thế. Mai lại ghé.'],
@@ -236,8 +241,8 @@ en:{
  ba:'The tea lady',empty:'Note on the chair',me:'You',ud:'Udon',gem:'Nobody at the stall',
  hi:'New year, so tea first. Light or strong?',more:'Another glass? Light or strong?',give:'Here you go. Slowly now, nobody is rushing you.',
  leave:['I must check the bánh chưng pot. Mind the stall for me?','Off next door to say happy new year. Mind the stall for me?','I am washing glasses. Will you serve whoever comes?'],
- how:'Tea, then water, then ice. Leave room for the ice.',own:['That is water with a hint of tea. Cool, though.','Just right. You have the knack.','Strong. No sleep tonight.'],
- noice:'Iced tea with no ice?',low:'A bit short. Top it up, please.',weak:'Is this tea or water? More tea, please.',strong:'Too strong. A little more water, please.',full:'The glass is full.',
+ how:'Tea, then water, then ice. Leave room for the ice. No ice makes it hot tea.',own:['That is water with a hint of tea. Cool, though.','Just right. You have the knack.','Strong. No sleep tonight.'],
+ noice:'I asked for iced tea. Where is the ice?',low:'A bit short. Top it up, please.',weak:'Is this tea or water? More tea, please.',strong:'Too strong. A little more water, please.',full:'The glass is full.',
  spill:['It spilled! Udon steps back.','Spilled again. Udon looks at you, then at the door.'],waste:['Pouring it away is a waste too. Udon sighs.','Poured away again. Udon looks out for the tea lady.'],
  scold:'That is three times! This is tea, not tap water. Leave it, I will do it.',there:'There, like this. Off I go again.',
  s0:['Cool and light. Easy to drink.','Just a hint of tea. Goes down like water.','All gone. Now, money in the basket.'],
@@ -256,6 +261,10 @@ en:{
  n4:['This scarf is a leftover strip from Gem. Put it on and it is fashion.','My skirt has maple leaves. Hanoi has none, so I wear them.'],
  n5:['This blue is not a uniform. It is a Gem scrap.','This helmet is cloth, just for fun. On the road I wear a real one.'],
  nx:['Some sunflower seeds would make this perfect.','Udon keeps looking at me. He must know the fabric.','My arms are pen strokes, so I shake when I hold a glass.','The wind blew me over to the next stall yesterday.','Careful with the tea. I might run in the wash.'],
+ cold:'Iced tea',hot:'Hot tea',ask2:'Iced or hot?',
+ h0:['A hot tea, light, no ice please.','Hot and weak for me.'],h1:['One hot tea, medium.','This weather calls for hot tea. Medium, please.'],h2:['Hot tea, make it strong.','A really strong hot one, no ice.'],
+ iced:'I asked for hot tea. Why is there ice?',u0:'Warm and gentle. Here you go.',u1:'Piping hot and just right. Here is the money.',u2:'Hot and strong. I am set for the day. Here you go.',
+ sh:['Phew, hot!','Warm all the way down.','All gone, and I am warm. Now, money in the basket.'],ownh:'No ice makes it hot tea. Blow on it first.',
  flask:'I brought my flask, pour it in when it is ready.',ask2go:'I am in a hurry. A plastic cup to go?',sit:'All right, I will sit. No real hurry.',
  t0:['Nice and light. Here you go.','Gentle, easy to drink. Here is the money.','I will sleep well after this one. See you tomorrow.'],
  t1:['Just right. Here you go.','A bit bitter, a bit sweet. Here is the money.','Neither strong nor weak. Nicely made, I will be back.'],
@@ -315,7 +324,7 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 function paint(){
   const v=Math.min(1,level()),y=82-v*72,c=col(str());$('liq').setAttribute('y',v?y:99);$('liq').setAttribute('fill',c);$('top').setAttribute('cy',v?y:99);$('top').setAttribute('fill',c);$('top').style.filter='brightness(1.14)';
   $('cubes').innerHTML=Array.from({length:n},(_,i)=>{const x=[13,34,23,40,10,30][i%6],q=Math.min(66,y-5+(i>1?13+(i>>1)*4:0));return`<rect x="${x}" y="${v?q:66}" width="14" height="13" rx="3" transform="rotate(${[-12,14,6,-9,16,-5][i%6]} ${x+7} ${q+6})"/>`}).join('');
-  $('stream').style.height=Math.max(16,488+y*1.318-440)+'px'}
+  $('steam').classList.toggle('on',!n&&a+w>.2);$('stream').style.height=Math.max(16,488+y*1.318-440)+'px'}
 /* Hanoi time, wherever the visitor is: nap 12:00-13:00, shut 22:00-06:00.
    EVE = nights the stall stays open. To try one: #trua, #dem, #mo in the address. */
 const EVE=[['2026-12-31T22:00+07:00','2027-01-01T06:00+07:00']];
@@ -335,7 +344,8 @@ function holder(b,src){
   b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&mode==='mix'){e.preventDefault();if(!e.repeat)start(src)}});
   b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop(src)}});b.addEventListener('contextmenu',e=>e.preventDefault());return b}
 function set(m){mode=m;const P=$('pad'),cam=btn('cam',photoOpen),trio=[btn('togo',askTogo,'q'),btn('wish2',wishOpen,'q'),btn('cam',photoOpen,'q')];let l;
-  if(m==='ask')l=[...['it','vua','nhieu'].map((k,i)=>btn(k,()=>baMix(i),'t main')),...trio];
+  if(m==='ask')l=[...['it','vua','nhieu'].map((k,i)=>btn(k,()=>{want=i;say('ba','ask2');set('temp')},'t main')),...trio];
+  else if(m==='temp')l=[btn('cold',()=>baMix(want,0),'main'),btn('hot',()=>baMix(want,1),'main')];
   else if(m==='mix')l=[holder(btn('tea',0,'t tea','hold'),'tea'),holder(btn('wat',0,'t wat','hold'),'wat'),btn('ice',drop,'t ice','tap'),btn('redo',redo),btn(shift?'serve':'mine',shift?serve:drinkOwn,'main')];
   else if(m==='drink')l=[btn('sip',sip,'main w'),...trio];
   else if(m==='owe')l=[btn('pay',pay,'main w'),...trio];
@@ -349,10 +359,10 @@ function set(m){mode=m;const P=$('pad'),cam=btn('cam',photoOpen),trio=[btn('togo
   P.replaceChildren(...l);document.body.classList.toggle('away',!here);document.body.classList.toggle('night',m==='shut');$('notet').innerHTML=t(m==='shut'?'shutnote':!here&&!shift&&hour()==='nap'?'napnote':'note');const u=m==='shut'?'ud-ngu':'ud-vay';if($('udon').dataset.u!==u){$('udon').dataset.u=u;$('udon').firstElementChild.src='images/studio/udon/'+u+'.webp'}hud()}
 function hud(){const h=$('hud'),o=shift&&!shift.over;h.hidden=!o;if(o){const e=document.createElement('span');e.textContent=t('hud')(Math.min(6,shift.i+1),shift.ok*3,shift.waste);h.replaceChildren(e)}
   const q=o&&shift.g&&mode==='mix';$('say').classList.toggle('has',!!q&&mode!=='togoq');$('want').toggleAttribute('hidden',!q||mode==='togoq');$('time').hidden=!q;
-  if(q)$('want').innerHTML=`<path d="M8 20 L56 20 L52 81 Q32 87 12 81Z" fill="${col(CUT[shift.g.cut])}"/><path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="4"/>`}
+  if(q)$('want').innerHTML=`<path d="M8 20 L56 20 L52 81 Q32 87 12 81Z" fill="${col(CUT[shift.g.cut])}"/><path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="4"/>${shift.g.hot?'<path d="M22 -2c-5-7 5-11 0-18M42 -2c-5-7 5-11 0-18" fill="none" stroke="#b4562c" stroke-width="5" stroke-linecap="round"/>':'<g fill="#fff" stroke="#7fa3a8" stroke-width="2.5"><rect x="13" y="13" width="17" height="16" rx="3" transform="rotate(-10 21 21)"/><rect x="34" y="14" width="17" height="16" rx="3" transform="rotate(12 42 22)"/></g>'}`}
 function clear(){a=w=n=full=0;paint();$('puddle').style.opacity=0}
 /* pouring */
-let raf=0,wt=0;
+let raf=0,wt=0,want=1;
 function start(src){if(pourer)return;pourer=src;$('puddle').style.opacity=0;$(src==='tea'?'kettle':'jug').classList.add('pour');$('stream').style.background=src==='tea'?'#7a3f16':'#bcdfe4';
   wt=setTimeout(()=>{$('stream').classList.add('on');water(true);let p=performance.now();const f=now=>{const d=.36*Math.min(60,now-p)/1000;p=now;if(pourer==='tea')a+=d;else w+=d;paint();if(level()>1.01){stop(pourer);spill();return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)},330)}
 function stop(src){if(!pourer||pourer!==src)return;pourer='';clearTimeout(wt);cancelAnimationFrame(raf);$('kettle').classList.remove('pour');$('jug').classList.remove('pour');$('stream').classList.remove('on');water(false)}
@@ -361,14 +371,14 @@ function spill(){const k=1-n*ICE,q=a+w;if(q>k){a*=k/q;w*=k/q}paint();const u=$('
 function redo(){if(mode!=='mix'||pourer||!level())return;clear();S.splash();loss('waste')}
 function loss(k){bad++;if(shift)shift.waste++;hop();hud();if(bad>=3){scold();return}say('ud',[k,bad-1])}
 async function pourTo(src,amt){start(src);const to=src==='tea'?()=>a>=amt:()=>w>=amt;while(!to())await W8(16);stop(src)}
-async function mixFor(i){const T=.72;await pourTo('tea',T*CUT[i]);await W8(350);await pourTo('wat',T*(1-CUT[i]));for(let k=0;k<3;k++){await W8(260);n++;clink(2200+k*90);paint()}await W8(300)}
-async function scold(){bad=0;const id=run;if(!shift&&hour()==='nap'){set('busy');await W8(500);say('gem','napmad');await W8(1800);clear();set('mix');return}set('busy');await W8(650);face(1);S.mad();here=true;set('busy');say('ba','scold');clear();await W8(2300);const i=shift?shift.g.cut:1;await mixFor(i);if(id!==run)return;face(0);say('ba','there');await W8(1900);here=false;
+async function mixFor(i,hot){const T=hot?.86:.72;await pourTo('tea',T*CUT[i]);await W8(350);await pourTo('wat',T*(1-CUT[i]));for(let k=0;k<(hot?0:3);k++){await W8(260);n++;clink(2200+k*90);paint()}await W8(300)}
+async function scold(){bad=0;const id=run;if(!shift&&hour()==='nap'){set('busy');await W8(500);say('gem','napmad');await W8(1800);clear();set('mix');return}set('busy');await W8(650);face(1);S.mad();here=true;set('busy');say('ba','scold');clear();await W8(2300);const i=shift?shift.g.cut:1;await mixFor(i,shift&&shift.g.hot);if(id!==run)return;face(0);say('ba','there');await W8(1900);here=false;
   if(shift){shift.help++;clear();next(id)}else{full=level();owe=true;cups++;set('drink');say('empty','how')}}
 /* sitting down for tea */
-async function baMix(i){set('busy');clear();await mixFor(i);full=level();owe=true;cups++;say('ba',cups%2?'give':pick('tip'));set('drink')}
+async function baMix(i,hot){set('busy');clear();await mixFor(i,hot);full=level();owe=true;cups++;say('ba',cups%2?'give':pick('tip'));set('drink')}
 function selfMix(){clear();say('gem','how');set('mix')}
-function drinkOwn(){if(pourer)return;if(level()<.35){say('ud','low');return}if(!n){say('ud','noice');return}full=level();owe=true;cups++;bad=0;clink();say('ud',['own',str()<.38?0:str()>.62?2:1]);set('drink')}
-let sp=0;function sip(){if(mode!=='drink')return;const v=str(),kind=v<.38?'s0':v>.62?'s2':'s1';sp++;const k=(3-sp)/(4-sp);a*=k;w*=k;n=sp>=3?0:Math.max(1,n-1);if(sp>=3)clear();else paint();S.slurp();say('me',[kind,sp-1]);if(sp>=3){sp=0;set('owe')}}
+function drinkOwn(){if(pourer)return;if(level()<.35){say('ud','low');return}full=level();owe=true;cups++;bad=0;clink();say('ud',n?['own',str()<.38?0:str()>.62?2:1]:'ownh');set('drink')}
+let sp=0,hotCup=false;function sip(){if(mode!=='drink')return;const v=str();if(!sp)hotCup=!n;const kind=hotCup?'sh':v<.38?'s0':v>.62?'s2':'s1';sp++;const k=(3-sp)/(4-sp);a*=k;w*=k;n=sp>=3||hotCup?0:Math.max(1,n-1);if(sp>=3)clear();else paint();S.slurp();say('me',[kind,sp-1]);if(sp>=3){sp=0;set('owe')}}
 async function pay(){if(!owe||mode!=='owe'){if(mode==='ask'||mode==='away'||mode==='nap')say(voice(),'paidno');else if(mode==='drink')say(voice(),'first');return}
   owe=false;set('busy');cash();await W8(800);S.coin();
   const h=hour();
@@ -380,11 +390,12 @@ function hop(q){if(!q)S.bark();const u=$('udon');u.classList.remove('hop');void 
 /* minding the stall: six customers, each with their own patience */
 function startShift(){const id=++run;score=null;bad=0;here=false;ch2=null;$('guest2').classList.remove('in');const c=[0,1,2,0,1,2].sort(()=>Math.random()-.5),who=[0,1,2,3].sort(()=>Math.random()-.5);who.splice(2,0,5);who.splice(4,0,4);
   const at=[1,2,3,4].sort(()=>Math.random()-.5).slice(0,2);if(Math.abs(at[0]-at[1])<2)at[1]=at[0]>2?1:4;
-  shift={talk:at,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i]})),g:null};clear();next(id)}
+  const hots=[1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,2);
+  shift={talk:at,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i],hot:hots.includes(i)})),g:null};clear();next(id)}
 function guest(m){$('guest').firstElementChild.src=IMG+'k'+(shift.g.k+1)+(m?'b':'a')+'.webp'}
 async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in');await W8(450);if(id!==run)return;clear();shift.i++;if(shift.i>=6){finish();return}
   const g=shift.g=shift.list[shift.i];guest(0);$('guest').classList.toggle('kid',g.k===3);await W8(60);$('guest').classList.add('in');S.step();await W8(420);if(id!==run)return;
-  g.max=g.left=44-shift.i*3;g.said=Math.random()<.2;g.when=5+Math.random()*3;g.o=pick('o'+g.cut);
+  g.max=g.left=44-shift.i*3;g.said=Math.random()<.2;g.when=5+Math.random()*3;g.o=pick((g.hot?'h':'o')+g.cut);
   if(g.k===5){say([5],'ask2go');set('togoq')}else order()}
 function order(x){const g=shift.g,p=g.k===4?[g.o,'flask']:x?[x,g.o]:shift.i?[g.o]:[g.o,'how'];say([g.k],...p);set('mix');tick(run)}
 function seat(){order('sit')}
@@ -394,8 +405,8 @@ function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==
   if(g.left<=0&&mode==='mix'){g.done=1;if(pourer)stop(pourer);guest(1);say([g.k],'bye');set('busy');setTimeout(()=>id===run&&next(id),1500);return}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function serve(){if(mode!=='mix'||pourer)return;const g=shift.g,v=str(),d=v-CUT[g.cut];
   const no=k=>{guest(1);say([g.k],k);S.huh()};
-  if(!a&&!w)return no('low');if(Math.abs(d)>TOL)return no(d<0?'weak':'strong');if(!n)return no('noice');if(level()<.7)return no('low');
-  g.done=1;shift.ok++;bad=0;guest(0);say([g.k],pick('t'+g.cut));set('busy');cash();const id=run;setTimeout(S.coin,750);setTimeout(()=>{if(id===run)shift.talk.includes(shift.i)?chat(id):next(id)},1500)}
+  if(!a&&!w)return no('low');if(Math.abs(d)>TOL)return no(d<0?'weak':'strong');if(g.hot&&n)return no('iced');if(!g.hot&&!n)return no('noice');if(level()<.7)return no('low');
+  g.done=1;shift.ok++;bad=0;guest(0);say([g.k],g.hot?'u'+g.cut:pick('t'+g.cut));set('busy');cash();const id=run;setTimeout(S.coin,750);setTimeout(()=>{if(id===run)shift.talk.includes(shift.i)?chat(id):next(id)},1500)}
 /* two customers argue about green living while the player listens */
 let ch2=null;
 async function chat(id){const k=shift.g.k,o=[0,1,2,3,4,5].filter(x=>x!==k),b=o[Math.floor(Math.random()*o.length)];ch2={c:pick('chat')[1],n:-1,k,b,id};
