@@ -32,6 +32,7 @@ header a img{flex:none;width:40px;height:40px;object-fit:contain}header h1{font-
 #scene{position:relative;flex:1;overflow:hidden}
 #bg{position:absolute;left:50%;bottom:0;transform-origin:0 100%;pointer-events:none}
 #sky{position:absolute;inset:0;background:url(images/studio/bg/ngoai-lap.webp) center top/auto 300% repeat-x}
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #stage{position:absolute;left:50%;bottom:0;width:600px;height:740px;transform-origin:50% 100%;margin-left:-300px}
 #stage>*{position:absolute}
 #stage img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -105,6 +106,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
 <main id="scene">
   <div id="sky"></div>
   <img id="bg" src="images/studio/bg/ngoai.webp" alt="">
+  <canvas id="fw" aria-hidden="true"></canvas>
   <div id="stage">
     <div class="sway" style="left:18px;top:128px;width:104px"><img src="images/studio/vn/vn-01.webp" alt=""></div>
     <div class="sway" style="left:505px;top:120px;width:58px;animation-delay:-2s"><img src="images/studio/vn/vn-03.webp" alt=""></div>
@@ -173,7 +175,7 @@ const T={vi:{
  title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',mh:'Ghé thăm Gem',ms:'Theo dõi Gem',cr:'Nhạc:',cr2:'(chỉnh nhỏ tiếng)',l1:'Trang chủ',l2:'Sản phẩm',l3:'Studio 2D',l4:'Workshop',l5:'Câu chuyện Gem',l6:'Địa chỉ, giờ mở cửa',
  napnote:'Bà ngủ trưa.<br>Tự rót, tự trả nhé',shutnote:'Quán nghỉ rồi.<br>Mai ghé nhé',studio:'Dạo Studio 2D của Gem',
  nap:'12 giờ đến 1 giờ trưa bà chợp mắt. Khách tự rót, tự uống, tự trả tiền nhé.',napz:['Tiền rơi keng một tiếng. Trong nhà bà trở mình, ngủ tiếp.','Udon gật đầu cảm ơn. Bà vẫn đang ngáy.'],napmad:'Ba lần rồi đấy nhé! Bà nằm trong này nghe hết.',shut:'Quán đóng từ 10 giờ tối, 6 giờ sáng mở lại. Hẹn mai ghé uống trà nhé.',shutz:'Udon ngủ rồi. Mai nhé.',eve:'Đêm nay bà thức bán xuyên giao thừa. Ít trà hay nhiều trà nào?',
- ny:'Sang năm mới rồi! Bà chúc mừng năm mới.',ny2:'Vào làm cốc trà lấy may. Ít trà hay nhiều trà nào?',
+ cd:'Sắp giao thừa rồi! Đếm cùng bà nhé.',cdl:'nữa là giao thừa',hny:'Chúc mừng năm mới',ny:'Sang năm mới rồi! Bà chúc mừng năm mới.',ny2:'Vào làm cốc trà lấy may. Ít trà hay nhiều trà nào?',
  wish2:'Gửi lời chúc',wh:'Gửi lời chúc bà',wp:'Viết vài dòng chúc bà, hoặc chúc người ghé quán sau bạn.',wl:'Lời chúc của bạn',wn:'Tên (không bắt buộc)',wsend:'Gửi bà',wsending:'Đang gửi…',wnote:'Lời chúc hiện công khai ngay trên quán, nên đừng ghi số điện thoại hay địa chỉ nhé.',
  wok:'Bà nhận rồi, cảm ơn nhé! Lời chúc đã dán lên quán.',wokp:'Gem nhận rồi. Đọc xong, nếu là hiểu lầm Gem sẽ dán lên.',wbad:'Viết vài chữ rồi gửi nhé.',wwait:'Bạn vừa gửi rồi, đợi một phút rồi viết tiếp nhé.',wbusy:'Đang nhiều người chúc quá. Bạn thử lại sau ít phút nhé.',wfail:'Chưa gửi được. Bạn thử lại sau chút nhé.',wprev:'Đây là bản chạy thử nên chưa gửi được. Lên web Gem là gửi được.',
  wspam:'Lời chúc có đường link hoặc số điện thoại. Bạn bỏ ra rồi gửi lại nhé.',wrude:'Bà nghe có từ hơi nặng. Bạn sửa lại nhé. Nếu bị hiểu lầm thì bấm nút dưới, Gem sẽ đọc lại.',wapp:'Hiểu lầm rồi, nhờ Gem xem lại',wall:'Khách trước chúc',wnone:'Chưa có lời nào. Bạn mở hàng nhé?',wanon:'Một người ghé quán',
@@ -250,7 +252,7 @@ en:{
  title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ms:'Follow Gem',cr:'Music:',cr2:'(volume lowered)',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
  napnote:'Napping.<br>Pour and pay yourself',shutnote:'Closed.<br>See you tomorrow',studio:"Visit Gem's Studio 2D",
  nap:'I nap from 12 to 1. Pour your own, drink up, and pay the basket.',napz:['The coins clink. Indoors she turns over and sleeps on.','Udon nods his thanks. She is still snoring.'],napmad:'That is three times! I can hear you from in here.',shut:'We close at 10 pm and open at 6 am. Come by for tea tomorrow.',shutz:'Udon is asleep. Tomorrow.',eve:'I am up all night for New Year. Light or strong?',
- ny:'It is the new year! Happy New Year from me.',ny2:'Have a glass for luck. Light or strong?',
+ cd:'Nearly midnight! Count down with me.',cdl:'to midnight',hny:'Happy New Year',ny:'It is the new year! Happy New Year from me.',ny2:'Have a glass for luck. Light or strong?',
  wish2:'Send a wish',wh:'Send her a wish',wp:'A few lines for the tea lady, or for whoever stops by next.',wl:'Your wish',wn:'Name (optional)',wsend:'Send',wsending:'Sending…',wnote:'Wishes appear publicly right away, so leave out phone numbers and addresses.',
  wok:'She got it, thank you! Your wish is up.',wokp:'Gem got it. If it was a misunderstanding, it will go up after a read.',wbad:'Write a few words first.',wwait:'You just sent one. Give it a minute.',wbusy:'So many wishes right now. Try again in a few minutes.',wfail:'Could not send. Please try again in a bit.',wprev:'This is a preview, so nothing is sent. It works on the Gem website.',
  wspam:'There is a link or a phone number in there. Take it out and send again.',wrude:'That sounded a bit rough. Please reword it. If it was a misunderstanding, use the button below and Gem will read it.',wapp:'A misunderstanding, ask Gem to check',wall:'Wishes from earlier customers',wnone:'None yet. Will you be the first?',wanon:'A visitor',
@@ -365,10 +367,10 @@ function paint(){
 /* Hanoi time, wherever the visitor is: nap 12:00-13:00, shut 22:00-06:00.
    EVE = nights the stall stays open. To try one: #trua, #dem, #mo in the address. */
 const EVE=[['2026-12-31T22:00+07:00','2027-01-01T06:00+07:00']];
-function hour(){const h={'#trua':'nap','#dem':'shut','#mo':'open','#tet':'open'}[location.hash];if(h)return h;const d=Date.now();if(EVE.some(([a,b])=>d>=Date.parse(a)&&d<Date.parse(b)))return'eve';const H=new Date(d+7*36e5).getUTCHours();return H>=22||H<6?'shut':H===12?'nap':'open'}
+function hour(){const h={'#trua':'nap','#dem':'shut','#mo':'open','#tet':'open','#demnguoc':'open'}[location.hash];if(h)return h;const d=Date.now();if(EVE.some(([a,b])=>d>=Date.parse(a)&&d<Date.parse(b)))return'eve';const H=new Date(d+7*36e5).getUTCHours();return H>=22||H<6?'shut':H===12?'nap':'open'}
 /* the new year days she greets with a wish (also #tet) */
 const NY=[['2027-01-01T00:00+07:00','2027-01-04T00:00+07:00'],['2027-02-06T00:00+07:00','2027-02-13T00:00+07:00']];let greeted=0;
-const isNY=()=>location.hash==='#tet'||NY.some(([a,b])=>Date.now()>=Date.parse(a)&&Date.now()<Date.parse(b));
+const isNY=()=>location.hash==='#tet'||location.hash==='#demnguoc'&&fT0!==null&&Date.now()>=fT0||NY.some(([a,b])=>Date.now()>=Date.parse(a)&&Date.now()<Date.parse(b));
 function greet(){greeted=1;S.win();say('ba','ny',pick('wish'),'ny2')}
 /* where a round starts, by the clock; keep = leave what was just said */
 function begin(keep){const h=hour();shift=null;clear();here=h==='open'||h==='eve';set(h==='nap'?'nap':h==='shut'?'shut':'ask');
@@ -565,9 +567,58 @@ function lang(){document.documentElement.lang=L;document.title=t('title');docume
 function snd(){$('snd').innerHTML=SP+(on?'<path d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>';$('snd').setAttribute('aria-pressed',on)}
 $('lang').onclick=()=>{L=L==='vi'?'en':'vi';try{localStorage.setItem(KEY,L)}catch(e){}lang()};
 $('snd').onclick=()=>{on=!on;try{localStorage.setItem('gem-trada-am',on?1:0)}catch(e){}if(on){audio();music()}else{water(false);mu&&mu.pause();ac&&ac.suspend()}snd()};
+/* new year's eve: the last minute counts down, then fireworks sewn in running stitch. Everything is drawn from one number,
+   the seconds since midnight, so it follows the visitor's clock. Coming later that night starts a show of one's own.
+   To try: #tet (fireworks), #demnguoc (12 seconds before midnight) */
+const MID=Date.parse('2027-01-01T00:00+07:00'),FEND=Date.parse('2027-01-01T06:00+07:00'),CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FC=[['#f6c04d','#ffe9b0'],['#ef6a52','#ffc9a8'],['#a9cf72','#e9f3c0'],['#86cbe0','#e2f5f7'],['#f39ab4','#ffe0e6'],['#fff1d6','#f6c04d']];
+let fT0=null,fId=0,fPrev=-1e9,fKey='',fDpr=1;
+const rnd=n=>{const x=Math.sin(n*127.1+31.7)*43758.5453;return x-Math.floor(x)};
+/* shell i: when it bursts, where, how big. Dense for the first half minute, then one now and again */
+const shell=i=>({t:i<60?.15+i*.52+rnd(i)*.34:33+(i-60)*5+rnd(i)*2.5,x:.08+.84*((i*.382+rnd(i+.3)*.22)%1),y:.1+rnd(i+.6)*.4,R:(i%6===0?.36:.2+rnd(i+.9)*.1),k:i%4,c:FC[Math.floor(rnd(i+.2)*6)]});
+function fwWhen(){const h=location.hash,n=Date.now();if(h==='#tet'||h==='#demnguoc'){if(fKey!==h){fKey=h;fT0=n+(h==='#tet'?800:12000)}return}
+  if(fKey){fKey='';fT0=null}if(n>=MID-6e4&&n<FEND){if(fT0===null)fT0=n<MID+34e3?MID:n+1200}else fT0=null}
+function boom(R){hiss(.9,.1+R*.3,150,.7,0,60);hiss(.5,.035,3200,.8,.12,1500)}
+function fwStep(){fwWhen();if(fT0===null){if(fId){cancelAnimationFrame(fId);fId=0;const c=$('fw');c.getContext('2d').clearRect(0,0,c.width,c.height)}return}if(!fId){fPrev=-1e9;fId=requestAnimationFrame(fwLoop)}}
+function fwLoop(){fwWhen();if(fT0===null){fId=0;fwStep();return}fId=requestAnimationFrame(fwLoop);const T=(Date.now()-fT0)/1000;fwDraw(T);
+  const live=T-fPrev<1;if(live){const run=ac&&ac.state==='running'&&on;
+    if(T<0&&T>-10.2&&Math.floor(T)!==Math.floor(fPrev)&&run)tone(T>-1?988:740,.22,.09,'triangle');
+    if(run&&T>0)for(let i=Math.max(0,Math.floor(T<33?T/.52-3:60+(T-33)/5-2)),e=i+7;i<e;i++){const b=shell(i);if(b.t>fPrev&&b.t<=T)boom(b.R)}}
+  if(mode==='ask'&&here&&!$('dlg').open&&!$('wd').open){
+    if(T<0&&T>-58&&(fT0===MID||fKey==='#demnguoc')&&['hi','eve','more'].includes(last[1][0][0]))say('ba','cd');
+    if(T>=0&&T<30&&!greeted)greet();
+    if(live&&fPrev<5.5&&T>=5.5&&!lis)party()}
+  fPrev=T}
+/* neighbours come out to watch */
+function party(){for(const[g,k]of[['guest',0],['guest2',3]]){$(g).firstElementChild.src=IMG+'k'+(k+1)+'a.webp';$(g).classList.toggle('kid',k===3);$(g).classList.add('in')}S.step()}
+function fwDraw(T){const c=$('fw'),q=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight,D=Math.min(2,devicePixelRatio||1)*fDpr;
+  if(c.width!==Math.round(W*D)||c.height!==Math.round(H*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}
+  q.setTransform(D,0,0,D,0,0);q.clearRect(0,0,W,H);
+  const dk=Math.max(0,Math.min(1,T<0?(T+60)/3:(T+13)/1.5)),g=q.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f1636f7');g.addColorStop(.5,'#18214be6');g.addColorStop(1,'#222c58b8');q.globalAlpha=dk;q.fillStyle=g;q.fillRect(0,0,W,H);
+  q.fillStyle='#fff3d2';for(let i=0;i<34;i++){q.globalAlpha=dk*(.25+.35*Math.abs(Math.sin(T*.7+i)));q.beginPath();q.arc(rnd(i+90)*W,rnd(i+140)*H*.5,.7+rnd(i)*.9,0,7);q.fill()}
+  q.globalAlpha=1;q.lineCap='round';const U=Math.min(W,H*1.05,620);
+  if(T>-1){const a=T<33?Math.floor(T/.52)-6:60+Math.floor((T-33)/5)-2;for(let i=Math.max(0,a);i<a+11;i++)burst(q,shell(i),T,W,H,U)}
+  const cy=Math.max(H*.36,$('say').offsetTop+$('say').offsetHeight+Math.min(96,U*.2)+14);
+  if(T<0)count(q,T,W*(document.body.classList.contains('away')?.27:.6),cy,U);else if(T<5.4){const top=$('say').offsetTop+$('say').offsetHeight+16,ba=$('ba').getBoundingClientRect().top-c.getBoundingClientRect().top,room=Math.max(70,ba-top);const z=Math.min(U*.3,room*.92);title(q,T,W/2,top+Math.max(z*.42,room/2-z*.12),z)}}
+function burst(q,b,T,W,H,U){const d=T-b.t,x=b.x*W,y=b.y*H,R=b.R*U;
+  if(d<0){if(CALM||d<-.75)return;const p=1+d/.75,e=1-(1-p)*(1-p),y0=H*.86,yy=y0+(y-y0)*e;q.strokeStyle=b.c[1];q.lineWidth=2.2;q.setLineDash([7,8]);q.globalAlpha=.75*Math.min(1,p*4);q.beginPath();q.moveTo(x,yy);q.lineTo(x,Math.min(y0,yy+R*.7));q.stroke();q.setLineDash([]);q.globalAlpha=1;return}
+  if(d>2.3)return;const p=CALM?1:1-Math.pow(1-Math.min(1,d/1.15),3),f=d<.9?1:Math.max(0,1-(d-.9)/1.4),dr=R*.16*d*d,n=b.k===1?22:b.k===2?8:16;
+  if(d<.5){const g=q.createRadialGradient(x,y,0,x,y,R*.9);g.addColorStop(0,b.c[0]+'55');g.addColorStop(1,b.c[0]+'00');q.globalAlpha=1-d*2;q.fillStyle=g;q.beginPath();q.arc(x,y,R*.9,0,7);q.fill()}
+  for(const[w,al]of[[7,.16],[2.6,1]]){q.lineWidth=w;q.globalAlpha=f*al;
+    if(b.k===2){/* a sewn flower */for(let i=0;i<n;i++){const a=i/n*6.283+b.x*9,s=.36,r=R*p;q.strokeStyle=b.c[i%2];q.setLineDash([6,7]);q.beginPath();q.moveTo(x,y+dr*.3);q.quadraticCurveTo(x+Math.cos(a-s)*r*.75,y+Math.sin(a-s)*r*.75+dr*.6,x+Math.cos(a)*r,y+Math.sin(a)*r+dr);q.quadraticCurveTo(x+Math.cos(a+s)*r*.75,y+Math.sin(a+s)*r*.75+dr*.6,x,y+dr*.3);q.stroke()}}
+    else for(const[m,o,l]of b.k===3?[[1,0,.34],[.56,.2,.24]]:[[1,0,.62]])for(let i=0;i<n;i++){const a=(i+o)/n*6.283+b.x*9,r=R*p*m*(b.k===1&&i%2?.72:1),r0=r*(1-l*(1-Math.max(0,d-.7)*.35));q.strokeStyle=b.c[i%2];q.setLineDash([6,7]);q.beginPath();q.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r+dr);q.lineTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0+dr*.5);q.stroke()}}
+  q.setLineDash([]);if(b.k!==2){q.fillStyle=b.c[1];for(let i=0;i<n;i++){const a=i/n*6.283+b.x*9,r=R*p*(b.k===1&&i%2?.72:1)*1.05;q.globalAlpha=f*(.55+.45*Math.sin(d*22+i*2));q.beginPath();q.arc(x+Math.cos(a)*r,y+Math.sin(a)*r+dr,2.6,0,7);q.fill()}}q.globalAlpha=1}
+function count(q,T,x,y,U){const n=Math.ceil(-T),fr=n+T,big=n<=10,z=Math.min(big?92:66,U*.2)*(big&&!CALM?1+.1*Math.pow(1-fr,3)*0+.09*Math.pow(Math.max(0,1-fr*3),2):1);
+  q.globalAlpha=Math.min(1,(T+60)/2)*Math.min(1,(T+12.5)>0||T<-13?1:1);q.fillStyle='#fffaf0';q.beginPath();q.arc(x,y,z,0,7);q.fill();
+  q.lineWidth=z*.055;q.setLineDash([z*.13,z*.115]);q.strokeStyle='#e3cba6';q.beginPath();q.arc(x,y,z*.87,0,7);q.stroke();q.strokeStyle='#b4342c';q.beginPath();q.arc(x,y,z*.87,-1.571,-1.571+6.283*(big?fr:1-n/60));q.stroke();q.setLineDash([]);
+  q.fillStyle='#b4342c';q.textAlign='center';q.textBaseline='middle';q.font=`800 ${z*(big?1.12:.8)}px Nunito, sans-serif`;q.fillText(n,x,y+(big?z*.06:-z*.08));if(!big){q.fillStyle='#5C5A4A';q.font=`600 ${z*.17}px "Be Vietnam Pro", sans-serif`;q.fillText(t('cdl'),x,y+z*.42)}q.textBaseline='alphabetic';q.globalAlpha=1}
+function title(q,T,x,y,Z){const p=CALM?1:Math.min(1,T/.45),e=1+1.7*Math.pow(p-1,3)+.7*Math.pow(p-1,2),a=T>4.6?1-(T-4.6)/.8:1,z=Z*Math.max(.01,e);q.globalAlpha=Math.max(0,a);q.textAlign='center';q.lineJoin='round';
+  q.font=`800 ${z}px Nunito, sans-serif`;q.strokeStyle='#8e231d';q.lineWidth=z*.17;q.strokeText('2027',x,y+z*.2);q.fillStyle='#fffaf0';q.fillText('2027',x,y+z*.2);q.strokeStyle='#f6c04d';q.lineWidth=z*.022;q.setLineDash([z*.055,z*.05]);q.lineDashOffset=-T*z*.05;q.strokeText('2027',x,y+z*.2);q.setLineDash([]);
+  q.font=`800 ${z*.27}px Nunito, sans-serif`;q.strokeStyle='#0f1636';q.lineWidth=z*.07;q.strokeText(t('hny'),x,y+z*.62);q.fillStyle='#ffe9b0';q.fillText(t('hny'),x,y+z*.62);q.globalAlpha=1}
+setInterval(fwStep,1000);
 function fit(){const r=$('scene').getBoundingClientRect(),k=Math.min(r.width/600,r.height/640,1.35);$('stage').style.transform=`scale(${k})`;
   const b=$('bg'),s=740/1024*k;b.style.width=2686*s+'px';b.style.marginLeft=-1190*s+'px';b.style.height=740*k+'px'}
-const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();{const l=/[?&]l=(vi|en)/.exec(location.search);if(l&&/[?&]anh=/.test(location.search))L=l[1]}lang();begin();fromApp();
+const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();{const l=/[?&]l=(vi|en)/.exec(location.search);if(l&&/[?&]anh=/.test(location.search))L=l[1]}lang();begin();fromApp();fwStep();
 setInterval(()=>{if(mode==='ask'&&here&&isNY()&&!greeted){greet();return}const h=hour(),w=h==='nap'||h==='shut'?h:'ask';if(['ask','nap','shut','away'].includes(mode)&&w!==mode&&!(mode==='away'&&w==='ask'))begin()},5000);addEventListener('hashchange',()=>{run++;lis=null;clearTimeout(lt);greeted=0;$('guest').classList.remove('in');$('guest2').classList.remove('in');begin()});
 
 for(let i=1;i<7;i++)for(const m of'ab')new Image().src=IMG+'k'+i+m+'.webp';new Image().src=IMG+'ba-mang.webp';

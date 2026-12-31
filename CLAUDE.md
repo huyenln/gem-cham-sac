@@ -406,6 +406,7 @@ Công bố (Anna 12/11/2026, chi tiết: `docs/design.md` → "Studio: công b�
 - Giờ Hà Nội (`hour()`): 12-13h bà ngủ trưa, 22-6h đóng cửa, `EVE` = đêm mở xuyên, `NY` = ngày bà chúc năm mới. Thử: `#trua`, `#dem`, `#mo`, `#tet`.
 - Nhạc: bản thu thật trong `audio/`, tới 6:00 01/01/2027 là "Auld Lang Syne" (U.S. Navy Band, phạm vi công cộng), sau đó "Carefree" (Kevin MacLeod, CC BY 4.0: **phải giữ dòng ghi nguồn ở cuối menu**). Không dùng nhạc AI (Anna 31/12). Nghe thử: `#tet`, `#mai`.
 - Lưu ảnh: iPhone mở bảng chia sẻ, Android tải thẳng; trong Facebook / Zalo / Threads thì nút "Mở trình duyệt để lưu ảnh" (`webLink()` → `?anh=`, dựng lại ảnh ở trình duyệt; ảnh riêng của khách không gửi đi nên phải chọn lại).
+- Giao thừa (`fwDraw()`, canvas `#fw`): 23:59 đếm ngược, 0:00 pháo hoa đường chỉ khâu + "2027", tới 6:00 ai vào cũng được xem một lượt. Mọi thứ vẽ theo giây tính từ 0 giờ (`MID`, `FEND`); năm sau đổi hai mốc này và chữ 2027. Thử: `#demnguoc`, `#tet`.
 - Mỗi ca 1 khách hỏi bà đi đâu (`where()`): đáp đúng lời bà dặn lúc đi (`gone`) hay sai thì khách nói khác nhau, không phạt.
 - Uống từ 2 cốc trở lên thì có nút "ngồi nghe buôn chuyện" (`listen()` / `story()`): chuyện trong `chat` tự chạy nối nhau tới khi khách thôi.
 - Mẹo và dữ kiện trong `chat` / `tip`: **chỉ thêm khi đã tra nguồn** (Anna 31/12). Đã tra: COP32 (UNFCCC), Net Zero 2050 (COP26), vỏ hộp sữa (Tetra Pak), khóa kéo, giày ẩm, bã trà. Mẹo xỏ kim đã bỏ (Anna 31/12).
