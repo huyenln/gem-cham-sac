@@ -406,6 +406,7 @@ Công bố (Anna 12/11/2026, chi tiết: `docs/design.md` → "Studio: công b�
 - Giờ Hà Nội (`hour()`): 12-13h bà ngủ trưa, 22-6h đóng cửa, `EVE` = đêm mở xuyên, `NY` = ngày bà chúc năm mới. Thử: `#trua`, `#dem`, `#mo`, `#tet`.
 - Nhạc: bản thu thật trong `audio/`, tới 6:00 01/01/2027 là "Auld Lang Syne" (U.S. Navy Band, phạm vi công cộng), sau đó "Carefree" (Kevin MacLeod, CC BY 4.0: **phải giữ dòng ghi nguồn ở cuối menu**). Không dùng nhạc AI (Anna 31/12). Nghe thử: `#tet`, `#mai`.
 - Lưu ảnh: iPhone mở bảng chia sẻ, Android tải thẳng; trong Facebook / Zalo / Threads thì nút "Mở trình duyệt để lưu ảnh" (`webLink()` → `?anh=`, dựng lại ảnh ở trình duyệt; ảnh riêng của khách không gửi đi nên phải chọn lại).
+- Mỗi ca 1 khách hỏi bà đi đâu (`where()`): đáp đúng lời bà dặn lúc đi (`gone`) hay sai thì khách nói khác nhau, không phạt.
 - Không pha / pha dở / pha sai 2 lần thì khách tự pha (`takeOver()`), không ai trách, bà cảm ơn. Mỗi ca 1 khách quên trả tiền (`shift.forget`): gọi Udon, hoặc khách sau gửi hộ. Không có khách quỵt (Anna 31/12).
 - Lời chúc: `post_wish()` lọc ở database, lời thường lên thẳng, từ nặng thì khách nhờ xem lại → admin → Lời nhắn (`notes.place = 'tra-da'`). Sửa từ lọc nhầm: `wish_rude()` + `RUDE` trong trang. Migration `20261231_loi_chuc_tra_da.sql` **đã chạy 31/12**.
 
