@@ -136,6 +136,11 @@ window.GemDB = (function () {
       return req('/rest/v1/notes?select=id,body,name,created_at&status=eq.approved&place=eq.studio&order=created_at.desc&limit=60');
     },
 
+    // Bộ đếm Quán trà đá: tổng số theo ngày, chỉ nhân sự đọc được.
+    gameCounts: function () {
+      return req('/rest/v1/game_counts?select=day,event,n&order=day.desc&limit=2000');
+    },
+
     // Quán trà đá (tra-da.html): lời chúc bình thường lên thẳng, lọc trong
     // post_wish(). Trả { ok, live } hoặc { ok:false, error: spam | rude | busy | bad_input }.
     wishes: function () {

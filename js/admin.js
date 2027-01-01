@@ -325,8 +325,35 @@
         }).join('') + '</ul></section>';
     }
 
+    html += '<section class="ad-sec" id="ad-trada"></section>';
     el.main.innerHTML = html;
     wireBookingActions(el.main);
+    renderTraDa();
+  }
+
+  /* Quán trà đá (tra-da.html): lượt chơi theo ngày. Là LƯỢT, không phải số người. */
+  function renderTraDa() {
+    window.GemDB.gameCounts().then(function (rows) {
+      var box = document.getElementById('ad-trada');
+      if (!box) return;
+      var days = {}, all = { open: 0, tea: 0, shift: 0, photo: 0 };
+      (rows || []).forEach(function (r) {
+        (days[r.day] = days[r.day] || {})[r.event] = r.n;
+        all[r.event] += r.n;
+      });
+      var cols = ['open', 'tea', 'shift', 'photo'];
+      function row(name, d) {
+        return '<tr><th scope="row">' + esc(name) + '</th>' + cols.map(function (c) {
+          return '<td>' + Number(d[c] || 0).toLocaleString('vi-VN') + '</td>';
+        }).join('') + '</tr>';
+      }
+      var list = Object.keys(days).sort().reverse();
+      box.innerHTML = '<h2>Quán trà đá</h2>' +
+        '<p class="ad-hint">Đếm từ 01/01/2027. Đây là số lượt, không phải số người: một khách vào 3 lần tính là 3.</p>' +
+        (list.length ? '<table class="ad-trada"><thead><tr><th scope="col">Ngày</th><th scope="col">Mở game</th><th scope="col">Uống hết cốc</th><th scope="col">Trông xong ca</th><th scope="col">Chụp ảnh</th></tr></thead><tbody>' +
+          row('Tổng', all) + list.slice(0, 14).map(function (k) { return row(k.split('-').reverse().join('/'), days[k]); }).join('') +
+          '</tbody></table>' : '<p>Chưa có lượt nào.</p>');
+    }).catch(function () { /* không có số thì thôi, không chặn việc trong ngày */ });
   }
 
   /* ---------- một buổi học ---------- */

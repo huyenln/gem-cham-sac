@@ -925,3 +925,9 @@
 /* the people chips scroll sideways on a phone instead of stacking rows */
 .ad-tk-who { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: var(--space-2); }
 .ad-tk-who .ad-filter { flex: none; }
+
+/* Hôm nay: lượt chơi Quán trà đá */
+.ad-trada { width: 100%; max-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.ad-trada th, .ad-trada td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--sage-light); font-weight: 500; vertical-align: bottom; }
+.ad-trada th:first-child { text-align: left; white-space: nowrap; }
+.ad-trada tbody tr:first-child > * { font-weight: 700; }
