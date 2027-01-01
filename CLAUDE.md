@@ -414,7 +414,7 @@ Công bố (Anna 12/11/2026, chi tiết: `docs/design.md` → "Studio: công b�
 - Uống từ 2 cốc trở lên thì có nút "ngồi nghe buôn chuyện" (`listen()` / `story()`): chuyện trong `chat` tự chạy nối nhau tới khi khách thôi.
 - Mẹo và dữ kiện trong `chat` / `tip`: **chỉ thêm khi đã tra nguồn** (Anna 31/12). Đã tra: COP32 (UNFCCC), Net Zero 2050 (COP26), vỏ hộp sữa (Tetra Pak), khóa kéo, giày ẩm, bã trà. Mẹo xỏ kim đã bỏ (Anna 31/12).
 - Ghế mây `vn-41`: đã thử ghế nhựa đỏ cắt từ tranh kinusaiga, Anna bỏ vì không hợp không gian (31/12).
-- Chất Việt (01/01/2027, Anna chọn): khách nói thành ngữ (chỉ dùng câu quen, chắc nghĩa); khách đầu ca mở hàng (`mo` / `moy`), pha đúng thì trả 5 nghìn; có đổ phí thì cuối ca bà nói "phí của giời, mười đời chẳng có" (`phi`).
+- Chất Việt (01/01/2027, Anna chọn): khách nói thành ngữ (chỉ dùng câu quen, chắc nghĩa); khách đầu ca mở hàng (`mo` / `moy`), pha đúng thì trả 5 nghìn; có đổ phí thì cuối ca bà nói "phí của giời, mười đời chẳng có" (`phi`). Ca trọn vẹn (đủ 6 khách, không phí, không ai chê hay tự pha) thì bà tặng đĩa kẹo lạc bằng lời, không có hình (`e2`), và ảnh kỷ niệm thành "Chứng nhận trông quán tốt" có dấu "Bà khen" (`c6`-`c9`, `top` trong `draw()`).
 - Rót quá ít (< 45%): khách trêu "ai cắt rốn cho mà keo thế" rồi tự rót, trả đủ 3 nghìn (`ron`, Anna 01/01/2027).
 - Cốc vơi (45-70%) hoặc quá ít trà thì khách vẫn lấy, chê và trả 1 nghìn (`thin`, Anna 01/01/2027). Quá đậm, sai đá thì khách vẫn bắt pha lại.
 - Không pha / pha dở / pha sai 2 lần thì khách tự pha (`takeOver()`), không ai trách, bà cảm ơn. Mỗi ca 1 khách quên trả tiền (`shift.forget`): gọi Udon, hoặc khách sau gửi hộ. Không có khách quỵt (Anna 31/12).
