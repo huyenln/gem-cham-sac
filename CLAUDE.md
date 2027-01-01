@@ -414,6 +414,7 @@ Công bố (Anna 12/11/2026, chi tiết: `docs/design.md` → "Studio: công b�
 - Uống từ 2 cốc trở lên thì có nút "ngồi nghe buôn chuyện" (`listen()` / `story()`): chuyện trong `chat` tự chạy nối nhau tới khi khách thôi.
 - Mẹo và dữ kiện trong `chat` / `tip`: **chỉ thêm khi đã tra nguồn** (Anna 31/12). Đã tra: COP32 (UNFCCC), Net Zero 2050 (COP26), vỏ hộp sữa (Tetra Pak), khóa kéo, giày ẩm, bã trà. Mẹo xỏ kim đã bỏ (Anna 31/12).
 - Ghế mây `vn-41`: đã thử ghế nhựa đỏ cắt từ tranh kinusaiga, Anna bỏ vì không hợp không gian (31/12).
+- Cốc vơi (< 70%) hoặc quá ít trà thì khách vẫn lấy, chê và trả 1 nghìn (`thin`, Anna 01/01/2027). Quá đậm, sai đá thì khách vẫn bắt pha lại.
 - Không pha / pha dở / pha sai 2 lần thì khách tự pha (`takeOver()`), không ai trách, bà cảm ơn. Mỗi ca 1 khách quên trả tiền (`shift.forget`): gọi Udon, hoặc khách sau gửi hộ. Không có khách quỵt (Anna 31/12).
 - Lời chúc: `post_wish()` lọc ở database, lời thường lên thẳng, từ nặng thì khách nhờ xem lại → admin → Lời nhắn (`notes.place = 'tra-da'`). Sửa từ lọc nhầm: `wish_rude()` + `RUDE` trong trang. Migration `20261231_loi_chuc_tra_da.sql` **đã chạy 31/12**.
 

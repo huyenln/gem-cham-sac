@@ -249,8 +249,8 @@ const T={vi:{
  gos:'Thôi trà, ngồi nghe buôn chuyện',gosx:'Chuyện khác',gosb:'Thôi, nghe đủ rồi',gosi:'Bạn kéo ghế ngồi lùi lại, ôm cốc trà, hóng chuyện bàn bên.',goso:['Nghe chuyện no cả bụng.','Ngồi thêm tí nữa là biết chuyện cả phố.','Chẳng làm gì mà hết cả buổi. Thích thật.'],
  nextl:'Nghe tiếp',skip:'Thôi, pha trà tiếp',
  hud:(n,m,w)=>`Khách ${n}/6 · Giỏ ${m?m+'.000đ':'0đ'} · Phí ${w} lần`,
- endb:(n,m,w,f)=>`Bà về rồi đây. ${n?`Cháu pha cho ${n} khách${f?`, ${f} khách tự pha`:''}`:'Khách tự pha hết à? Quán quen có khác'}, giỏ có ${m?m+'.000đ':'0đ'}, phí ${w} lần.`,
- e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Khách quen cả, tự pha được. Có người ngồi trông là bà yên tâm rồi.',e6:'Quán có người trông, khách có người tiếp chuyện. Cảm ơn nhé.',
+ endb:(n,m,w,f,h)=>`Bà về rồi đây. ${n+h?`Cháu pha cho ${n+h} khách${h?`, trong đó ${h} khách chê, chỉ trả 1 nghìn`:''}${f?`, ${f} khách tự pha`:''}`:'Khách tự pha hết à? Quán quen có khác'}, giỏ có ${m?m+'.000đ':'0đ'}, phí ${w} lần.`,
+ e3:'Bận tay thì ai chẳng có cốc nhạt, cốc vơi. Có cháu trông là bà yên tâm rồi.',thl:['Có mỗi ngụm thế này à? Thôi tôi gửi 1 nghìn nhé.','Vơi quá, chưa kịp ướt môi đã hết. Gửi 1 nghìn thôi.','Cốc này là cốc nếm thử à? 1 nghìn nhé.'],thw:['Nhạt thế! Uống tạm vậy, gửi 1 nghìn thôi.','Trà này chắc mới đi ngang qua cái ấm. 1 nghìn nhé.','Trà hay nước lọc đấy? Thôi, tôi gửi 1 nghìn.'],e2:'Quán này giao cho cháu được rồi.',e1:'Khéo đấy, có duyên bán hàng.',e0:'Khách quen cả, tự pha được. Có người ngồi trông là bà yên tâm rồi.',e6:'Quán có người trông, khách có người tiếp chuyện. Cảm ơn nhé.',
  ph:'Ảnh kỷ niệm',hint:'Chọn ảnh của bạn hoặc mượn một nhân vật vải vụn. Ảnh được ghép ngay trên máy, không gửi về Gem.',hint2:'Kéo ảnh để chỉnh vị trí.',zoom:'Phóng to',pick:'Chọn ảnh',who:'Đổi nhân vật',save:'Xong, lấy ảnh',done:'Ảnh xong rồi. Bấm nút dưới để lưu, hoặc nhấn giữ vào ảnh rồi chọn Lưu ảnh.',keep:'Lưu ảnh về máy',saved:'Ảnh đang tải về máy. Trên điện thoại, mở Thư viện ảnh, vào album Tải xuống (Download) là thấy.',ios:'Trong bảng vừa mở, chọn Lưu hình ảnh, ảnh sẽ vào thẳng app Ảnh.',web:'Mở trình duyệt để lưu ảnh',webh:'Ứng dụng này không cho lưu ảnh. Bấm nút dưới để mở bằng trình duyệt, ảnh có sẵn ở đó để lưu. Nếu không tự mở, bấm dấu ⋯ ở góc màn hình rồi chọn Mở bằng trình duyệt.',webp:'Ứng dụng này không cho lưu ảnh. Bấm nút dưới để mở bằng trình duyệt rồi chọn lại ảnh của bạn ở đó. Nếu không tự mở, bấm dấu ⋯ ở góc màn hình.',nosave:'Ứng dụng này chặn nút lưu. Nhấn giữ vào ảnh rồi chọn Lưu ảnh. Nếu không thấy, mở trang bằng Chrome hoặc Safari, hoặc chụp màn hình nhé.',edit:'Chỉnh lại',bad:'Không mở được ảnh này. Bạn thử ảnh JPG hoặc PNG nhé.',
  c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w,f)=>`Pha cho ${n}/6 khách${f?`, ${f} khách tự pha`:''}, phí ${w} lần`,
  a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',mx:'Đóng',menu:'Trang khác và mạng xã hội của Gem',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
@@ -322,8 +322,8 @@ en:{
   [[0,'Cut the buttons off before an old shirt becomes a rag.'],[1,'I did. I have a whole jar.'],[0,'Do you use them?'],[1,'No, but they are lovely to look at.']]],
  gos:'No more tea, just listen to the gossip',gosx:'Another story',gosb:'Heard enough',gosi:'You pull your stool back, hold your glass and listen in on the next table.',goso:['Full on stories alone.','A little longer and I would know the whole street.','An afternoon of doing nothing. Lovely.'],
  nextl:'Go on',skip:'Back to the tea',
- hud:(n,m,w)=>`Customer ${n}/6 · Basket ${m?m+',000đ':'0đ'} · Wasted ${w}`,endb:(n,m,w,f)=>`I am back. ${n?`You served ${n} of 6${f?`, ${f} made their own`:''}`:'So they all made their own'}, ${m?m+',000đ':'0đ'} in the basket, wasted ${w} times.`,
- e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'They are regulars, they know how. With someone minding the stall, I had no worries.',e6:'The stall had a keeper and the customers had company. Thank you.',
+ hud:(n,m,w)=>`Customer ${n}/6 · Basket ${m?m+',000đ':'0đ'} · Wasted ${w}`,endb:(n,m,w,f,h)=>`I am back. ${n+h?`You served ${n+h} of 6${h?` (${h} grumbled and paid only 1,000đ)`:''}${f?`, ${f} made their own`:''}`:'So they all made their own'}, ${m?m+',000đ':'0đ'} in the basket, wasted ${w} times.`,
+ e3:'Everyone pours a weak or short glass when it is busy. With you here, I had no worries.',thl:['Is that one sip? Here is 1,000đ, then.','Gone before it wet my lips. Just 1,000đ.','Is this the tasting glass? 1,000đ.'],thw:['So weak! I will drink it, but here is only 1,000đ.','This water only walked past the teapot. 1,000đ.','Is this tea or water? Well, here is 1,000đ.'],e2:'I could leave this stall to you.',e1:'Well done, you have a way with customers.',e0:'They are regulars, they know how. With someone minding the stall, I had no worries.',e6:'The stall had a keeper and the customers had company. Thank you.',
  ph:'Your photo',hint:'Use your own photo or borrow a fabric-scrap character. It is put together on your device and never sent to Gem.',hint2:'Drag the photo to move it.',zoom:'Zoom',pick:'Choose a photo',who:'Change character',save:'Done, get my photo',done:'Your photo is ready. Use the button below, or press and hold the photo and choose Save.',keep:'Save photo',saved:'Your photo is downloading. On a phone, open your gallery and look in the Download album.',ios:'In the sheet that opened, choose Save Image. It goes straight to Photos.',web:'Open the browser to save',webh:'This app does not allow saving photos. The button below opens your browser with the photo ready to save. If nothing opens, tap ⋯ in the corner and choose Open in browser.',webp:'This app does not allow saving photos. The button below opens your browser, where you can pick your photo again. If nothing opens, tap ⋯ in the corner.',nosave:'This app blocks the save button. Press and hold the photo and choose Save. If that is not there, open the page in Chrome or Safari, or take a screenshot.',edit:'Edit again',bad:'That photo would not open. Try a JPG or PNG.',
  c1:'I sat for sidewalk iced tea',c2:"New Year 2027 · Gem's iced tea stall",c3:'Drunk on the spot, no plastic cups',c4:'I minded the tea stall',c5:(n,w,f)=>`${n} of 6 served${f?`, ${f} made their own`:''}, wasted ${w} times`,
  a:{glass:'Glass of tea',kettle:'Tea kettle',jug:'Water jug',ice:'Ice',basket:'Money basket',udon:'Pat Udon',ba:'Talk to the tea lady',x:'Close',wx:'Close',mx:'Close',menu:'Other pages and social media',snd:'Sound',lang:'Chuyển sang tiếng Việt',cv:'Photo preview',out:'Your souvenir photo',want:'The tea colour they want'}}};
@@ -406,7 +406,7 @@ function set(m){mode=m;const P=$('pad'),cam=btn('cam',photoOpen),trio=[btn('togo
   else if(m==='end')l=[btn('brag',photoOpen,'main w'),btn('again',startShift),btn('back2',()=>begin())];
   else{const b=btn('wait',0,'main w');b.disabled=true;l=[b]}
   P.replaceChildren(...l);document.body.classList.toggle('away',!here);document.body.classList.toggle('night',m==='shut');$('notet').innerHTML=t(m==='shut'?'shutnote':!here&&!shift&&hour()==='nap'?'napnote':'note');const u=m==='shut'?'ud-ngu':'ud-vay';if($('udon').dataset.u!==u){$('udon').dataset.u=u;$('udon').firstElementChild.src='images/studio/udon/'+u+'.webp'}hud()}
-function hud(){const h=$('hud'),o=shift&&!shift.over;h.hidden=!o;if(o){const e=document.createElement('span');e.textContent=t('hud')(Math.min(6,shift.i+1),shift.paid*3,shift.waste);h.replaceChildren(e)}
+function hud(){const h=$('hud'),o=shift&&!shift.over;h.hidden=!o;if(o){const e=document.createElement('span');e.textContent=t('hud')(Math.min(6,shift.i+1),shift.paid,shift.waste);h.replaceChildren(e)}
   const q=o&&shift.g&&mode==='mix';$('say').classList.toggle('has',!!q&&mode!=='togoq');$('want').toggleAttribute('hidden',!q||mode==='togoq');$('time').hidden=!q;
   if(q)$('want').innerHTML=`<path d="M8 20 L56 20 L52 81 Q32 87 12 81Z" fill="${col(CUT[shift.g.cut])}"/><path d="M4 5 L60 5 L53 82 Q32 89 11 82Z" fill="none" stroke="#7a5a3a" stroke-width="4"/>${shift.g.hot?'<path d="M22 -2c-5-7 5-11 0-18M42 -2c-5-7 5-11 0-18" fill="none" stroke="#b4562c" stroke-width="5" stroke-linecap="round"/>':'<g fill="#fff" stroke="#7fa3a8" stroke-width="2.5"><rect x="13" y="13" width="17" height="16" rx="3" transform="rotate(-10 21 21)"/><rect x="34" y="14" width="17" height="16" rx="3" transform="rotate(12 42 22)"/></g>'}`}
 function clear(){a=w=n=full=0;paint();$('puddle').style.opacity=0}
@@ -433,14 +433,14 @@ let gone=0;async function pay(){if(!owe||mode!=='owe'){if(mode==='ask'||mode==='
   const h=hour();
   if(h==='shut'){begin();return}if(h==='nap'){here=false;say('ud',pick('napz'));begin(1);return}
   if(!here){say('ba',pick('ret'),pick('wish'));begin(1)}else{here=false;const lv=pick('leave');gone=lv[1];say('ba',pick('wish'),lv);set('away')}}
-function cash(){const c=document.createElement('div');c.className='cash';c.textContent='3.000đ';$('stage').append(c);setTimeout(()=>c.remove(),850)}
+function cash(k=3){const c=document.createElement('div');c.className='cash';c.textContent=k+(L==='en'?',000đ':'.000đ');$('stage').append(c);setTimeout(()=>c.remove(),850)}
 function askTogo(){here?say('ba',pick('no')):say('empty','noaway')}
 function hop(q){if(!q)S.bark();const u=$('udon');u.classList.remove('hop');void u.offsetWidth;u.classList.add('hop')}
 /* minding the stall: six customers, each with their own patience */
 function startShift(){const id=++run;score=null;bad=0;here=false;ch2=null;$('guest2').classList.remove('in');const c=[0,1,2,0,1,2].sort(()=>Math.random()-.5),who=[0,1,2,3].sort(()=>Math.random()-.5);who.splice(2,0,5);who.splice(4,0,4);
   const at=[1,2,3,4].sort(()=>Math.random()-.5).slice(0,2);if(Math.abs(at[0]-at[1])<2)at[1]=at[0]>2?1:4;
   const hots=[1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,2);
-  const left=[1,2,3,4].filter(x=>!at.includes(x));const fg=left[Math.floor(Math.random()*left.length)];shift={talk:at,forget:fg,ask:fg!==2&&Math.random()<.5?3:1,owed:0,self:0,paid:0,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i],hot:hots.includes(i)})),g:null};clear();next(id)}
+  const left=[1,2,3,4].filter(x=>!at.includes(x));const fg=left[Math.floor(Math.random()*left.length)];shift={talk:at,forget:fg,ask:fg!==2&&Math.random()<.5?3:1,owed:0,self:0,thin:0,paid:0,i:-1,ok:0,waste:0,help:0,list:who.map((k,i)=>({k,cut:c[i],hot:hots.includes(i)})),g:null};clear();next(id)}
 function guest(m){$('guest').firstElementChild.src=IMG+'k'+(shift.g.k+1)+(m?'b':'a')+'.webp'}
 async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in');await W8(450);if(id!==run)return;clear();shift.i++;if(shift.i>=6){finish();return}
   const g=shift.g=shift.list[shift.i];guest(0);$('guest').classList.toggle('kid',g.k===3);await W8(60);$('guest').classList.add('in');S.step();await W8(420);if(id!==run)return;
@@ -458,16 +458,19 @@ function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==
   if(g.left<=0&&mode==='mix'){if(pourer)stop(pourer);takeOver(level()?'tk1':'tk0');return}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function serve(){if(mode!=='mix'||pourer)return;const g=shift.g,v=str(),d=v-CUT[g.cut];
   const no=k=>{if((a||w)&&(g.tries=(g.tries||0)+1)>1)return takeOver('tk2');guest(1);say([g.k],k);S.huh()};
-  if(!a&&!w)return no('low');if(Math.abs(d)>TOL)return no(d<0?'weak':'strong');if(g.hot&&n)return no('iced');if(!g.hot&&!n)return no('noice');if(level()<.7)return no('low');
+  if(!a&&!w)return no('low');if(g.hot&&n)return no('iced');if(!g.hot&&!n)return no('noice');
+  /* too little in the glass, or too little tea: they take it, grumble, and pay 1,000 */
+  const thin=level()<.7?'thl':d<-TOL?'thw':'';if(thin){g.done=1;shift.thin++;bad=0;guest(1);S.huh();return settle(run,pick(thin),1)}
+  if(d>TOL)return no('strong');
   g.done=1;shift.ok++;bad=0;guest(0);settle(run,g.hot?'u'+g.cut:pick('t'+g.cut))}
 /* not made, half made, or wrong twice: the customer finishes the glass that is there, nothing is poured away */
 async function takeOver(line){const g=shift.g,id=run;g.done=1;shift.self++;bad=0;guest(1);set('busy');say([g.k],line);await W8(1500);if(id!==run)return;
   if(g.hot)n=0;paint();const c=CUT[g.cut],ic=g.hot?0:Math.max(n,2),cap=.97-ic*ICE,T=Math.min(cap,Math.max(g.hot?.86:.72,a/c,w/(1-c))),room=()=>Math.max(0,cap-a-w);
   const ta=a+Math.min(room(),Math.max(0,T*c-a));if(ta>a+.02)await pourTo('tea',ta);const tw=w+Math.min(room(),Math.max(0,T*(1-c)-w));if(tw>w+.02)await pourTo('wat',tw);
   while(n<ic){await W8(260);n++;clink(2200+n*90);paint()}await W8(400);if(id!==run)return;guest(0);settle(id,pick('tkd'))}
-function paid(){shift.paid++;cash();hud();setTimeout(S.coin,750)}
+function paid(k=3){shift.paid+=k;cash(k);hud();setTimeout(S.coin,750)}
 /* one customer a shift walks off without paying: an honest slip. Udon fetches them, or the next customer brings the money */
-async function settle(id,line){set('busy');const f=shift.i===shift.forget;say([shift.g.k],f?'fg':line);if(!f)paid();await W8(f?1300:1500);if(id!==run)return;
+async function settle(id,line,pay=3){set('busy');const f=pay===3&&shift.i===shift.forget;say([shift.g.k],f?'fg':line);if(!f)paid(pay);await W8(f?1300:pay<3?2400:1500);if(id!==run)return;
   if(!f){shift.talk.includes(shift.i)?chat(id):next(id);return}
   $('guest').classList.remove('in');S.step();await W8(450);if(id!==run)return;say('ud','fgu');set('forgot');
   setTimeout(()=>{if(id===run&&mode==='forgot'){shift.owed=1;next(id)}},6000)}
@@ -493,7 +496,7 @@ function chatLine(){const c=ch2;if(!c)return;c.n++;const L0=t('chat')[c.c];if(c.
   const n=c.n,i=c.c,w=L0[n][0];{const g=w?'guest2':'guest';$(g).firstElementChild.src=IMG+'k'+((w?c.b:c.k)+1)+(n>1?'b':'a')+'.webp'}
   say(w?[c.b,1]:[c.k],()=>t('chat')[i][n][1]);if(mode!=='chat')set('chat')}
 function chatEnd(){const c=ch2;ch2=null;$('guest2').classList.remove('in');if(c&&c.id===run)next(c.id)}
-function finish(){const q=shift,r=q.self===6?'e6':q.self?'e0':q.waste?'e1':'e2';q.over=true;here=true;score=[q.ok,q.waste,q.self];say('ba',()=>t('endb')(q.ok,q.paid*3,q.waste,q.self),r);clear();set('end');S.win();tally('shift')}
+function finish(){const q=shift,r=q.self===6?'e6':q.self?'e0':q.thin?'e3':q.waste?'e1':'e2';q.over=true;here=true;score=[q.ok,q.waste,q.self];say('ba',()=>t('endb')(q.ok,q.paid,q.waste,q.self,q.thin),r);clear();set('end');S.win();tally('shift')}
 
 holder($('kettle'),'tea');holder($('jug'),'wat');$('ice').onclick=drop;
 $('glass').onclick=()=>{if(mode==='drink')sip()};$('basket').onclick=pay;
