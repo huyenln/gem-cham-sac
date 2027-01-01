@@ -350,7 +350,7 @@
       var list = Object.keys(days).sort().reverse();
       box.innerHTML = '<h2>Quán trà đá</h2>' +
         '<p class="ad-hint">Đếm từ 01/01/2027. Đây là số lượt, không phải số người: một khách vào 3 lần tính là 3.</p>' +
-        (list.length ? '<table class="ad-trada"><thead><tr><th scope="col">Ngày</th><th scope="col">Mở game</th><th scope="col">Uống hết cốc</th><th scope="col">Trông xong ca</th><th scope="col">Chụp ảnh</th></tr></thead><tbody>' +
+        (list.length ? '<table class="ad-trada"><thead><tr><th scope="col">Ngày</th><th scope="col">Mở quán</th><th scope="col">Uống hết cốc</th><th scope="col">Trông xong ca</th><th scope="col">Chụp ảnh</th></tr></thead><tbody>' +
           row('Tổng', all) + list.slice(0, 14).map(function (k) { return row(k.split('-').reverse().join('/'), days[k]); }).join('') +
           '</tbody></table>' : '<p>Chưa có lượt nào.</p>');
     }).catch(function () { /* không có số thì thôi, không chặn việc trong ngày */ });
