@@ -71,6 +71,7 @@ footer{background:var(--cream);border-top:1px solid #dcc3a0;padding:12px 14px ma
 .btn[disabled]{opacity:.62;cursor:default}
 .cr{margin:16px 0 0;font-size:13px;color:#5C5A4A}.cr a{color:inherit}
 #hint.hi{background:#fff3c4;border-radius:12px;padding:10px 12px;font-weight:600;color:#3D4A2E}
+#nt{width:min(90vw,390px)}#nt .dl>div{display:block;text-align:left}#nt p{margin:0 0 10px;line-height:1.5}#nt .nw{background:#fff3c4;border-radius:12px;padding:10px 12px;font-weight:600}#nt .btn,#ab{width:100%}#ab{margin-top:16px}
 #hud{position:absolute;z-index:2;left:0;right:0;bottom:8px;text-align:center;font-weight:600;font-size:14px;pointer-events:none}#hud span{display:inline-block;background:#fffaf0e8;border:1.5px solid #b08a58;border-radius:99px;padding:4px 14px}
 #want{position:absolute;right:13px;top:9px}#want[hidden]{display:none}#say.has p,#say.has b{padding-right:48px}#say.has{min-height:96px;display:flex;flex-direction:column}#say.has #time{margin-top:auto}
 #time{position:relative;z-index:1;display:block;flex:none;height:7px;border-radius:9px;background:#ead9bd;margin-top:8px;overflow:hidden}#time[hidden]{display:none}#time i{display:block;height:100%;background:var(--sage);border-radius:9px;transform-origin:0 50%}
@@ -154,7 +155,13 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
             <a href="https://www.threads.com/@gemchamsac_studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.166 1.43 1.781 3.631 2.695 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.74-1.755-.503-.582-1.279-.878-2.309-.88h-.029c-.826 0-1.951.227-2.674 1.302L9.587 7.45c.97-1.435 2.547-2.225 4.476-2.225h.039c3.227.02 5.149 2.007 5.34 5.484.11.046.217.094.322.144 1.484.7 2.572 1.756 3.144 3.055.797 1.81.871 4.756-1.527 7.11-1.835 1.8-4.064 2.612-7.208 2.634Z"/></svg>Threads</a>
             <a href="https://www.youtube.com/channel/UCupMv7SO3-XLMTfST1RufHw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>YouTube</a>
           <a href="https://zalo.me/84824964996" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>Zalo</a></nav>
+  <button class="btn" id="ab" data-t="ab"></button>
   <p class="cr"><span data-t="cr"></span> <a href="https://incompetech.com" target="_blank" rel="noopener">"Carefree"</a>, Kevin MacLeod, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> <span data-t="cr2"></span>. "Auld Lang Syne", U.S. Navy Band.</p>
+</div></dialog>
+<dialog id="nt" aria-labelledby="nh"><div class="dl">
+  <div><h2 id="nh" data-t="nh"></h2></div>
+  <p data-t="dn1"></p><p data-t="dn2"></p><p class="nw" data-t="dn3"></p>
+  <button class="btn main" id="nx" data-t="dnx" autofocus></button>
 </div></dialog>
 <dialog id="wd" aria-labelledby="wh"><form class="dl" novalidate>
   <div><h2 id="wh" data-t="wh"></h2><button class="ic" id="wx" type="button"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -172,7 +179,7 @@ input[type=file]:focus-visible+label{outline:3px solid #2f6b8f}
 {
 const $=i=>document.getElementById(i),KEY='gem-lang';
 const T={vi:{
- title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',mh:'Ghé thăm Gem',ms:'Theo dõi Gem',cr:'Nhạc:',cr2:'(chỉnh nhỏ tiếng)',l1:'Trang chủ',l2:'Sản phẩm',l3:'Studio 2D',l4:'Workshop',l5:'Câu chuyện Gem',l6:'Địa chỉ, giờ mở cửa',
+ title:'Quán trà đá nhà Gem',note:'Khách tự rót,<br>tự trả tiền nhé',mh:'Ghé thăm Gem',ab:'Về quán này',nh:'Chào bạn ghé quán',dn1:'Quán trà đá nhà Gem là một không gian mô phỏng do Gem Chạm Sắc tạo ra, để mọi người kết nối và thư giãn sau những giờ làm việc căng thẳng.',dn2:'Mọi thứ trong quán đều miễn phí. Gem không mua bán, không thu lợi từ trò chơi này. 3 nghìn trả bà chỉ là tiền trong game.',dn3:'Chú ý: đừng bấm vào link lạ. Link của Gem chỉ nằm trong menu ☰ ở góc trên.',dnx:'Vào quán',ms:'Theo dõi Gem',cr:'Nhạc:',cr2:'(chỉnh nhỏ tiếng)',l1:'Trang chủ',l2:'Sản phẩm',l3:'Studio 2D',l4:'Workshop',l5:'Câu chuyện Gem',l6:'Địa chỉ, giờ mở cửa',
  napnote:'Bà ngủ trưa.<br>Tự rót, tự trả nhé',shutnote:'Quán nghỉ rồi.<br>Mai ghé nhé',studio:'Dạo Studio 2D của Gem',
  nap:'12 giờ đến 1 giờ trưa bà chợp mắt. Khách tự rót, tự uống, tự trả tiền nhé.',napz:['Tiền rơi keng một tiếng. Trong nhà bà trở mình, ngủ tiếp.','Udon gật đầu cảm ơn. Bà vẫn đang ngáy.'],napmad:'Ba lần rồi đấy nhé! Bà nằm trong này nghe hết.',shut:'Quán đóng từ 10 giờ tối, 6 giờ sáng mở lại. Hẹn mai ghé uống trà nhé.',shutz:'Udon ngủ rồi. Mai nhé.',eve:'Đêm nay bà thức bán xuyên giao thừa. Ít trà hay nhiều trà nào?',
  cd:'Sắp giao thừa rồi! Đếm cùng bà nhé.',cdl:'nữa là giao thừa',hny:'Chúc mừng năm mới',ny:'Sang năm mới rồi! Bà chúc mừng năm mới.',ny2:'Vào làm cốc trà lấy may. Ít trà hay nhiều trà nào?',
@@ -249,7 +256,7 @@ const T={vi:{
  c1:'Đã ngồi trà đá vỉa hè',c2:'Đầu năm 2027 · Quán trà đá nhà Gem',c3:'Uống tại chỗ, không ly nhựa',c4:'Đã trông quán hộ bà',c5:(n,w,f)=>`Pha cho ${n}/6 khách${f?`, ${f} khách tự pha`:''}, phí ${w} lần`,
  a:{glass:'Cốc trà',kettle:'Ấm trà',jug:'Ấm nước',ice:'Đá',basket:'Giỏ tiền',udon:'Xoa đầu Udon',ba:'Nói chuyện với bà',x:'Đóng',wx:'Đóng',mx:'Đóng',menu:'Trang khác và mạng xã hội của Gem',snd:'Âm thanh',lang:'Switch to English',cv:'Xem trước ảnh kỷ niệm',out:'Ảnh kỷ niệm của bạn',want:'Màu trà khách muốn'}},
 en:{
- title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ms:'Follow Gem',cr:'Music:',cr2:'(volume lowered)',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
+ title:"Gem's iced tea stall",note:'Pour your own,<br>pay the basket',mh:'Visit Gem',ab:'About this stall',nh:'Welcome to the stall',dn1:'This iced tea stall is a make-believe place by Gem Chạm Sắc, for people to connect and unwind after long, stressful hours of work.',dn2:'Everything here is free. Gem sells nothing and makes no money from this game. The 3,000đ you pay is play money.',dn3:'Please do not tap unfamiliar links. Gem\'s own links are only in the ☰ menu at the top.',dnx:'Come in',ms:'Follow Gem',cr:'Music:',cr2:'(volume lowered)',l1:'Home',l2:'Products',l3:'Studio 2D',l4:'Workshops',l5:'Our story',l6:'Address and hours',
  napnote:'Napping.<br>Pour and pay yourself',shutnote:'Closed.<br>See you tomorrow',studio:"Visit Gem's Studio 2D",
  nap:'I nap from 12 to 1. Pour your own, drink up, and pay the basket.',napz:['The coins clink. Indoors she turns over and sleeps on.','Udon nods his thanks. She is still snoring.'],napmad:'That is three times! I can hear you from in here.',shut:'We close at 10 pm and open at 6 am. Come by for tea tomorrow.',shutz:'Udon is asleep. Tomorrow.',eve:'I am up all night for New Year. Light or strong?',
  cd:'Nearly midnight! Count down with me.',cdl:'to midnight',hny:'Happy New Year',ny:'It is the new year! Happy New Year from me.',ny2:'Have a glass for luck. Light or strong?',
@@ -445,7 +452,7 @@ async function next(id){shift.g=null;set('busy');$('guest').classList.remove('in
 function where(i){order(i===gone?['wy',i]:pick('gwn'))}
 function order(x){const g=shift.g,p=g.k===4?[g.o,'flask']:x?[x,g.o]:shift.i?[g.o]:[g.o,'how'];say([g.k],...p);set('mix');tick(run)}
 function seat(){order('sit')}
-function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open&&!$('md').open)g.left-=Math.min(100,now-p)/1000;p=now;
+function tick(id){const g=shift.g;let p=performance.now();const f=now=>{if(id!==run||!shift||shift.g!==g||g.done)return;if(mode==='mix'&&!$('dlg').open&&!$('wd').open&&!$('md').open&&!$('nt').open)g.left-=Math.min(100,now-p)/1000;p=now;
   $('time').firstElementChild.style.transform=`scaleX(${Math.max(0,g.left/g.max)})`;$('time').firstElementChild.style.background=g.left<g.max*.3?'#b4342c':'';
   if(!g.said&&mode==='mix'&&!pourer&&g.max-g.left>g.when){g.said=1;say([g.k],pick(Math.random()<.65?'n'+g.k:'nx'))}
   if(!g.nag&&g.left<g.max/3&&mode==='mix'&&!pourer&&!level()){g.nag=1;say([g.k],'idle')}
@@ -473,7 +480,7 @@ function listen(){const id=++run;lis={from:mode,id,k:-1,b:-1};clear();set('gossi
 function story(){const q=lis;if(!q||q.id!==run)return;clearTimeout(lt);for(const g of['guest','guest2'])$(g).classList.remove('in');
   const o=[0,1,2,3,4,5].filter(x=>x!==q.k&&x!==q.b).sort(()=>Math.random()-.5);q.k=o[0];q.b=o[1];q.c=pick('chat')[1];q.n=-1;
   lt=setTimeout(()=>{if(lis!==q||q.id!==run)return;for(const[g,x]of[['guest',q.k],['guest2',q.b]]){$(g).firstElementChild.src=IMG+'k'+(x+1)+'a.webp';$(g).classList.toggle('kid',x===3);$(g).classList.add('in')}S.step();lt=setTimeout(line,700)},480)}
-function line(){const q=lis;if(!q||q.id!==run)return;if(document.hidden||$('dlg').open||$('wd').open||$('md').open){lt=setTimeout(line,800);return}
+function line(){const q=lis;if(!q||q.id!==run)return;if(document.hidden||$('dlg').open||$('wd').open||$('md').open||$('nt').open){lt=setTimeout(line,800);return}
   const L0=t('chat')[q.c];q.n++;if(q.n>=L0.length){if(!document.body.classList.contains('away')&&Math.random()<.4){say('ba',pick('tip'));lt=setTimeout(story,4200)}else story();return}
   const n=q.n,i=q.c,w=L0[n][0];$(w?'guest2':'guest').firstElementChild.src=IMG+'k'+((w?q.b:q.k)+1)+(n>1?'b':'a')+'.webp';
   say(w?[q.b,1]:[q.k],()=>t('chat')[i][n][1]);lt=setTimeout(line,1900+L0[n][1].length*48+(n===L0.length-1?1300:0))}
@@ -517,7 +524,7 @@ async function wishSend(appeal){const x=$('wb').value.trim(),nm=$('wnm').value.t
   $('ws').disabled=true;wmsg('wsending');
   try{const d=await loadDB(),q=await d.postWish(x,nm,appeal);if(q&&q.ok){try{localStorage.setItem('gem-note-at',Date.now())}catch(e){}$('wb').value='';wmsg(q.live?'wok':'wokp');S.coin();wishList()}else{const k=q&&q.error;wmsg(k==='busy'?'wbusy':k==='spam'?'wspam':k==='rude'?'wrude':k==='bad_input'?'wbad':'wfail');$('wa').hidden=k!=='rude'}}catch(e){db=null;wmsg('wfail')}
   $('ws').disabled=false}
-$('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa').onclick=()=>wishSend(true);$('menu').onclick=()=>$('md').showModal();$('mx').onclick=()=>$('md').close();$('wx').onclick=()=>$('wd').close();
+$('wd').firstElementChild.onsubmit=e=>{e.preventDefault();wishSend(false)};$('wa').onclick=()=>wishSend(true);$('menu').onclick=()=>$('md').showModal();$('mx').onclick=()=>$('md').close();$('nx').onclick=()=>$('nt').close();$('ab').onclick=()=>{$('md').close();$('nt').showModal()};$('wx').onclick=()=>$('wd').close();
 
 /* souvenir photo: drawn on this device only */
 const cv=$('cv'),cx=cv.getContext('2d'),I={},PH=[90,232,900,760];let photo=null,z=1,ox=0,oy=0,ch=1,url='';
@@ -543,7 +550,7 @@ function draw(){
 /* inside Facebook, Zalo...: hand over to the real browser. The address carries only the character and the score, so the
    photo is put together again there; the visitor's own photo never leaves the phone and has to be picked again */
 let back=0;function webLink(){const u='gemchamsac.com/tra-da.html?anh='+[photo?0:ch,...(score||[])].join('-')+'&l='+L;$('web').href=IOS?'x-safari-https://'+u:'intent://'+u+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end'}
-async function fromApp(){const m=/[?&]anh=([\d-]{1,12})/.exec(location.search);if(!m)return;const v=m[1].split('-').map(Number),ok=v.length===4&&v.slice(1).every(x=>x>=0&&x<100);history.replaceState(null,'',location.pathname);
+async function fromApp(){const m=/[?&]anh=([\d-]{1,12})/.exec(location.search);if(!m)return;try{sessionStorage.setItem('gem-trada-note','1')}catch(e){}const v=m[1].split('-').map(Number),ok=v.length===4&&v.slice(1).every(x=>x>=0&&x<100);history.replaceState(null,'',location.pathname);
   if(ok)score=[Math.min(6,v[1]),v[2],Math.min(6,v[3])];if(v[0]>=1&&v[0]<=6)ch=v[0];await photoOpen();if(v[0]){back=1;$('save').click()}}
 function view(done){$('hint').classList.remove('hi');cv.hidden=done;cv.style.display=done?'none':'';$('out').hidden=!done;$('edit').hidden=done;$('save').textContent=t(done?'edit':'save');$('save').classList.toggle('main',!done);$('keep').hidden=!done||INAPP;$('web').hidden=!(done&&INAPP);if(done&&INAPP)webLink();$('keep').textContent=t('keep');$('hint').textContent=t(done?INAPP?photo?'webp':'webh':'done':photo?'hint2':'hint');$('zoomrow').hidden=!photo;$('dlg').dataset.done=done?1:''}
 async function photoOpen(){if(window.claude&&claude.use)dl=dl||claude.use('downloads').catch(()=>null);view(false);$('dlg').showModal();draw();await load();draw()}
@@ -624,6 +631,8 @@ setInterval(fwStep,1000);
 function fit(){const r=$('scene').getBoundingClientRect(),k=Math.min(r.width/600,r.height/640,1.35);$('stage').style.transform=`scale(${k})`;
   const b=$('bg'),s=740/1024*k;b.style.width=2686*s+'px';b.style.marginLeft=-1190*s+'px';b.style.height=740*k+'px'}
 const ro=new ResizeObserver(fit);ro.observe($('scene'));fit();paint();{const l=/[?&]l=(vi|en)/.exec(location.search);if(l&&/[?&]anh=/.test(location.search))L=l[1]}if(!/[?&]anh=/.test(location.search))tally('open');lang();begin();fromApp();fwStep();
+/* a short word at the door, once a visit; again any time from the menu */
+{let seen=0;try{seen=sessionStorage.getItem('gem-trada-note');sessionStorage.setItem('gem-trada-note','1')}catch(e){}if(!seen&&!$('dlg').open&&!/[?&]anh=/.test(location.search))$('nt').showModal()}
 setInterval(()=>{if(mode==='ask'&&here&&isNY()&&!greeted){greet();return}const h=hour(),w=h==='nap'||h==='shut'?h:'ask';if(['ask','nap','shut','away'].includes(mode)&&w!==mode&&!(mode==='away'&&w==='ask'))begin()},5000);addEventListener('hashchange',()=>{run++;lis=null;clearTimeout(lt);greeted=0;$('guest').classList.remove('in');$('guest2').classList.remove('in');begin()});
 
 for(let i=1;i<7;i++)for(const m of'ab')new Image().src=IMG+'k'+i+m+'.webp';new Image().src=IMG+'ba-mang.webp';
